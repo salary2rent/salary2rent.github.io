@@ -1,0 +1,11 @@
+[
+ {
+  "month": "2026-10",
+  "published": "2026-11-05",
+  "source": "지지옥션 경매동향보고서",
+  "links": [["한국경제", "https://www.hankyung.com/article/2026110589771"], ["이투데이", "https://www.etoday.co.kr/news/view/2644464"]],
+  "national": {"count": 3851, "rate": 33.9, "rate_prev": 35.4, "ratio": 85.2, "ratio_prev": 85.9, "bidders": 5.4, "bidders_prev": 5.8},
+  "seoul": {"count": 261, "rate": 21.8, "rate_prev": 35.3, "ratio": 100.1, "ratio_prev": 94.7},
+  "note": "서울은 낙찰률이 3년 6개월 만에 가장 낮았지만, 낙찰가율은 석 달 만에 100%를 넘었어요. 감정가 15억 원 이하 아파트의 낙찰가율은 103.6%였어요."
+ }
+]

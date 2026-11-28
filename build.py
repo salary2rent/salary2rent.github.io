@@ -31,6 +31,19 @@ h1{font-size:26px;line-height:1.35;margin:6px 0 16px}
 .src a{color:#6b7386}
 .plain{margin:6px 0 0 0;padding-left:18px}
 .note{margin-top:28px;font-size:13px;color:#6b7386}
+.auc{margin-top:26px;background:#fff;border-radius:10px;padding:16px 18px;border-top:4px solid #e2572b}
+.auc h2{margin:0;font-size:18px}
+.auc .sub{font-size:13px;color:#6b7386;margin:2px 0 12px}
+.auc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.auc .grp b{display:block;font-size:15px;margin-bottom:6px}
+.auc .row{font-size:13px;color:#3b4660;margin:6px 0 2px;display:flex;justify-content:space-between}
+.auc .row strong{color:#14213a;font-size:15px}
+.auc .bar{height:8px;border-radius:4px;background:#eee7d8;overflow:hidden}
+.auc .bar i{display:block;height:100%;background:#1f5bc4;border-radius:4px}
+.auc .prev{font-size:12px;color:#8a8f9c}
+.auc .note{margin-top:12px;font-size:14px;color:#3b4660}
+.auc .src{margin-top:6px}
+@media(max-width:420px){.auc .grid{grid-template-columns:minmax(0,1fr)}}
 .arch{margin-top:40px}
 .arch h2{font-size:18px;margin:0 0 8px}
 .arch a{display:block;padding:10px 0;border-bottom:1px solid #e2dccd;color:#14213a;text-decoration:none}
@@ -115,6 +128,38 @@ def body_html(text):
     return intro_html, "".join(out)
 
 
+def load_auction():
+    p = os.path.join(ROOT, "data", "auction.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+
+
+def auction_box(day, reports):
+    cands = [r for r in reports if r["published"] <= day]
+    if not cands:
+        return ""
+    r = max(cands, key=lambda x: x["published"])
+    y, m = r["month"].split("-")
+
+    def arrow(now, prev):
+        d = round(now - prev, 1)
+        return f"전월 {prev}% ({'+' if d > 0 else ''}{d}%p)"
+
+    def grp(name, g):
+        rows = (f'<div class="row"><span>낙찰률</span><strong>{g["rate"]}%</strong></div>'
+                f'<div class="bar"><i style="width:{min(g["rate"],100)}%"></i></div><div class="prev">{arrow(g["rate"], g["rate_prev"])}</div>'
+                f'<div class="row"><span>낙찰가율</span><strong>{g["ratio"]}%</strong></div>'
+                f'<div class="bar"><i style="width:{min(g["ratio"],100)}%;background:#e2572b"></i></div><div class="prev">{arrow(g["ratio"], g["ratio_prev"])}</div>')
+        if "bidders" in g:
+            rows += f'<div class="row"><span>평균 응찰자</span><strong>{g["bidders"]}명</strong></div><div class="prev">전월 {g["bidders_prev"]}명</div>'
+        rows += f'<div class="row"><span>진행 건수</span><strong>{g["count"]:,}건</strong></div>'
+        return f'<div class="grp"><b>{name} 아파트</b>{rows}</div>'
+
+    links = " · ".join(f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a>' for n, u in r.get("links", []))
+    return (f'<div class="auc"><h2>🔨 이달의 경매 지표</h2><div class="sub">{esc(r["source"])} {y}년 {int(m)}월 기준 · {r["published"][5:7].lstrip("0")}월 {r["published"][8:].lstrip("0")}일 발표</div>'
+            f'<div class="grid">{grp("전국", r["national"])}{grp("서울", r["seoul"])}</div>'
+            f'<div class="note">{esc(r.get("note",""))}</div><div class="src">출처: {links}</div></div>')
+
+
 def page(title, desc, url, img, inner):
     return f"""<!doctype html>
 <html lang="ko">
@@ -147,6 +192,7 @@ def page(title, desc, url, img, inner):
 
 
 def main():
+    reports = load_auction()
     days = sorted([d for d in os.listdir(NEWS) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)], reverse=True)
     entries = []
     for d in days:
@@ -161,7 +207,7 @@ def main():
         img = f"{SITE}/news/{d}/thumb.jpg"
         inner = (f'<div class="date">{label(d)}</div><h1>{esc(meta["title"])}</h1>'
                  f'<img class="hero" src="thumb.jpg" alt="{esc(desc)}" width="1200" height="630">'
-                 f"{intro}{content}"
+                 f"{intro}{auction_box(d, reports)}{content}"
                  f'<div class="arch"><a href="/">← 최신 뉴스와 지난 뉴스 목록</a></div>')
         open(os.path.join(p, "index.html"), "w", encoding="utf-8").write(page(title, desc, url, img, inner))
         entries.append((d, meta, intro, content, title, desc))
@@ -171,7 +217,7 @@ def main():
         arch = "".join(f'<a href="/news/{e[0]}/"><span>{label(e[0])}</span>{esc(e[1]["title"])}</a>' for e in entries)
         inner = (f'<div class="date">오늘의 간추린 뉴스 · {label(d)}</div><h1>{esc(meta["title"])}</h1>'
                  f'<a href="/news/{d}/"><img class="hero" src="/news/{d}/thumb.jpg" alt="{esc(desc)}" width="1200" height="630"></a>'
-                 f"{intro}{content}"
+                 f"{intro}{auction_box(d, reports)}{content}"
                  f'<div class="arch"><h2>지난 뉴스</h2>{arch}</div>')
         open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(
             page("간추린 뉴스 | 매일 아침 부동산 · 경제", desc, SITE + "/", f"{SITE}/news/{d}/thumb.jpg", inner))
