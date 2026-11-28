@@ -41,6 +41,9 @@ h1{font-size:26px;line-height:1.35;margin:6px 0 16px}
 .auc .bar{height:8px;border-radius:4px;background:#eee7d8;overflow:hidden}
 .auc .bar i{display:block;height:100%;background:#1f5bc4;border-radius:4px}
 .auc .prev{font-size:12px;color:#8a8f9c}
+.auc h3{font-size:15px;margin:20px 0 4px;padding-top:12px;border-top:1px solid #eee7d8}
+.auc .item2{margin:8px 0;font-size:14px;color:#3b4660}
+.auc .item2 b{color:#14213a;display:block}
 .auc .note{margin-top:12px;font-size:14px;color:#3b4660}
 .auc .src{margin-top:6px}
 @media(max-width:420px){.auc .grid{grid-template-columns:minmax(0,1fr)}}
@@ -140,24 +143,55 @@ def auction_box(day, reports):
     r = max(cands, key=lambda x: x["published"])
     y, m = r["month"].split("-")
 
-    def arrow(now, prev):
+    def chg(now, prev, unit="%p"):
         d = round(now - prev, 1)
-        return f"전월 {prev}% ({'+' if d > 0 else ''}{d}%p)"
+        return f"{'+' if d > 0 else ''}{d}{unit}"
+
+    def bar(v, color="#1f5bc4"):
+        return f'<div class="bar"><i style="width:{min(v,100)}%;background:{color}"></i></div>'
 
     def grp(name, g):
-        rows = (f'<div class="row"><span>낙찰률</span><strong>{g["rate"]}%</strong></div>'
-                f'<div class="bar"><i style="width:{min(g["rate"],100)}%"></i></div><div class="prev">{arrow(g["rate"], g["rate_prev"])}</div>'
-                f'<div class="row"><span>낙찰가율</span><strong>{g["ratio"]}%</strong></div>'
-                f'<div class="bar"><i style="width:{min(g["ratio"],100)}%;background:#e2572b"></i></div><div class="prev">{arrow(g["ratio"], g["ratio_prev"])}</div>')
+        rows = (f'<div class="row"><span>낙찰률</span><strong>{g["rate"]}%</strong></div>{bar(g["rate"])}'
+                f'<div class="prev">전월 {g["rate_prev"]}% ({chg(g["rate"], g["rate_prev"])})</div>'
+                f'<div class="row"><span>낙찰가율</span><strong>{g["ratio"]}%</strong></div>{bar(g["ratio"], "#e2572b")}'
+                f'<div class="prev">전월 {g["ratio_prev"]}% ({chg(g["ratio"], g["ratio_prev"])})</div>')
         if "bidders" in g:
             rows += f'<div class="row"><span>평균 응찰자</span><strong>{g["bidders"]}명</strong></div><div class="prev">전월 {g["bidders_prev"]}명</div>'
-        rows += f'<div class="row"><span>진행 건수</span><strong>{g["count"]:,}건</strong></div>'
+        sold = round(g["count"] * g["rate"] / 100)
+        rows += (f'<div class="row"><span>진행 건수</span><strong>{g["count"]:,}건</strong></div>'
+                 f'<div class="row"><span>낙찰 건수</span><strong>약 {sold:,}건</strong></div><div class="prev">진행 건수 × 낙찰률로 계산</div>')
         return f'<div class="grp"><b>{name} 아파트</b>{rows}</div>'
 
+    html_ = (f'<div class="auc"><h2>🔨 이달의 경매 지표</h2><div class="sub">{esc(r["source"])} 등 · {y}년 {int(m)}월 기준 · '
+             f'{int(r["published"][5:7])}월 {int(r["published"][8:])}일 발표</div>'
+             f'<div class="grid">{grp("전국", r["national"])}{grp("서울", r["seoul"])}</div>')
+
+    if r.get("regions"):
+        rows = "".join(f'<div class="row"><span>{esc(x["name"])}</span><strong>{x["ratio"]}%</strong></div>{bar(x["ratio"], "#e2572b")}'
+                       f'<div class="prev">전월 {x["prev"]}% ({chg(x["ratio"], x["prev"])})</div>' for x in r["regions"])
+        html_ += f'<h3>지역별 아파트 낙찰가율</h3>{rows}'
+    if r.get("bands"):
+        rows = "".join(f'<div class="row"><span>{esc(x["name"])}</span><strong>낙찰가율 {x["ratio"]}% · 낙찰률 {x["rate"]}%</strong></div>' for x in r["bands"])
+        html_ += f'<h3>가격대별 (서울 아파트)</h3>{rows}'
+    if r.get("types"):
+        rows = ""
+        for x in r["types"]:
+            detail = f'진행 {x["count"]:,}건'
+            if "rate" in x:
+                detail += f' · 낙찰률 {x["rate"]}% ({chg(x["rate"], x["rate_prev"])}) · 낙찰가율 {x["ratio"]}% ({chg(x["ratio"], x["ratio_prev"])})'
+            rows += f'<div class="item2"><b>{esc(x["name"])}</b><div>{detail}</div><div class="prev">{esc(x.get("memo",""))}</div></div>'
+        html_ += f'<h3>용도별</h3>{rows}'
+    if r.get("filings"):
+        f = r["filings"]
+        html_ += (f'<h3>선행지표: 새로 경매에 들어가는 물건</h3>'
+                  f'<div class="row"><span>{esc(f["label"])}</span><strong>{f["now"]:,}건</strong></div><div class="prev">전월 {f["prev"]:,}건 · 몇 달 뒤 경매 물건으로 나와요</div>'
+                  f'<div class="row"><span>{esc(f["sold_label"])}</span><strong>{f["sold"]:,}건</strong></div><div class="prev">전월 {f["sold_prev"]:,}건 · 출처 {esc(f["source"])}</div>')
+    if r.get("picks"):
+        rows = "".join(f'<div class="item2"><b>{esc(x["tag"])}</b><div>{esc(x["text"])}</div></div>' for x in r["picks"])
+        html_ += f'<h3>이달의 물건</h3>{rows}'
     links = " · ".join(f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a>' for n, u in r.get("links", []))
-    return (f'<div class="auc"><h2>🔨 이달의 경매 지표</h2><div class="sub">{esc(r["source"])} {y}년 {int(m)}월 기준 · {r["published"][5:7].lstrip("0")}월 {r["published"][8:].lstrip("0")}일 발표</div>'
-            f'<div class="grid">{grp("전국", r["national"])}{grp("서울", r["seoul"])}</div>'
-            f'<div class="note">{esc(r.get("note",""))}</div><div class="src">출처: {links}</div></div>')
+    html_ += f'<div class="note">{esc(r.get("note",""))}</div><div class="src">출처: {links}</div></div>'
+    return html_
 
 
 def page(title, desc, url, img, inner):

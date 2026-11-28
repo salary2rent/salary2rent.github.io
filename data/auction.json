@@ -3,9 +3,29 @@
   "month": "2026-10",
   "published": "2026-11-05",
   "source": "지지옥션 경매동향보고서",
-  "links": [["한국경제", "https://www.hankyung.com/article/2026110589771"], ["이투데이", "https://www.etoday.co.kr/news/view/2644464"]],
+  "links": [["한국경제", "https://www.hankyung.com/article/2026110589771"], ["이투데이", "https://www.etoday.co.kr/news/view/2644464"], ["인천in", "http://www.incheonin.com/news/articleView.html?idxno=122054"], ["충남일보", "http://www.chungnamilbo.co.kr/news/articleView.html?idxno=918928"], ["이투데이(상가)", "https://www.etoday.co.kr/news/view/2649820"], ["아주경제(임의경매)", "https://www.ajunews.com/view/20261127175258258"]],
   "national": {"count": 3851, "rate": 33.9, "rate_prev": 35.4, "ratio": 85.2, "ratio_prev": 85.9, "bidders": 5.4, "bidders_prev": 5.8},
   "seoul": {"count": 261, "rate": 21.8, "rate_prev": 35.3, "ratio": 100.1, "ratio_prev": 94.7},
-  "note": "서울은 낙찰률이 3년 6개월 만에 가장 낮았지만, 낙찰가율은 석 달 만에 100%를 넘었어요. 감정가 15억 원 이하 아파트의 낙찰가율은 103.6%였어요."
+  "regions": [
+   {"name": "서울", "ratio": 100.1, "prev": 94.7},
+   {"name": "경기", "ratio": 87.3, "prev": 88.8},
+   {"name": "충북", "ratio": 83.9, "prev": 81.1},
+   {"name": "세종", "ratio": 83.6, "prev": 81.5},
+   {"name": "인천", "ratio": 79.7, "prev": 81.1}
+  ],
+  "bands": [
+   {"name": "서울 15억 이하", "rate": 21.4, "ratio": 103.6},
+   {"name": "서울 25억 이상", "rate": 13.6, "ratio": 97.1}
+  ],
+  "types": [
+   {"name": "전국 업무·상업시설", "count": 8504, "rate": 21.0, "rate_prev": 19.6, "ratio": 45.6, "ratio_prev": 50.2, "memo": "낙찰가율 10년 2개월 만에 최저"},
+   {"name": "서울 빌라(연립·다세대)", "count": 2256, "memo": "월간 진행 건수 역대 최다"}
+  ],
+  "filings": {"label": "서울 집합건물 임의경매 개시결정등기 신청", "now": 419, "prev": 690, "sold_label": "서울 집합건물 임의경매 매각(소유권이전)", "sold": 249, "sold_prev": 210, "source": "대법원 등기정보광장"},
+  "picks": [
+   {"tag": "최고가 낙찰", "text": "서울 서대문구 대현동 이룸타워 상가. 감정가 421억 6,300만 원의 66.7%인 281억 1,000만 원에 낙찰"},
+   {"tag": "최다 응찰", "text": "충남 당진 다가구주택에 35명이 응찰해 전국 최다 경쟁"}
+  ],
+  "note": "전국 아파트 경매는 12년 7개월 만에 가장 많이 나왔지만 낙찰 지표는 조금 나빠졌어요. 서울은 15억 원 이하 아파트로 응찰이 몰렸고, 상가는 감정가의 절반에도 못 미치게 팔리고 있어요."
  }
 ]
