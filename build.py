@@ -31,7 +31,7 @@ h1{font-size:26px;line-height:1.35;margin:6px 0 16px}
 .src a{color:#6b7386}
 .plain{margin:6px 0 0 0;padding-left:18px}
 .note{margin-top:28px;font-size:13px;color:#6b7386}
-.auc{margin-top:26px;background:#fff;border-radius:10px;padding:16px 18px;border-top:4px solid #e2572b}
+.auc{margin-top:30px;background:#fff;border-radius:10px;padding:16px 18px;border-top:4px solid #e2572b}
 .auc h2{margin:0;font-size:18px}
 .auc .sub{font-size:13px;color:#6b7386;margin:2px 0 12px}
 .auc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -207,7 +207,7 @@ def main():
         img = f"{SITE}/news/{d}/thumb.jpg"
         inner = (f'<div class="date">{label(d)}</div><h1>{esc(meta["title"])}</h1>'
                  f'<img class="hero" src="thumb.jpg" alt="{esc(desc)}" width="1200" height="630">'
-                 f"{intro}{auction_box(d, reports)}{content}"
+                 f"{intro}{content}{auction_box(d, reports)}"
                  f'<div class="arch"><a href="/">← 최신 뉴스와 지난 뉴스 목록</a></div>')
         open(os.path.join(p, "index.html"), "w", encoding="utf-8").write(page(title, desc, url, img, inner))
         entries.append((d, meta, intro, content, title, desc))
@@ -217,7 +217,7 @@ def main():
         arch = "".join(f'<a href="/news/{e[0]}/"><span>{label(e[0])}</span>{esc(e[1]["title"])}</a>' for e in entries)
         inner = (f'<div class="date">오늘의 간추린 뉴스 · {label(d)}</div><h1>{esc(meta["title"])}</h1>'
                  f'<a href="/news/{d}/"><img class="hero" src="/news/{d}/thumb.jpg" alt="{esc(desc)}" width="1200" height="630"></a>'
-                 f"{intro}{auction_box(d, reports)}{content}"
+                 f"{intro}{content}{auction_box(d, reports)}"
                  f'<div class="arch"><h2>지난 뉴스</h2>{arch}</div>')
         open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(
             page("간추린 뉴스 | 매일 아침 부동산 · 경제", desc, SITE + "/", f"{SITE}/news/{d}/thumb.jpg", inner))
