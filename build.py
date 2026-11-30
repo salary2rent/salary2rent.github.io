@@ -47,6 +47,19 @@ h1{font-size:26px;line-height:1.35;margin:6px 0 16px}
 .auc .note{margin-top:12px;font-size:14px;color:#3b4660}
 .auc .src{margin-top:6px}
 @media(max-width:420px){.auc .grid{grid-template-columns:minmax(0,1fr)}}
+.nums{margin:16px 0 6px;background:#fff;border-radius:10px;padding:14px 16px;border-top:4px solid #14213a}
+.nums h2{margin:0 0 6px;font-size:17px}
+.nums table{width:100%;border-collapse:collapse;font-size:15px}
+.nums td{padding:8px 4px;border-bottom:1px solid #eee7d8;vertical-align:baseline}
+.nums tr:last-child td{border-bottom:0}
+.nums .k{color:#3b4660}
+.nums .k{width:46%}
+.nums .v{text-align:right;font-weight:900;color:#14213a;font-size:16px}
+.nums .c{display:block;font-size:12px;font-weight:700}
+.nums .up{color:#c2441a}.nums .dn{color:#1f5bc4}.nums .eq{color:#8a8f9c}
+.nums .a{display:block;font-size:12px;color:#8a8f9c;font-weight:400}
+.nums .s{font-size:12px;color:#8a8f9c;margin-top:6px}
+.nums .s a{color:#8a8f9c}
 .arch{margin-top:40px}
 .arch h2{font-size:18px;margin:0 0 8px}
 .arch a{display:block;padding:10px 0;border-bottom:1px solid #e2dccd;color:#14213a;text-decoration:none}
@@ -309,6 +322,52 @@ def auction_page(reports, today):
     return title, desc, inner, last
 
 
+def numbers_box(folder):
+    """news/YYYY-MM-DD/numbers.json -> '숫자로 보는 오늘' 표. 파일이 없거나 비면 빈 문자열."""
+    p = os.path.join(folder, "numbers.json")
+    if not os.path.exists(p):
+        return ""
+    try:
+        items = json.load(open(p, encoding="utf-8")).get("items", [])
+    except Exception:
+        return ""
+    rows, srcs = "", {}
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    for it in items:
+        if it.get("value") in (None, ""):
+            continue
+        unit = it.get("unit", "")
+        v, pv = it["value"], it.get("prev")
+        val = (f"{v:,}" if num(v) else str(v)) + (unit if num(v) else "")
+        chg = it.get("change", "")
+        cls = "eq"
+        if not chg and num(v) and num(pv):
+            d = round(v - pv, 2)
+            du = "%p" if unit == "%" else unit
+            if d == 0:
+                chg = "변동 없음"
+            else:
+                chg = f"{'▲' if d > 0 else '▼'} {abs(d):,}{du}"
+                if unit not in ("%",) and pv:
+                    chg += f" ({abs(d) / pv * 100:.2f}%)"
+            cls = "up" if d > 0 else ("dn" if d < 0 else "eq")
+        elif chg:
+            cls = "up" if chg.startswith(("▲", "+")) else ("dn" if chg.startswith(("▼", "-")) else "eq")
+        if chg and it.get("prev_label"):
+            chg = f"{it['prev_label']} 대비 {chg}"
+        asof = f'<span class="a">{esc(it.get("asof", ""))}</span>' if it.get("asof") else ""
+        chg_html = f'<span class="c {cls}">{esc(chg)}</span>' if chg else ""
+        rows += f'<tr><td class="k">{esc(it["name"])}{asof}</td><td class="v">{esc(val)}{chg_html}</td></tr>'
+        if it.get("url"):
+            srcs.setdefault((it["url"], it.get("src") or ""), []).append(re.sub(r"\s*\(.*?\)", "", it["name"]))
+    if not rows:
+        return ""
+    links = [f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc("·".join(ns))}{f"({esc(sn)})" if sn else ""}</a>'
+             for (u, sn), ns in srcs.items()]
+    src = f'<div class="s">출처: {" · ".join(links)}</div>' if links else ""
+    return f'<div class="nums"><h2>📊 숫자로 보는 오늘</h2><table>{rows}</table>{src}</div>'
+
+
 def page(title, desc, url, img, inner):
     verify = "".join(f'<meta name="{esc(n)}" content="{esc(c)}">\n' for n, c in VERIFY)
     return f"""<!doctype html>
@@ -359,7 +418,7 @@ def main():
         img = f"{SITE}/news/{d}/thumb.jpg"
         inner = (f'<div class="date">{label(d)}</div><h1>{esc(meta["title"])}</h1>'
                  f'<img class="hero" src="thumb.jpg" alt="{esc(desc)}" width="1200" height="630">'
-                 f"{intro}{content}{auction_box(d, reports)}"
+                 f"{intro}{numbers_box(p)}{content}{auction_box(d, reports)}"
                  f'<div class="arch"><a href="/">← 최신 뉴스와 지난 뉴스 목록</a></div>')
         open(os.path.join(p, "index.html"), "w", encoding="utf-8").write(page(title, desc, url, img, inner))
         entries.append((d, meta, intro, content, title, desc))
@@ -369,7 +428,7 @@ def main():
         arch = "".join(f'<a href="/news/{e[0]}/"><span>{label(e[0])}</span>{esc(e[1]["title"])}</a>' for e in entries)
         inner = (f'<div class="date">오늘의 간추린 뉴스 · {label(d)}</div><h1>{esc(meta["title"])}</h1>'
                  f'<a href="/news/{d}/"><img class="hero" src="/news/{d}/thumb.jpg" alt="{esc(desc)}" width="1200" height="630"></a>'
-                 f"{intro}{content}{auction_box(d, reports)}"
+                 f"{intro}{numbers_box(os.path.join(NEWS, d))}{content}{auction_box(d, reports)}"
                  f'<div class="arch"><h2>지난 뉴스</h2>{arch}</div>')
         open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(
             page("간추린 뉴스 | 매일 아침 부동산 · 경제", desc, SITE + "/", f"{SITE}/news/{d}/thumb.jpg", inner))
