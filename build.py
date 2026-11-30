@@ -52,7 +52,27 @@ h1{font-size:26px;line-height:1.35;margin:6px 0 16px}
 .arch a{display:block;padding:10px 0;border-bottom:1px solid #e2dccd;color:#14213a;text-decoration:none}
 .arch a span{color:#6b7386;font-size:13px;margin-right:8px}
 footer{text-align:center;font-size:12px;color:#8a8f9c;padding:24px 16px 40px}
+nav.nav{background:#1b2a47;text-align:center;padding:8px 16px;font-size:14px}
+nav.nav a{color:#f4c98a;text-decoration:none;margin:0 10px;font-weight:700}
+.more{display:inline-block;margin-top:12px;font-size:14px;font-weight:700}
+.chart{background:#fff;border-radius:10px;padding:14px 14px 8px;margin-top:14px}
+.chart h2{font-size:17px;margin:0 0 2px}
+.chart .sub{font-size:13px;color:#6b7386;margin:0 0 6px}
+.chart svg{width:100%;max-width:620px;height:auto;display:block;margin:0 auto}
+.legend{font-size:13px;color:#3b4660;margin:4px 0 0}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin:0 6px 0 12px}
+.tbl{overflow-x:auto;margin-top:14px;background:#fff;border-radius:10px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+.tbl th,.tbl td{padding:8px 10px;text-align:right;border-bottom:1px solid #eee7d8}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{background:#14213a;color:#fff;font-weight:700}
+.tbl tbody tr:first-child td{font-weight:700}
+.srcs{font-size:13px;color:#6b7386;margin-top:14px}
+.srcs a{color:#6b7386}
 """
+
+# 검색엔진 소유 확인용 meta 태그 (예: ["naver-site-verification", "코드"])
+VERIFY = []
 
 SUN = '<svg class="sun" width="160" height="28" viewBox="0 0 320 54" aria-hidden="true"><circle cx="160" cy="52" r="50" fill="#e2572b"></circle><rect x="0" y="50" width="320" height="4" fill="#f4efe4"></rect></svg>'
 
@@ -136,7 +156,7 @@ def load_auction():
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
 
 
-def auction_box(day, reports):
+def auction_box(day, reports, more=True):
     cands = [r for r in reports if r["published"] <= day]
     if not cands:
         return ""
@@ -190,11 +210,107 @@ def auction_box(day, reports):
         rows = "".join(f'<div class="item2"><b>{esc(x["tag"])}</b><div>{esc(x["text"])}</div></div>' for x in r["picks"])
         html_ += f'<h3>이달의 물건</h3>{rows}'
     links = " · ".join(f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a>' for n, u in r.get("links", []))
-    html_ += f'<div class="note">{esc(r.get("note",""))}</div><div class="src">출처: {links}</div></div>'
+    html_ += (f'<div class="note">{esc(r.get("note",""))}</div><div class="src">출처: {links}</div>'
+              + ('<a class="more" href="/auction/">월별 낙찰가율·낙찰률 추이 보기 →</a>' if more else '') + '</div>')
     return html_
 
 
+def load_history():
+    """월별 기본 지표: data/auction_history.json(과거) + data/auction.json(최근). 같은 달은 auction.json 우선."""
+    p = os.path.join(ROOT, "data", "auction_history.json")
+    hist = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+    by = {h["month"]: h for h in hist}
+    for r in load_auction():
+        by[r["month"]] = r
+    return [by[k] for k in sorted(by)]
+
+
+def line_chart(months, series, unit="%"):
+    """series: [(이름, 색, [값 또는 None])] -> 반응형 SVG 꺾은선."""
+    W, H, L, R, T, B = 560, 280, 46, 74, 14, 34
+    vals = [v for _, _, vs in series for v in vs if v is not None]
+    if not vals:
+        return ""
+    lo, hi = min(vals), max(vals)
+    pad = max((hi - lo) * 0.15, 1)
+    lo, hi = lo - pad, hi + pad
+    n = len(months)
+    x = lambda i: L + (W - L - R) * (i / (n - 1) if n > 1 else 0.5)
+    y = lambda v: T + (H - T - B) * (1 - (v - lo) / (hi - lo))
+    g = []
+    for k in range(5):
+        v = lo + (hi - lo) * k / 4
+        g.append(f'<line x1="{L}" x2="{W-R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#eee7d8"/>'
+                 f'<text x="{L-6}" y="{y(v)+4:.1f}" text-anchor="end" font-size="15" fill="#8a8f9c">{v:.0f}</text>')
+    step = 1 if n <= 6 else (2 if n <= 12 else 3)
+    for i, m in enumerate(months):
+        if i % step == 0 or i == n - 1:
+            yy, mm = m.split("-")
+            lab = f"{int(mm)}월" if mm != "01" and i else f"{yy[2:]}.{int(mm)}월"
+            g.append(f'<text x="{x(i):.1f}" y="{H-8}" text-anchor="middle" font-size="15" fill="#6b7386">{lab}</text>')
+    for name, color, vs in series:
+        pts = [(x(i), y(v)) for i, v in enumerate(vs) if v is not None]
+        # 빈 달은 선을 끊지 않고 이어 그림
+        if len(pts) > 1:
+            g.append(f'<polyline fill="none" stroke="{color}" stroke-width="3" stroke-linejoin="round" points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}"/>')
+        for a, b in pts:
+            g.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="3.5" fill="{color}"/>')
+        last = [v for v in vs if v is not None]
+        if last:
+            a, b = pts[-1]
+            g.append(f'<text x="{a+8:.1f}" y="{b+4:.1f}" font-size="17" font-weight="700" fill="{color}">{last[-1]}{unit}</text>')
+    legend = "".join(f'<i style="background:{c}"></i>{esc(nm)}' for nm, c, _ in series)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="월별 추이 그래프">{"".join(g)}</svg>'
+            f'<div class="legend">{legend}</div>')
+
+
+def auction_page(reports, today):
+    hist = load_history()
+    if not hist:
+        return None
+    months = [h["month"] for h in hist]
+    get = lambda grp, key: [h.get(grp, {}).get(key) for h in hist]
+    N, S = "#1f5bc4", "#e2572b"
+    first, last = months[0], months[-1]
+    span = f"{first[:4]}년 {int(first[5:])}월~{last[:4]}년 {int(last[5:])}월"
+    lh = hist[-1]
+    lead = (f"법원 아파트 경매의 낙찰가율(감정가 대비 낙찰가)과 낙찰률(진행 건수 대비 낙찰 건수)을 달마다 모았어요. "
+            f"지지옥션 월간 경매동향보고서를 보도한 기사를 바탕으로 했고, 매달 보고서가 나오면 새로 더해집니다. "
+            f"가장 최근인 {int(last[5:])}월 서울 아파트 낙찰가율은 {lh['seoul']['ratio']}%, 전국은 {lh['national']['ratio']}%였어요.")
+
+    def chart(title, sub, series, unit="%"):
+        return f'<div class="chart"><h2>{title}</h2><div class="sub">{sub}</div>{line_chart(months, series, unit)}</div>'
+
+    fmt = lambda v, u="": "–" if v is None else (f"{v:,}{u}" if isinstance(v, int) else f"{v}{u}")
+    rows = ""
+    for h in reversed(hist):
+        n, s = h.get("national", {}), h.get("seoul", {})
+        rows += (f'<tr><td>{h["month"][:4]}. {int(h["month"][5:])}월</td><td>{fmt(n.get("ratio"),"%")}</td><td>{fmt(n.get("rate"),"%")}</td>'
+                 f'<td>{fmt(n.get("count"))}</td><td>{fmt(n.get("bidders"),"명")}</td>'
+                 f'<td>{fmt(s.get("ratio"),"%")}</td><td>{fmt(s.get("rate"),"%")}</td><td>{fmt(s.get("count"))}</td></tr>')
+    table = ('<div class="tbl"><table><thead><tr><th>월</th><th>전국 낙찰가율</th><th>전국 낙찰률</th><th>전국 건수</th><th>평균 응찰자</th>'
+             f'<th>서울 낙찰가율</th><th>서울 낙찰률</th><th>서울 건수</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    srcs = "<br>".join(f'{h["month"][:4]}. {int(h["month"][5:])}월: ' + " · ".join(
+        f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(nm)}</a>' for nm, u in h.get("links", [])) for h in reversed(hist))
+    inner = (f'<div class="date">경매 지표 · {span}</div><h1>아파트 경매 낙찰가율·낙찰률 월별 추이</h1>'
+             f'<p class="intro">{esc(lead)}</p>'
+             + chart("아파트 낙찰가율", "감정가 대비 낙찰가 비율 · 100%를 넘으면 감정가보다 비싸게 낙찰",
+                     [("서울", S, get("seoul", "ratio")), ("전국", N, get("national", "ratio"))])
+             + chart("아파트 낙찰률", "경매 진행 건수 중 낙찰된 비율",
+                     [("서울", S, get("seoul", "rate")), ("전국", N, get("national", "rate"))])
+             + chart("전국 아파트 경매 진행 건수", "한 달 동안 경매가 진행된 아파트 수", [("전국", N, get("national", "count"))], "건")
+             + table
+             + '<p class="note">– 표시는 기사 두 곳 이상에서 확인하지 못해 비워 둔 칸이에요.</p>'
+             + auction_box(today, reports, more=False)
+             + f'<div class="srcs"><b>월별 출처</b><br>{srcs}</div>'
+             + '<div class="arch"><a href="/">← 오늘의 간추린 뉴스</a></div>')
+    title = f"아파트 경매 낙찰가율·낙찰률 추이 ({span}) | 서울·전국 월별 경매 지표"
+    desc = f"서울·전국 아파트 경매 낙찰가율, 낙찰률, 진행 건수, 평균 응찰자 수를 달마다 정리했어요. 최근 {int(last[5:])}월 서울 낙찰가율 {lh['seoul']['ratio']}%."
+    return title, desc, inner, last
+
+
 def page(title, desc, url, img, inner):
+    verify = "".join(f'<meta name="{esc(n)}" content="{esc(c)}">\n' for n, c in VERIFY)
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -212,12 +328,14 @@ def page(title, desc, url, img, inner):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="alternate" type="application/rss+xml" title="간추린 뉴스" href="{SITE}/feed.xml">
+{verify}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>{CSS}</style>
 </head>
 <body>
 <header class="top"><a href="/">{SUN}<div class="kick">MORNING BRIEFING</div><div class="brand">간추린 뉴스</div><div class="tag">매일 아침 부동산 · 경제</div></a></header>
+<nav class="nav"><a href="/">오늘의 뉴스</a><a href="/auction/">경매 지표</a></nav>
 <main>{inner}</main>
 <footer>뉴스 요약은 각 기사 내용을 줄인 것입니다. 정확한 내용은 출처 기사를 확인해 주세요.</footer>
 </body>
@@ -256,10 +374,34 @@ def main():
         open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(
             page("간추린 뉴스 | 매일 아침 부동산 · 경제", desc, SITE + "/", f"{SITE}/news/{d}/thumb.jpg", inner))
 
-    urls = [SITE + "/"] + [f"{SITE}/news/{e[0]}/" for e in entries]
+    today = entries[0][0] if entries else datetime.date.today().isoformat()
+    urls = [(SITE + "/", today)]
+    ap = auction_page(reports, today)
+    if ap:
+        title, desc, inner, last = ap
+        os.makedirs(os.path.join(ROOT, "auction"), exist_ok=True)
+        img = f"{SITE}/news/{today}/thumb.jpg"
+        open(os.path.join(ROOT, "auction", "index.html"), "w", encoding="utf-8").write(page(title, desc, SITE + "/auction/", img, inner))
+        pub = max(r["published"] for r in load_history())
+        urls.append((SITE + "/auction/", pub))
+    urls += [(f"{SITE}/news/{e[0]}/", e[0]) for e in entries]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sm += "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
+    sm += "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
+
+    # RSS (최근 30일)
+    def rfc822(d):
+        dt = datetime.datetime.fromisoformat(d + "T07:00:00+09:00")
+        return dt.strftime("%a, %d %b %Y %H:%M:%S +0900")
+    items = ""
+    for d, meta, intro, content, title, desc in entries[:30]:
+        u = f"{SITE}/news/{d}/"
+        items += (f"<item><title>{esc(title)}</title><link>{u}</link><guid isPermaLink=\"true\">{u}</guid>"
+                  f"<pubDate>{rfc822(d)}</pubDate><description>{esc(desc)}</description></item>\n")
+    rss = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+           f"<title>간추린 뉴스</title><link>{SITE}/</link><description>매일 아침 부동산 · 경제 뉴스를 간추려 올려요.</description>"
+           f"<language>ko</language>{('<lastBuildDate>' + rfc822(today) + '</lastBuildDate>') if entries else ''}\n{items}</channel></rss>\n")
+    open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8").write(rss)
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     open(os.path.join(ROOT, ".nojekyll"), "w").write("")
     print("built", len(entries), "days")

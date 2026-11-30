@@ -1,0 +1,249 @@
+[
+ {
+  "month": "2026-01",
+  "published": "2026-02-05",
+  "source": "지지옥션 경매동향보고서",
+  "national": {
+   "count": 3033,
+   "rate": 37.5,
+   "ratio": 88.8,
+   "bidders": 7.3
+  },
+  "seoul": {
+   "count": 174,
+   "rate": 44.3,
+   "ratio": 107.8
+  },
+  "links": [
+   [
+    "뉴시스",
+    "https://www.newsis.com/view/NISX20260205_0003504361"
+   ],
+   [
+    "데일리안",
+    "https://www.dailian.co.kr/news/view/1606925"
+   ]
+  ]
+ },
+ {
+  "month": "2026-02",
+  "published": "2026-03-09",
+  "source": "지지옥션 경매동향보고서",
+  "national": {
+   "count": 2248,
+   "rate": 37.3,
+   "ratio": 87.9,
+   "bidders": 7.6
+  },
+  "seoul": {
+   "count": 97,
+   "rate": 45.4,
+   "ratio": 101.7
+  },
+  "links": [
+   [
+    "머니투데이",
+    "https://www.mt.co.kr/estate/2026/03/09/2026030909542995272"
+   ],
+   [
+    "데일리안",
+    "https://www.dailian.co.kr/news/view/1618211"
+   ]
+  ]
+ },
+ {
+  "month": "2026-03",
+  "published": "2026-04-08",
+  "source": "지지옥션 경매동향보고서",
+  "national": {
+   "count": 3167,
+   "rate": 34.9,
+   "ratio": 87.3,
+   "bidders": 6.9
+  },
+  "seoul": {
+   "count": 161,
+   "rate": 43.5,
+   "ratio": 99.3
+  },
+  "links": [
+   [
+    "뉴시스",
+    "https://www.newsis.com/view/NISX20260408_0003582837"
+   ],
+   [
+    "머니투데이",
+    "https://www.mt.co.kr/estate/2026/04/08/2026040814562441898"
+   ]
+  ]
+ },
+ {
+  "month": "2026-04",
+  "published": "2026-05-08",
+  "source": "지지옥션 경매동향보고서",
+  "national": {
+   "count": 3409,
+   "rate": 35.7,
+   "ratio": 87.0
+  },
+  "seoul": {
+   "count": 152,
+   "rate": 48.7,
+   "ratio": 100.5
+  },
+  "links": [
+   [
+    "아주경제",
+    "https://www.ajunews.com/view/20260508141004927"
+   ],
+   [
+    "SBS Biz",
+    "https://biz.sbs.co.kr/amp/article/20000309069"
+   ],
+   [
+    "이투데이",
+    "https://www.etoday.co.kr/news/view/2582653"
+   ]
+  ]
+ },
+ {
+  "month": "2026-05",
+  "published": "2026-06-08",
+  "source": "지지옥션 경매동향보고서",
+  "national": {
+   "count": 3204,
+   "rate": 34.3,
+   "ratio": 87.3
+  },
+  "seoul": {
+   "count": 140,
+   "rate": 40.0,
+   "ratio": 100.8
+  },
+  "links": [
+   [
+    "디지털타임스",
+    "https://www.dt.co.kr/article/12066399"
+   ],
+   [
+    "한국경제",
+    "https://www.hankyung.com/article/2026060839501"
+   ],
+   [
+    "머니투데이",
+    "https://www.mt.co.kr/estate/2026/06/08/2026060810304326394"
+   ]
+  ]
+ },
+ {
+  "month": "2026-06",
+  "published": "2026-07-09",
+  "source": "지지옥션 경매동향보고서",
+  "national": {
+   "count": 3701,
+   "rate": 33.5,
+   "ratio": 86.9,
+   "bidders": 5.8
+  },
+  "seoul": {
+   "count": 150,
+   "rate": 34.0,
+   "ratio": 101.7
+  },
+  "links": [
+   [
+    "세계일보",
+    "https://www.segye.com/newsView/20260709508695"
+   ],
+   [
+    "이투데이",
+    "https://www.etoday.co.kr/news/view/2601971"
+   ]
+  ]
+ },
+ {
+  "month": "2026-07",
+  "published": "2026-08-06",
+  "source": "지지옥션 경매동향보고서",
+  "national": {
+   "count": 3755,
+   "rate": 37.3,
+   "ratio": 85.4,
+   "bidders": 5.3
+  },
+  "seoul": {
+   "count": 180,
+   "rate": 38.3,
+   "ratio": 101.0
+  },
+  "links": [
+   [
+    "이투데이",
+    "https://www.etoday.co.kr/news/view/2611885"
+   ],
+   [
+    "세계일보",
+    "https://www.segye.com/newsView/20260806507992"
+   ],
+   [
+    "머니투데이",
+    "https://www.mt.co.kr/article/2026080609381862759"
+   ]
+  ]
+ },
+ {
+  "month": "2026-08",
+  "published": "2026-09-07",
+  "source": "지지옥션 경매동향보고서",
+  "national": {
+   "count": 3614,
+   "rate": 35.4,
+   "ratio": 84.7,
+   "bidders": 5.3
+  },
+  "seoul": {
+   "rate": 37.1,
+   "ratio": 97.0
+  },
+  "links": [
+   [
+    "파이낸셜뉴스",
+    "https://www.fnnews.com/news/202609071354135458"
+   ],
+   [
+    "매일일보",
+    "https://www.m-i.kr/news/articleView.html?idxno=1410779"
+   ]
+  ]
+ },
+ {
+  "month": "2026-09",
+  "published": "2026-10-07",
+  "source": "지지옥션 경매동향보고서",
+  "national": {
+   "count": 3405,
+   "rate": 35.4,
+   "ratio": 85.9,
+   "bidders": 5.8
+  },
+  "seoul": {
+   "count": 201,
+   "rate": 35.3,
+   "ratio": 94.7
+  },
+  "links": [
+   [
+    "세계일보",
+    "https://www.segye.com/newsView/20261007504804"
+   ],
+   [
+    "파이낸셜뉴스",
+    "https://www.fnnews.com/news/202610071018029289"
+   ],
+   [
+    "아이뉴스24",
+    "https://inews24.com/view/2012732"
+   ]
+  ]
+ }
+]

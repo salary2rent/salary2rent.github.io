@@ -2,5 +2,7 @@
 
 매일 아침 부동산 · 경제 뉴스를 간추려 올리는 사이트입니다. https://salary2rent.github.io
 
-- 글: `news/YYYY-MM-DD/` (body.txt, meta.json, thumb.png)
-- 빌드: `python3 build.py` → 각 날짜 페이지와 index.html, sitemap.xml 생성
+- 글: `news/YYYY-MM-DD/` (body.txt, meta.json, thumb.jpg)
+- 경매 지표: `data/auction.json`(매달 상세, 예약 작업이 추가) + `data/auction_history.json`(2026년 1~9월 기본 지표)
+- 빌드: `python3 build.py` → 각 날짜 페이지, index.html, auction/index.html(월별 추이), feed.xml(RSS), sitemap.xml 생성
+- 검색엔진 확인 태그는 build.py 맨 위 `VERIFY` 목록에 넣으면 모든 페이지에 들어갑니다.
