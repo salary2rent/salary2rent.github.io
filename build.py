@@ -72,7 +72,7 @@ nav.nav a{color:#f4c98a;text-decoration:none;margin:0 10px;font-weight:700}
 """
 
 # 검색엔진 소유 확인용 meta 태그 (예: ["naver-site-verification", "코드"])
-VERIFY = []
+VERIFY = [["naver-site-verification", "87fc284e38eb2542f8fc1d98085621a197d59d9b"]]
 
 SUN = '<svg class="sun" width="160" height="28" viewBox="0 0 320 54" aria-hidden="true"><circle cx="160" cy="52" r="50" fill="#e2572b"></circle><rect x="0" y="50" width="320" height="4" fill="#f4efe4"></rect></svg>'
 
