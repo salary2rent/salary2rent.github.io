@@ -95,7 +95,7 @@ nav.nav a{color:#f4c98a;text-decoration:none;margin:0 8px;font-weight:700;white-
 """
 
 # 방문 통계: GoatCounter 사이트 코드 (예: "salary2rent"). 비워 두면 통계 코드를 넣지 않음
-GOATCOUNTER = ""
+GOATCOUNTER = "salary2rent"
 
 # 검색엔진 소유 확인용 meta 태그 (예: ["naver-site-verification", "코드"])
 VERIFY = [["naver-site-verification", "87fc284e38eb2542f8fc1d98085621a197d59d9b"]]
