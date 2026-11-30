@@ -60,13 +60,23 @@ h1{font-size:26px;line-height:1.35;margin:6px 0 16px}
 .nums .a{display:block;font-size:12px;color:#8a8f9c;font-weight:400}
 .nums .s{font-size:12px;color:#8a8f9c;margin-top:6px}
 .nums .s a{color:#8a8f9c}
+.tlist{margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips a{background:#fff;border:1px solid #e2dccd;border-radius:999px;padding:6px 14px;text-decoration:none;color:#14213a;font-size:14px;font-weight:700}
+.chips a b{color:#c2441a;margin-left:4px}
+.chips a.on{background:#14213a;color:#fff;border-color:#14213a}
+.item .meta{font-size:13px;color:#6b7386;margin-bottom:4px}
+.item .meta a{color:#6b7386}
+.topcard{display:block;background:#fff;border-radius:10px;padding:14px 16px;margin-top:10px;text-decoration:none;color:#14213a}
+.topcard b{font-size:17px}
+.topcard span{display:block;font-size:13px;color:#6b7386;margin-top:2px}
 .arch{margin-top:40px}
 .arch h2{font-size:18px;margin:0 0 8px}
 .arch a{display:block;padding:10px 0;border-bottom:1px solid #e2dccd;color:#14213a;text-decoration:none}
 .arch a span{color:#6b7386;font-size:13px;margin-right:8px}
 footer{text-align:center;font-size:12px;color:#8a8f9c;padding:24px 16px 40px}
 nav.nav{background:#1b2a47;text-align:center;padding:8px 16px;font-size:14px}
-nav.nav a{color:#f4c98a;text-decoration:none;margin:0 10px;font-weight:700}
+nav.nav a{color:#f4c98a;text-decoration:none;margin:0 8px;font-weight:700;white-space:nowrap;display:inline-block}
 .more{display:inline-block;margin-top:12px;font-size:14px;font-weight:700}
 .chart{background:#fff;border-radius:10px;padding:14px 14px 8px;margin-top:14px}
 .chart h2{font-size:17px;margin:0 0 2px}
@@ -83,6 +93,9 @@ nav.nav a{color:#f4c98a;text-decoration:none;margin:0 10px;font-weight:700}
 .srcs{font-size:13px;color:#6b7386;margin-top:14px}
 .srcs a{color:#6b7386}
 """
+
+# 방문 통계: GoatCounter 사이트 코드 (예: "salary2rent"). 비워 두면 통계 코드를 넣지 않음
+GOATCOUNTER = ""
 
 # 검색엔진 소유 확인용 meta 태그 (예: ["naver-site-verification", "코드"])
 VERIFY = [["naver-site-verification", "87fc284e38eb2542f8fc1d98085621a197d59d9b"]]
@@ -238,15 +251,19 @@ def load_history():
     return [by[k] for k in sorted(by)]
 
 
-def line_chart(months, series, unit="%"):
+def line_chart(months, series, unit="%", labels=None):
     """series: [(이름, 색, [값 또는 None])] -> 반응형 SVG 꺾은선."""
     W, H, L, R, T, B = 560, 280, 46, 74, 14, 34
     vals = [v for _, _, vs in series for v in vs if v is not None]
     if not vals:
         return ""
     lo, hi = min(vals), max(vals)
-    pad = max((hi - lo) * 0.15, 1)
+    pad = max((hi - lo) * 0.15, 1 if hi - lo >= 2 or abs(hi) >= 50 else 0.1)
     lo, hi = lo - pad, hi + pad
+    tick = (lambda v: f"{v:,.0f}") if hi - lo >= 4 else (lambda v: f"{v:.2f}")
+    L = max(L, 9 * max(len(tick(lo)), len(tick(hi))) + 8)
+    lastlab = [f"{v:,}" if abs(v) >= 1000 else str(v) for _, _, vs in series for v in vs[-1:] if v is not None]
+    R = max(R, 10 * max((len(x) + len(unit) for x in lastlab), default=0) + 16)
     n = len(months)
     x = lambda i: L + (W - L - R) * (i / (n - 1) if n > 1 else 0.5)
     y = lambda v: T + (H - T - B) * (1 - (v - lo) / (hi - lo))
@@ -254,12 +271,15 @@ def line_chart(months, series, unit="%"):
     for k in range(5):
         v = lo + (hi - lo) * k / 4
         g.append(f'<line x1="{L}" x2="{W-R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#eee7d8"/>'
-                 f'<text x="{L-6}" y="{y(v)+4:.1f}" text-anchor="end" font-size="15" fill="#8a8f9c">{v:.0f}</text>')
+                 f'<text x="{L-6}" y="{y(v)+4:.1f}" text-anchor="end" font-size="15" fill="#8a8f9c">{tick(v)}</text>')
     step = 1 if n <= 6 else (2 if n <= 12 else 3)
     for i, m in enumerate(months):
         if i % step == 0 or i == n - 1:
-            yy, mm = m.split("-")
-            lab = f"{int(mm)}월" if mm != "01" and i else f"{yy[2:]}.{int(mm)}월"
+            if labels:
+                lab = labels[i]
+            else:
+                yy, mm = m.split("-")
+                lab = f"{int(mm)}월" if mm != "01" and i else f"{yy[2:]}.{int(mm)}월"
             g.append(f'<text x="{x(i):.1f}" y="{H-8}" text-anchor="middle" font-size="15" fill="#6b7386">{lab}</text>')
     for name, color, vs in series:
         pts = [(x(i), y(v)) for i, v in enumerate(vs) if v is not None]
@@ -271,7 +291,8 @@ def line_chart(months, series, unit="%"):
         last = [v for v in vs if v is not None]
         if last:
             a, b = pts[-1]
-            g.append(f'<text x="{a+8:.1f}" y="{b+4:.1f}" font-size="17" font-weight="700" fill="{color}">{last[-1]}{unit}</text>')
+            lv = last[-1]
+            g.append(f'<text x="{a+8:.1f}" y="{b+4:.1f}" font-size="17" font-weight="700" fill="{color}">{f"{lv:,}" if isinstance(lv, (int, float)) and abs(lv) >= 1000 else lv}{unit}</text>')
     legend = "".join(f'<i style="background:{c}"></i>{esc(nm)}' for nm, c, _ in series)
     return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="월별 추이 그래프">{"".join(g)}</svg>'
             f'<div class="legend">{legend}</div>')
@@ -365,11 +386,170 @@ def numbers_box(folder):
     links = [f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc("·".join(ns))}{f"({esc(sn)})" if sn else ""}</a>'
              for (u, sn), ns in srcs.items()]
     src = f'<div class="s">출처: {" · ".join(links)}</div>' if links else ""
-    return f'<div class="nums"><h2>📊 숫자로 보는 오늘</h2><table>{rows}</table>{src}</div>'
+    return (f'<div class="nums"><h2>📊 숫자로 보는 오늘</h2><table>{rows}</table>{src}'
+            f'<a class="more" href="/numbers/">날짜별 추이 보기 →</a></div>')
+
+
+TOPICS = [
+    ("loan", "금리·대출", "주담대, 가계대출, 코픽스, 기준금리 등 대출과 금리 뉴스",
+     ["주담대", "대출", "코픽스", "기준금리", "금통위", "DSR", "LTV", "고정금리", "변동금리", "가계부채"]),
+    ("price", "집값·거래", "아파트값 주간 동향, 매수심리, 매물과 거래량 뉴스",
+     ["아파트값", "집값", "매매가", "매수우위", "전망지수", "매물", "거래량", "매매 거래", "선도아파트", "실거래", "급매", "매수 비중", "아파트 매수"]),
+    ("supply", "청약·분양·공급", "청약 일정, 분양, 미분양, 인허가와 공공주택 공급 뉴스",
+     ["청약", "분양", "미분양", "인허가", "착공", "입주", "공공주택", "공급", "LH", "주택 공급", "특화주택", "임대주택"]),
+    ("rebuild", "재건축·재개발", "재건축·재개발과 정비사업, 선도지구 뉴스",
+     ["재건축", "재개발", "정비사업", "선도지구", "재초환", "이주"]),
+    ("tax", "세금", "종부세, 양도세, 취득세, 보유세, 공시가격 뉴스",
+     ["종부세", "양도세", "취득세", "보유세", "재산세", "공시가", "세금", "재초환"]),
+    ("rent", "전월세", "전셋값, 월세, 임대차 시장 뉴스",
+     ["전세", "월세", "전셋값", "임대차", "임대"]),
+    ("auction", "경매", "법원 경매 낙찰가율·낙찰률과 경매 물건 뉴스",
+     ["경매", "낙찰"]),
+    ("stock", "증시", "코스피·코스닥, 뉴욕증시, 수급과 증시 안정책 뉴스",
+     ["코스피", "코스닥", "증시", "증안펀드", "뉴욕증시", "나스닥", "주가", "순매도", "순매수", "배당", "시장안정", "국민연금"]),
+    ("fx", "환율·유가·금", "원/달러 환율, 국제유가, 금값 뉴스",
+     ["환율", "유가", "브렌트", "WTI", "금값", "금 한 돈"]),
+    ("macro", "경제지표·정책", "물가, 수출, 성장률, 고용, 연준 등 경제지표와 정책 뉴스",
+     ["물가", "수출", "성장률", "고용", "산업활동", "FOMC", "연준", "소득", "예산", "OECD", "잠재성장률"]),
+]
+
+
+def parse_items(text):
+    """body.txt -> [{sec, title, lis, src, url}]"""
+    items, cur, sec, hdr, started = [], None, "", False, False
+    for l in [x.strip() for x in text.replace("\r\n", "\n").split("\n")]:
+        if not l or re.fullmatch(r"\[사진\d+\]", l):
+            continue
+        if set(l) == {"━"}:
+            started, hdr = True, not hdr
+            continue
+        if not started:
+            continue
+        if hdr:
+            sec = l
+            cur = None
+            continue
+        m = re.match(r"^\d+\.\s+(.*)", l)
+        if m and "일정" not in sec:
+            cur = {"sec": sec, "title": m.group(1), "lis": [], "src": "", "url": ""}
+            items.append(cur)
+        elif cur and l.startswith("·"):
+            cur["lis"].append(l[1:].strip())
+        elif cur and l.startswith("출처:"):
+            mm = re.match(r"(.*?)\s*(https?://\S+)$", l[3:].strip())
+            if mm:
+                cur["src"], cur["url"] = mm.group(1), mm.group(2)
+    return items
+
+
+def topics_of(it):
+    t = it["title"]
+    hit = [k for k, _, _, kws in TOPICS if any(w in t for w in kws)]
+    if not hit:
+        b = " ".join(it["lis"])
+        hit = [k for k, _, _, kws in TOPICS if any(w in b for w in kws)]
+    return hit
+
+
+def item_card(d, it):
+    lis = "".join(f"<li>{esc(x)}</li>" for x in it["lis"])
+    src = (f'<div class="src">출처: <a href="{esc(it["url"])}" rel="nofollow noopener" target="_blank">{esc(it["src"] or it["url"])}</a></div>'
+           if it["url"] else "")
+    return (f'<div class="item"><div class="meta"><a href="/news/{d}/">{label(d)}</a> · {esc(re.sub(r"^[^가-힣]+", "", it["sec"]))}</div>'
+            f'<h3>{esc(it["title"])}</h3><ul>{lis}</ul>{src}</div>')
+
+
+def topic_pages(days_items):
+    """days_items: [(date, [items])] 최신순 -> {slug: (title, desc, inner, lastmod)}"""
+    buckets = {k: [] for k, *_ in TOPICS}
+    for d, its in days_items:
+        for it in its:
+            for k in topics_of(it):
+                buckets[k].append((d, it))
+    out = {}
+    def chips(cur=None):
+        return '<div class="chips">' + "".join(
+            f'<a href="/topics/{k}/"{" class=on" if k == cur else ""}>{esc(nm)}<b>{len(buckets[k])}</b></a>'
+            for k, nm, *_ in TOPICS if buckets[k]) + "</div>"
+    for k, nm, desc, _ in TOPICS:
+        rows = buckets[k]
+        if not rows:
+            continue
+        inner = (f'<div class="date">주제별 모아보기 · {len(rows)}건</div><h1>{esc(nm)} 뉴스 모아보기</h1>'
+                 f'<p class="intro">{esc(desc)}를 날짜 순서로 모았어요. 매일 아침 새 뉴스가 더해집니다.</p>'
+                 + chips(k) + "".join(item_card(d, it) for d, it in rows)
+                 + '<div class="arch"><a href="/topics/">← 다른 주제 보기</a></div>')
+        latest = rows[0][1]["title"]
+        out[k] = (f"{nm} 뉴스 모아보기 | 간추린 뉴스",
+                  f"{desc}를 매일 간추려 모았어요. 최근: {latest}", inner, rows[0][0])
+    cards = "".join(f'<a class="topcard" href="/topics/{k}/"><b>{esc(nm)}</b> <span>{esc(desc)} · {len(buckets[k])}건</span></a>'
+                    for k, nm, desc, _ in TOPICS if buckets[k])
+    idx = ('<div class="date">주제별 모아보기</div><h1>관심 있는 주제만 골라 보기</h1>'
+           '<p class="intro">매일 아침 올리는 부동산·경제 뉴스를 주제별로 나눠 모았어요.</p>' + cards
+           + '<div class="arch"><a href="/">← 오늘의 간추린 뉴스</a></div>')
+    last = days_items[0][0] if days_items else ""
+    out[""] = ("주제별 부동산·경제 뉴스 모아보기 | 금리·청약·경매·세금·전월세", "금리·대출, 집값, 청약, 재건축, 세금, 전월세, 경매, 증시, 환율 뉴스를 주제별로 모아 볼 수 있어요.", idx, last)
+    return out
+
+
+def numbers_page():
+    """news/*/numbers.json 을 모아 항목별 추이."""
+    days = sorted(d for d in os.listdir(NEWS) if os.path.exists(os.path.join(NEWS, d, "numbers.json")))
+    if not days:
+        return None
+    series = {}
+    order = []
+    for d in days:
+        try:
+            items = json.load(open(os.path.join(NEWS, d, "numbers.json"), encoding="utf-8")).get("items", [])
+        except Exception:
+            continue
+        for it in items:
+            if it.get("value") in (None, ""):
+                continue
+            nm = it["name"]
+            if nm not in series:
+                series[nm] = []
+                order.append(nm)
+            row = (d, it["value"], it.get("unit", ""), it.get("asof", ""), it.get("src", ""), it.get("url", ""))
+            # 주말 등으로 같은 값을 이어 받은 날은 한 번만
+            if series[nm] and series[nm][-1][1] == row[1] and series[nm][-1][3] == row[3]:
+                continue
+            series[nm].append(row)
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    colors = ["#e2572b", "#1f5bc4", "#2f8a5f", "#8a4fbf", "#c2441a"]
+    blocks = ""
+    for i, nm in enumerate(order):
+        rows = series[nm]
+        unit = rows[-1][2]
+        chart = ""
+        if len(rows) < 2:
+            chart = '<p class="note">값이 두 번 이상 쌓이면 그래프가 나타나요.</p>'
+        elif all(num(r[1]) for r in rows):
+            labels = [f"{int(r[0][5:7])}/{int(r[0][8:])}" for r in rows]
+            chart = line_chart([r[0] for r in rows], [(nm, colors[i % len(colors)], [r[1] for r in rows])], unit, labels)
+        trs = "".join(
+            f'<tr><td>{int(r[0][5:7])}월 {int(r[0][8:])}일</td><td>{esc((f"{r[1]:,}" if num(r[1]) else str(r[1])) + (unit if num(r[1]) else ""))}</td>'
+            f'<td>{esc(r[3])}</td><td>{f"<a href=\"{esc(r[5])}\" rel=\"nofollow noopener\" target=\"_blank\">{esc(r[4] or "기사")}</a>" if r[5] else ""}</td></tr>'
+            for r in reversed(rows))
+        table = (f'<div class="tbl"><table><thead><tr><th>뉴스 날짜</th><th>값</th><th>기준</th><th>출처</th></tr></thead>'
+                 f'<tbody>{trs}</tbody></table></div>')
+        blocks += f'<div class="chart"><h2>{esc(nm)}</h2><div class="sub">값이 바뀐 날만 기록했어요</div>{chart}</div>{table}'
+    first = days[0]
+    inner = (f'<div class="date">숫자 추이 · {int(first[5:7])}월 {int(first[8:])}일부터</div>'
+             '<h1>기준금리·주담대 금리·환율·코스피·서울 아파트값 추이</h1>'
+             '<p class="intro">매일 아침 뉴스의 \'숫자로 보는 오늘\'에 실린 값을 날짜별로 쌓았어요. '
+             f'{int(first[5:7])}월 {int(first[8:])}일부터 모으기 시작해서, 날이 갈수록 그래프가 길어집니다. 모든 값은 출처 기사에서 확인한 숫자예요.</p>'
+             + blocks + '<div class="arch"><a href="/">← 오늘의 간추린 뉴스</a></div>')
+    title = "기준금리·주담대 금리·환율·코스피·서울 아파트값 추이 | 간추린 뉴스"
+    desc = "기준금리, 5대 은행 주담대 변동금리, 원/달러 환율, 코스피, 서울 아파트 주간 변동률을 날짜별로 기록해요."
+    return title, desc, inner, days[-1]
 
 
 def page(title, desc, url, img, inner):
     verify = "".join(f'<meta name="{esc(n)}" content="{esc(c)}">\n' for n, c in VERIFY)
+    stats = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
+             if GOATCOUNTER else "")
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -391,10 +571,10 @@ def page(title, desc, url, img, inner):
 {verify}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>{CSS}</style>
-</head>
+{stats}</head>
 <body>
 <header class="top"><a href="/">{SUN}<div class="kick">MORNING BRIEFING</div><div class="brand">간추린 뉴스</div><div class="tag">매일 아침 부동산 · 경제</div></a></header>
-<nav class="nav"><a href="/">오늘의 뉴스</a><a href="/auction/">경매 지표</a></nav>
+<nav class="nav"><a href="/">오늘의 뉴스</a><a href="/topics/">주제별</a><a href="/numbers/">숫자 추이</a><a href="/auction/">경매 지표</a></nav>
 <main>{inner}</main>
 <footer>뉴스 요약은 각 기사 내용을 줄인 것입니다. 정확한 내용은 출처 기사를 확인해 주세요.</footer>
 </body>
@@ -405,7 +585,7 @@ def page(title, desc, url, img, inner):
 def main():
     reports = load_auction()
     days = sorted([d for d in os.listdir(NEWS) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)], reverse=True)
-    entries = []
+    entries, days_items = [], []
     for d in days:
         p = os.path.join(NEWS, d)
         meta = json.load(open(os.path.join(p, "meta.json"), encoding="utf-8"))
@@ -422,6 +602,7 @@ def main():
                  f'<div class="arch"><a href="/">← 최신 뉴스와 지난 뉴스 목록</a></div>')
         open(os.path.join(p, "index.html"), "w", encoding="utf-8").write(page(title, desc, url, img, inner))
         entries.append((d, meta, intro, content, title, desc))
+        days_items.append((d, parse_items(body)))
 
     if entries:
         d, meta, intro, content, title, desc = entries[0]
@@ -443,6 +624,19 @@ def main():
         open(os.path.join(ROOT, "auction", "index.html"), "w", encoding="utf-8").write(page(title, desc, SITE + "/auction/", img, inner))
         pub = max(r["published"] for r in load_history())
         urls.append((SITE + "/auction/", pub))
+    img = f"{SITE}/news/{today}/thumb.jpg"
+    for slug, (title, desc, inner, lm) in topic_pages(days_items).items():
+        path = os.path.join(ROOT, "topics", slug) if slug else os.path.join(ROOT, "topics")
+        os.makedirs(path, exist_ok=True)
+        u = f"{SITE}/topics/{slug + '/' if slug else ''}"
+        open(os.path.join(path, "index.html"), "w", encoding="utf-8").write(page(title, desc, u, img, inner))
+        urls.append((u, lm))
+    npg = numbers_page()
+    if npg:
+        title, desc, inner, lm = npg
+        os.makedirs(os.path.join(ROOT, "numbers"), exist_ok=True)
+        open(os.path.join(ROOT, "numbers", "index.html"), "w", encoding="utf-8").write(page(title, desc, SITE + "/numbers/", img, inner))
+        urls.append((SITE + "/numbers/", lm))
     urls += [(f"{SITE}/news/{e[0]}/", e[0]) for e in entries]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n"
