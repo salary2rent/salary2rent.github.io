@@ -91,6 +91,20 @@ nav.nav a{color:#f4c98a;text-decoration:none;margin:0 8px;font-weight:700;white-
 .tbl thead th{background:#14213a;color:#fff;font-weight:700}
 .tbl tbody tr:first-child td{font-weight:700}
 .srcs{font-size:13px;color:#6b7386;margin-top:14px}
+.sch{margin-top:12px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(20,33,58,.08)}
+.sch .d{display:flex;gap:14px;padding:12px 14px;border-bottom:1px solid #eee7d8}
+.sch .d:last-child{border-bottom:0}
+.sch .d.today{background:#fff6ec}
+.sch .dt{flex:none;width:54px;text-align:center;border-radius:8px;background:#eef0f5;padding:6px 0 5px;align-self:flex-start}
+.sch .today .dt{background:#e2572b;color:#fff}
+.sch .dt b{display:block;font-size:22px;line-height:1.1;font-weight:900}
+.sch .dt small{display:block;font-size:12px;font-weight:700;opacity:.75}
+.sch .dt em{display:block;font-style:normal;font-size:11px;font-weight:900;margin-top:1px}
+.sch .ev{flex:1;min-width:0}
+.sch .e{font-size:15px;line-height:1.5;padding:3px 0;color:#14213a}
+.sch .t{display:inline-block;font-size:12px;font-weight:700;color:#3b4660;background:#eef0f5;border-radius:4px;padding:0 6px;margin-right:6px}
+.sch .us{display:inline-block;font-size:11px;font-weight:900;color:#fff;background:#1f5bc4;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.sch .past{opacity:.5}
 .srcs a{color:#6b7386}
 """
 
@@ -112,7 +126,51 @@ def label(d):
     return f"{dt.year}. {dt.month}. {dt.day} ({DOW[dt.weekday()]})"
 
 
-def body_html(text):
+SCH_RE = re.compile(r"^(\d{1,2})월\s*(\d{1,2})일?(?:\s*~\s*(\d{1,2})일)?\s*(?:\(([월화수목금토일])\))?\s*(\(현지시간\))?\s*(.+)$")
+TIME_RE = re.compile(r"^((?:오전|오후|낮|밤|새벽)?\s*\d{1,2}시(?:\s*\d{1,2}분|\s*반)?(?:\(한국시간\))?)\s+(.+)$")
+
+
+def sched_html(lines, day=None):
+    """다음 일정 '· 12월 1일(화) 이벤트, 이벤트' 줄들을 날짜별 카드로. 해석 못 하면 None."""
+    base = datetime.date.fromisoformat(day) if day else datetime.date.today()
+    groups = {}
+    for l in lines:
+        m = SCH_RE.match(l)
+        if not m:
+            return None
+        mo, d1, d2, _, us_all, rest = m.groups()
+        yr = base.year + (1 if int(mo) < base.month - 6 else 0)
+        try:
+            dt = datetime.date(yr, int(mo), int(d1))
+        except ValueError:
+            return None
+        key = (dt, d2)
+        evs = groups.setdefault(key, [])
+        for e in [x.strip() for x in rest.split(",") if x.strip()]:
+            us = bool(us_all) or "(현지시간)" in e
+            e = e.replace("(현지시간)", "").strip()
+            if us and e.startswith("미국 "):
+                e = e[3:].strip()
+            t = None
+            tm = TIME_RE.match(e)
+            if tm:
+                t, e = tm.group(1).strip(), tm.group(2).strip()
+            evs.append((t, e, us))
+    out = []
+    for (dt, d2), evs in sorted(groups.items(), key=lambda kv: kv[0][0]):
+        cls = "d today" if dt == base else ("d past" if dt < base else "d")
+        num = f"{dt.day}~{d2}" if d2 else str(dt.day)
+        size = ' style="font-size:17px"' if d2 else ""
+        dow = "" if d2 else DOW[dt.weekday()]
+        tag = "<em>오늘</em>" if dt == base else ""
+        items = "".join(
+            f'<div class="e">{"<span class=us>미국</span>" if us else ""}{f"<span class=t>{esc(t)}</span>" if t else ""}{esc(e)}</div>'
+            for t, e, us in evs)
+        out.append(f'<div class="{cls}"><div class="dt"><small>{dt.month}월</small><b{size}>{num}</b><small>{dow}</small>{tag}</div><div class="ev">{items}</div></div>')
+    return '<div class="sch">' + "".join(out) + "</div>"
+
+
+def body_html(text, day=None):
     out, item, bullets = [], None, []
     lines = [l.rstrip() for l in text.replace("\r\n", "\n").split("\n")]
     in_sec_hdr = False
@@ -130,6 +188,14 @@ def body_html(text):
 
     bullets = {"li": [], "src": []}
     plain = []
+    cur = [""]
+
+    def plain_html(ps):
+        if "일정" in cur[0]:
+            h = sched_html(ps, day)
+            if h:
+                return h
+        return '<ul class="plain">' + "".join(f"<li>{esc(p)}</li>" for p in ps) + "</ul>"
     for l in lines:
         if not l.strip() or re.fullmatch(r"\[사진\d+\]", l.strip()):
             continue
@@ -143,8 +209,9 @@ def body_html(text):
         if in_sec_hdr:
             flush()
             if plain:
-                out.append('<ul class="plain">' + "".join(f"<li>{esc(p)}</li>" for p in plain) + "</ul>")
+                out.append(plain_html(plain))
                 plain = []
+            cur[0] = l.strip()
             out.append(f'<div class="sec">{esc(l.strip())}</div>')
             continue
         m = re.match(r"^\d+\.\s+(.*)", l.strip())
@@ -167,12 +234,12 @@ def body_html(text):
         # 마지막 안내 문구 등
         flush()
         if plain:
-            out.append('<ul class="plain">' + "".join(f"<li>{esc(p)}</li>" for p in plain) + "</ul>")
+            out.append(plain_html(plain))
             plain = []
         out.append(f'<p class="note">{esc(l.strip())}</p>')
     flush()
     if plain:
-        out.append('<ul class="plain">' + "".join(f"<li>{esc(p)}</li>" for p in plain) + "</ul>")
+        out.append(plain_html(plain))
     intro_html = "".join(f'<p class="intro">{esc(i)}</p>' for i in intro)
     return intro_html, "".join(out)
 
@@ -590,7 +657,7 @@ def main():
         p = os.path.join(NEWS, d)
         meta = json.load(open(os.path.join(p, "meta.json"), encoding="utf-8"))
         body = open(os.path.join(p, "body.txt"), encoding="utf-8").read()
-        intro, content = body_html(body)
+        intro, content = body_html(body, d)
         heads = meta.get("heads", [])
         title = f"[{label(d)}] {meta['title']}"
         desc = " · ".join(heads) or meta["title"]
