@@ -1,0 +1,7 @@
+{"date": "2026-12-02", "items": [
+ {"name": "기준금리", "value": 3.25, "unit": "%", "prev": 3.0, "prev_label": "직전", "asof": "11/26 금통위", "src": "세계일보", "url": "https://www.segye.com/newsView/20261129508888"},
+ {"name": "주담대 변동금리 (5대 은행)", "value": "연 4.51~6.96%", "asof": "11/26 기준 · 신규 코픽스 연동", "src": "세계일보", "url": "https://www.segye.com/newsView/20261129508888"},
+ {"name": "원/달러 환율", "value": 1326.1, "unit": "원", "prev": 1324.8, "prev_label": "전일", "asof": "12/1 주간 종가", "src": "뉴스핌", "url": "https://www.newspim.com/news/view/20261201000999"},
+ {"name": "코스피", "value": 5284.58, "unit": "", "prev": 5221.17, "prev_label": "전일", "asof": "12/1 종가", "src": "뉴스핌", "url": "https://www.newspim.com/news/view/20261201000999"},
+ {"name": "서울 아파트값 (주간)", "value": 0.01, "unit": "%", "prev": 0.03, "prev_label": "전주", "asof": "11/23 기준 · 한국부동산원", "src": "알파경제", "url": "https://www.alphabiz.co.kr/news/articleView.html?idxno=200800"}
+]}
