@@ -91,7 +91,7 @@ nav.nav a{color:#f4c98a;text-decoration:none;margin:0 8px;font-weight:700;white-
 .tbl thead th{background:#14213a;color:#fff;font-weight:700}
 .tbl tbody tr:first-child td{font-weight:700}
 .srcs{font-size:13px;color:#6b7386;margin-top:14px}
-mark.k{background:linear-gradient(transparent 52%,#ffe08a 52%);color:inherit;font-weight:700;padding:0 1px;white-space:nowrap}
+mark.k{background:linear-gradient(transparent 50%,#ffe08a 50%);color:inherit;font-weight:700;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .sch{margin-top:12px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(20,33,58,.08)}
 .sch .d{display:flex;gap:14px;padding:12px 14px;border-bottom:1px solid #eee7d8}
 .sch .d:last-child{border-bottom:0}
@@ -171,18 +171,12 @@ def sched_html(lines, day=None):
     return '<div class="sch">' + "".join(out) + "</div>"
 
 
-# 요약 줄 속 핵심 숫자(금액·비율·건수)에 형광펜 표시. 날짜(월·일·년)는 제외
-_N = r"\d[\d,]*(?:\.\d+)?"
-_B = r"(?:조|억|만|천)"
-_U = r"(?:%p|%|원|달러|엔|포인트|가구|세대|건|명|배|세|bp)"
-_A = rf"{_N}{_B}?(?:\s?{_N}{_B})*(?:\s?{_N})?"
-HL_RE = re.compile(
-    rf"(?<![\d.,])(?:(?:연\s?)?{_A}(?:\s?~\s?{_A})?\s?{_U}"
-    rf"|(?:연\s?)?{_N}{_B}(?:\s?{_N}{_B})*(?![\d가-힣])"
-    rf"|\d{{1,3}}(?:,\d{{3}})+\.\d+)")
+# 요약 줄에서 ==핵심 문장== 으로 표시한 부분에 형광펜. 기사마다 한 곳
+HL_RE = re.compile(r"==(.+?)==")
+
 
 def hl(text):
-    return HL_RE.sub(lambda m: f'<mark class="k">{m.group(0)}</mark>', esc(text))
+    return HL_RE.sub(lambda m: f'<mark class="k">{m.group(1)}</mark>', esc(text)).replace("==", "")
 
 
 def body_html(text, day=None):
