@@ -9,104 +9,157 @@ DOW = "월화수목금토일"
 
 CSS = """
 *{box-sizing:border-box}
-body{margin:0;background:#f4efe4;color:#14213a;font-family:'Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.7;word-break:keep-all;-webkit-text-size-adjust:100%}
-a{color:#c2441a}
-.top{background:#14213a;color:#fff;text-align:center;padding:28px 16px 22px}
-.top a{color:inherit;text-decoration:none}
-.sun{display:block;margin:0 auto}
-.kick{margin-top:10px;font-size:13px;letter-spacing:6px;font-weight:700;color:#f08a5d}
-.brand{margin-top:6px;font-size:30px;font-weight:900;letter-spacing:-0.5px}
-.tag{margin-top:4px;font-size:14px;color:#c9cfdb}
-main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
-.date{font-size:14px;color:#6b7386;font-weight:700;letter-spacing:1px}
-h1{font-size:26px;line-height:1.35;margin:6px 0 16px}
-.hero{width:100%;height:auto;border-radius:10px;display:block;margin:0 0 18px}
-.intro{color:#3b4660;margin:0 0 8px}
-.sec{margin-top:30px;padding:10px 14px;border-radius:8px;background:#14213a;color:#fff;font-size:20px;font-weight:900}
-.item{background:#fff;border-radius:10px;padding:16px 18px;margin-top:12px;box-shadow:0 1px 0 rgba(20,33,58,.08)}
-.item h3{margin:0 0 8px;font-size:18px;line-height:1.4}
-.item ul{margin:0;padding-left:18px}
-.item li{margin:3px 0}
-.src{margin-top:8px;font-size:13px;color:#6b7386}
-.src a{color:#6b7386}
-.plain{margin:6px 0 0 0;padding-left:18px}
-.note{margin-top:28px;font-size:13px;color:#6b7386}
-.auc{margin-top:30px;background:#fff;border-radius:10px;padding:16px 18px;border-top:4px solid #e2572b}
-.auc h2{margin:0;font-size:18px}
-.auc .sub{font-size:13px;color:#6b7386;margin:2px 0 12px}
-.auc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.auc .grp b{display:block;font-size:15px;margin-bottom:6px}
-.auc .row{font-size:13px;color:#3b4660;margin:6px 0 2px;display:flex;justify-content:space-between}
-.auc .row strong{color:#14213a;font-size:15px}
-.auc .bar{height:8px;border-radius:4px;background:#eee7d8;overflow:hidden}
-.auc .bar i{display:block;height:100%;background:#1f5bc4;border-radius:4px}
-.auc .prev{font-size:12px;color:#8a8f9c}
-.auc h3{font-size:15px;margin:20px 0 4px;padding-top:12px;border-top:1px solid #eee7d8}
-.auc .item2{margin:8px 0;font-size:14px;color:#3b4660}
-.auc .item2 b{color:#14213a;display:block}
-.auc .note{margin-top:12px;font-size:14px;color:#3b4660}
-.auc .src{margin-top:6px}
-@media(max-width:420px){.auc .grid{grid-template-columns:minmax(0,1fr)}}
-.nums{margin:16px 0 6px;background:#fff;border-radius:10px;padding:14px 16px;border-top:4px solid #14213a}
-.nums h2{margin:0 0 6px;font-size:17px}
-.nums table{width:100%;border-collapse:collapse;font-size:15px}
-.nums td{padding:8px 4px;border-bottom:1px solid #eee7d8;vertical-align:baseline}
+:root{--paper:#f6f3ec;--ink:#141414;--sub:#55524c;--mute:#8b877e;--rule:#d9d3c5;--red:#b4321e;--blue:#1c4fa0;--serif:'Noto Serif KR','Nanum Myeongjo',serif}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.7;word-break:keep-all;-webkit-text-size-adjust:100%}
+a{color:inherit}
+/* 시세 띠 */
+.ticker{background:var(--ink);color:#e9e5db;font-size:13px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.ticker::-webkit-scrollbar{display:none}
+.ticker .in{max-width:1180px;margin:0 auto;padding:7px 16px;display:flex;gap:26px}
+.ticker span b{color:#fff;font-weight:700;margin-left:6px}
+.ticker .up{color:#ff8a70;margin-left:5px}.ticker .dn{color:#8fb3ff;margin-left:5px}.ticker .eq{color:#aaa;margin-left:5px}
+.ticker .lb{color:#f0b38a;font-weight:700;letter-spacing:1px}
+/* 제호 */
+.mast{max-width:1180px;margin:0 auto;padding:14px 16px 0;text-align:center}
+.mast .mrow{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--sub);letter-spacing:.5px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.mast .name{display:inline-flex;align-items:center;gap:14px;margin:14px 0 4px;font-family:var(--serif);font-weight:900;font-size:64px;line-height:1.05;letter-spacing:-1px;text-decoration:none;color:var(--ink)}
+.mast .name svg{width:58px;height:30px;flex:none}
+.mast .motto{font-size:13px;color:var(--sub);letter-spacing:3px;margin-bottom:12px}
+.mast .rule{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:6px}
+.mast nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 26px;padding:9px 0;border-bottom:1px solid var(--ink);font-size:14px;font-weight:700}
+.mast nav a{text-decoration:none}
+.mast nav a:hover{color:var(--red)}
+/* 1면 */
+.front{max-width:1180px;margin:0 auto;padding:22px 16px 50px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 40px}
+.front .rail{border-left:1px solid var(--rule);padding-left:28px}
+.dline{font-size:13px;color:var(--sub);padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--rule)}
+.kick{font-size:12px;font-weight:900;letter-spacing:2px;color:var(--red)}
+.lead h1{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.28;letter-spacing:-.8px;margin:6px 0 14px}
+.lead p{font-size:17px;line-height:1.8;color:#2c2a26;margin:0 0 10px}
+.lead{padding-bottom:22px;border-bottom:3px double var(--ink)}
+.sname{display:flex;align-items:baseline;gap:10px;margin:30px 0 4px;padding-top:8px;border-top:3px solid var(--ink);font-family:var(--serif);font-weight:900;font-size:24px}
+.sname small{font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:1px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.art{padding:16px 0 18px;border-bottom:1px solid var(--rule)}
+.art h3{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.38;letter-spacing:-.4px;margin:0 0 8px}
+.art p{font-size:15px;line-height:1.75;color:#34322d;margin:0 0 6px}
+.src{margin-top:8px;font-size:12px;color:var(--mute)}
+.src a{color:var(--mute)}
+mark.k{background:linear-gradient(transparent 68%,#f3dc93 68%);color:inherit;font-weight:700;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.foot-note{margin-top:22px;font-size:12px;color:var(--mute)}
+/* 오른쪽 칸 */
+.box{padding:0 0 18px;margin-bottom:20px;border-bottom:1px solid var(--rule)}
+.box h2{margin:0 0 10px;padding-top:6px;border-top:3px solid var(--ink);font-family:var(--serif);font-weight:900;font-size:18px}
+.heads{margin:0;padding:0;list-style:none;counter-reset:h}
+.heads li{counter-increment:h;display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-family:var(--serif);font-weight:700;font-size:16px;line-height:1.45}
+.heads li:last-child{border-bottom:0}
+.heads li:before{content:counter(h);font-family:var(--serif);font-weight:900;color:var(--red);font-size:18px;line-height:1.3}
+.nums table{width:100%;border-collapse:collapse;font-size:14px}
+.nums td{padding:8px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
 .nums tr:last-child td{border-bottom:0}
-.nums .k{color:#3b4660}
-.nums .k{width:46%}
-.nums .v{text-align:right;font-weight:900;color:#14213a;font-size:16px}
+.nums .k{color:var(--sub);width:48%}
+.nums .v{text-align:right;font-weight:900;font-size:16px}
 .nums .c{display:block;font-size:12px;font-weight:700}
-.nums .up{color:#c2441a}.nums .dn{color:#1f5bc4}.nums .eq{color:#8a8f9c}
-.nums .a{display:block;font-size:12px;color:#8a8f9c;font-weight:400}
-.nums .s{font-size:12px;color:#8a8f9c;margin-top:6px}
-.nums .s a{color:#8a8f9c}
-.tlist{margin-top:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.chips a{background:#fff;border:1px solid #e2dccd;border-radius:999px;padding:6px 14px;text-decoration:none;color:#14213a;font-size:14px;font-weight:700}
-.chips a b{color:#c2441a;margin-left:4px}
-.chips a.on{background:#14213a;color:#fff;border-color:#14213a}
-.item .meta{font-size:13px;color:#6b7386;margin-bottom:4px}
-.item .meta a{color:#6b7386}
-.topcard{display:block;background:#fff;border-radius:10px;padding:14px 16px;margin-top:10px;text-decoration:none;color:#14213a}
-.topcard b{font-size:17px}
-.topcard span{display:block;font-size:13px;color:#6b7386;margin-top:2px}
-.arch{margin-top:40px}
-.arch h2{font-size:18px;margin:0 0 8px}
-.arch a{display:block;padding:10px 0;border-bottom:1px solid #e2dccd;color:#14213a;text-decoration:none}
-.arch a span{color:#6b7386;font-size:13px;margin-right:8px}
-footer{text-align:center;font-size:12px;color:#8a8f9c;padding:24px 16px 40px}
-nav.nav{background:#1b2a47;text-align:center;padding:8px 16px;font-size:14px}
-nav.nav a{color:#f4c98a;text-decoration:none;margin:0 8px;font-weight:700;white-space:nowrap;display:inline-block}
-.more{display:inline-block;margin-top:12px;font-size:14px;font-weight:700}
-.chart{background:#fff;border-radius:10px;padding:14px 14px 8px;margin-top:14px}
-.chart h2{font-size:17px;margin:0 0 2px}
-.chart .sub{font-size:13px;color:#6b7386;margin:0 0 6px}
-.chart svg{width:100%;max-width:620px;height:auto;display:block;margin:0 auto}
-.legend{font-size:13px;color:#3b4660;margin:4px 0 0}
-.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin:0 6px 0 12px}
-.tbl{overflow-x:auto;margin-top:14px;background:#fff;border-radius:10px}
-.tbl table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
-.tbl th,.tbl td{padding:8px 10px;text-align:right;border-bottom:1px solid #eee7d8}
-.tbl th:first-child,.tbl td:first-child{text-align:left}
-.tbl thead th{background:#14213a;color:#fff;font-weight:700}
-.tbl tbody tr:first-child td{font-weight:700}
-.srcs{font-size:13px;color:#6b7386;margin-top:14px}
-mark.k{background:linear-gradient(transparent 50%,#ffe08a 50%);color:inherit;font-weight:700;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.sch{margin-top:12px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(20,33,58,.08)}
-.sch .d{display:flex;gap:14px;padding:12px 14px;border-bottom:1px solid #eee7d8}
+.up{color:var(--red)}.dn{color:var(--blue)}.eq{color:var(--mute)}
+.nums .a{display:block;font-size:11px;color:var(--mute);font-weight:400}
+.nums .s{font-size:11px;color:var(--mute);margin-top:6px}
+.nums .s a{color:var(--mute)}
+.more{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--red);text-decoration:none}
+.mini .r{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.mini .r b{font-size:16px}
+.mini .r small{display:block;font-size:11px;color:var(--mute);text-align:right}
+.pub{font-size:13px;color:var(--sub);line-height:1.7}
+.pub b{color:var(--ink)}
+.pub a{color:var(--red);font-weight:700;text-decoration:none}
+.past a{display:block;padding:7px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:14px;line-height:1.5}
+.past a span{display:block;font-size:11px;color:var(--mute)}
+/* 일정 */
+.sch .d{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
 .sch .d:last-child{border-bottom:0}
-.sch .d.today{background:#fff6ec}
-.sch .dt{flex:none;width:54px;text-align:center;border-radius:8px;background:#eef0f5;padding:6px 0 5px;align-self:flex-start}
-.sch .today .dt{background:#e2572b;color:#fff}
-.sch .dt b{display:block;font-size:22px;line-height:1.1;font-weight:900}
-.sch .dt small{display:block;font-size:12px;font-weight:700;opacity:.75}
-.sch .dt em{display:block;font-style:normal;font-size:11px;font-weight:900;margin-top:1px}
+.sch .dt{flex:none;width:42px;text-align:center;border:1px solid var(--ink);padding:3px 0 2px;align-self:flex-start;line-height:1.15}
+.sch .today .dt{background:var(--red);border-color:var(--red);color:#fff}
+.sch .dt b{display:block;font-family:var(--serif);font-size:19px;font-weight:900}
+.sch .dt small{display:block;font-size:10px;font-weight:700}
+.sch .dt em{display:block;font-style:normal;font-size:10px;font-weight:900}
 .sch .ev{flex:1;min-width:0}
-.sch .e{font-size:15px;line-height:1.5;padding:3px 0;color:#14213a}
-.sch .t{display:inline-block;font-size:12px;font-weight:700;color:#3b4660;background:#eef0f5;border-radius:4px;padding:0 6px;margin-right:6px}
-.sch .us{display:inline-block;font-size:11px;font-weight:900;color:#fff;background:#1f5bc4;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
-.sch .past{opacity:.5}
-.srcs a{color:#6b7386}
+.sch .e{font-size:13px;line-height:1.5;padding:2px 0}
+.sch .t{font-size:11px;font-weight:700;color:var(--sub);margin-right:4px}
+.sch .us{display:inline-block;font-size:10px;font-weight:900;color:#fff;background:var(--blue);padding:0 4px;margin-right:5px;vertical-align:1px}
+.sch .past{opacity:.45}
+/* 경매 지표 */
+.auc{margin-top:34px;padding-top:8px;border-top:3px solid var(--ink)}
+.auc h2{margin:0;font-family:var(--serif);font-weight:900;font-size:24px}
+.auc .sub{font-size:12px;color:var(--mute);margin:2px 0 14px}
+.auc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.auc .grp b{display:block;font-family:var(--serif);font-size:17px;margin-bottom:6px}
+.auc .row{font-size:13px;color:var(--sub);margin:7px 0 3px;display:flex;justify-content:space-between}
+.auc .row strong{color:var(--ink);font-size:15px}
+.auc .bar{height:6px;background:#e6e0d2;overflow:hidden}
+.auc .bar i{display:block;height:100%}
+.auc .prev{font-size:11px;color:var(--mute)}
+.auc h3{font-family:var(--serif);font-size:17px;margin:22px 0 4px;padding-top:10px;border-top:1px solid var(--rule)}
+.auc .item2{margin:8px 0;font-size:14px;color:var(--sub)}
+.auc .item2 b{color:var(--ink);display:block}
+.auc .note{margin-top:12px;font-size:14px;color:var(--sub)}
+.past-all{margin-top:34px;padding-top:8px;border-top:3px solid var(--ink)}
+.past-all h2{margin:0 0 6px;font-family:var(--serif);font-weight:900;font-size:22px}
+.past-all a{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.past-all a span{flex:none;width:120px;font-size:13px;color:var(--mute)}
+/* 하위 페이지 공통 */
+main.narrow{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+.date{font-size:12px;color:var(--red);font-weight:900;letter-spacing:2px}
+main.narrow h1{font-family:var(--serif);font-weight:900;font-size:34px;line-height:1.3;letter-spacing:-.6px;margin:6px 0 14px;padding-bottom:14px;border-bottom:3px double var(--ink)}
+.intro{color:#34322d;margin:0 0 8px}
+.item{padding:16px 0;border-bottom:1px solid var(--rule)}
+.item h3{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.4;margin:0 0 6px}
+.item ul{margin:0;padding-left:18px;font-size:15px;color:#34322d}
+.item li{margin:3px 0}
+.item .meta{font-size:12px;color:var(--mute);margin-bottom:4px}
+.item .meta a{color:var(--mute)}
+.note{margin-top:20px;font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips a{border:1px solid var(--ink);padding:4px 12px;text-decoration:none;font-size:13px;font-weight:700}
+.chips a b{color:var(--red);margin-left:4px}
+.chips a.on{background:var(--ink);color:#fff}
+.topcard{display:block;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.topcard b{font-family:var(--serif);font-size:19px}
+.topcard span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.arch{margin-top:34px}
+.arch a{font-weight:700;color:var(--red);text-decoration:none}
+.chart{padding-top:8px;margin-top:26px;border-top:3px solid var(--ink)}
+.chart h2{font-family:var(--serif);font-weight:900;font-size:21px;margin:0 0 2px}
+.chart .sub{font-size:12px;color:var(--mute);margin:0 0 8px}
+.chart svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+.legend{font-size:13px;color:var(--sub);margin:4px 0 0}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 6px 0 12px}
+.tbl{overflow-x:auto;margin-top:14px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+.tbl th,.tbl td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:700}
+.tbl tbody tr:first-child td{font-weight:700}
+.srcs{font-size:12px;color:var(--mute);margin-top:14px}
+.srcs a{color:var(--mute)}
+footer{max-width:1180px;margin:0 auto;padding:16px 16px 40px;border-top:3px double var(--ink);font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--sub)}
+@media(max-width:900px){
+ .front{grid-template-columns:minmax(0,1fr)}
+ .front .rail{border-left:0;padding-left:0;margin-top:30px}
+ .mast .name{font-size:44px}
+ .mast .name svg{width:40px;height:21px}
+}
+@media(max-width:620px){
+ .cols{grid-template-columns:minmax(0,1fr)}
+ .lead h1{font-size:28px}
+ .lead p{font-size:16px}
+ .mast .name{font-size:38px;gap:10px}
+ .mast .mrow span:first-child{display:none}
+ .mast .mrow{justify-content:center}
+ .mast nav{gap:4px 16px;font-size:13px}
+ .auc .grid{grid-template-columns:minmax(0,1fr)}
+ main.narrow h1{font-size:26px}
+ .past-all a span{width:92px}
+}
 """
 
 # 방문 통계: GoatCounter 사이트 코드 (예: "salary2rent"). 비워 두면 통계 코드를 넣지 않음
@@ -269,13 +322,13 @@ def auction_box(day, reports, more=True):
         d = round(now - prev, 1)
         return f"{'+' if d > 0 else ''}{d}{unit}"
 
-    def bar(v, color="#1f5bc4"):
+    def bar(v, color="#141414"):
         return f'<div class="bar"><i style="width:{min(v,100)}%;background:{color}"></i></div>'
 
     def grp(name, g):
         rows = (f'<div class="row"><span>낙찰률</span><strong>{g["rate"]}%</strong></div>{bar(g["rate"])}'
                 f'<div class="prev">전월 {g["rate_prev"]}% ({chg(g["rate"], g["rate_prev"])})</div>'
-                f'<div class="row"><span>낙찰가율</span><strong>{g["ratio"]}%</strong></div>{bar(g["ratio"], "#e2572b")}'
+                f'<div class="row"><span>낙찰가율</span><strong>{g["ratio"]}%</strong></div>{bar(g["ratio"], "#b4321e")}'
                 f'<div class="prev">전월 {g["ratio_prev"]}% ({chg(g["ratio"], g["ratio_prev"])})</div>')
         if "bidders" in g:
             rows += f'<div class="row"><span>평균 응찰자</span><strong>{g["bidders"]}명</strong></div><div class="prev">전월 {g["bidders_prev"]}명</div>'
@@ -284,12 +337,12 @@ def auction_box(day, reports, more=True):
                  f'<div class="row"><span>낙찰 건수</span><strong>약 {sold:,}건</strong></div><div class="prev">진행 건수 × 낙찰률로 계산</div>')
         return f'<div class="grp"><b>{name} 아파트</b>{rows}</div>'
 
-    html_ = (f'<div class="auc"><h2>🔨 이달의 경매 지표</h2><div class="sub">{esc(r["source"])} 등 · {y}년 {int(m)}월 기준 · '
+    html_ = (f'<div class="auc"><h2>이달의 경매 지표</h2><div class="sub">{esc(r["source"])} 등 · {y}년 {int(m)}월 기준 · '
              f'{int(r["published"][5:7])}월 {int(r["published"][8:])}일 발표</div>'
              f'<div class="grid">{grp("전국", r["national"])}{grp("서울", r["seoul"])}</div>')
 
     if r.get("regions"):
-        rows = "".join(f'<div class="row"><span>{esc(x["name"])}</span><strong>{x["ratio"]}%</strong></div>{bar(x["ratio"], "#e2572b")}'
+        rows = "".join(f'<div class="row"><span>{esc(x["name"])}</span><strong>{x["ratio"]}%</strong></div>{bar(x["ratio"], "#b4321e")}'
                        f'<div class="prev">전월 {x["prev"]}% ({chg(x["ratio"], x["prev"])})</div>' for x in r["regions"])
         html_ += f'<h3>지역별 아파트 낙찰가율</h3>{rows}'
     if r.get("bands"):
@@ -462,8 +515,8 @@ def numbers_box(folder):
     links = [f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc("·".join(ns))}{f"({esc(sn)})" if sn else ""}</a>'
              for (u, sn), ns in srcs.items()]
     src = f'<div class="s">출처: {" · ".join(links)}</div>' if links else ""
-    return (f'<div class="nums"><h2>📊 숫자로 보는 오늘</h2><table>{rows}</table>{src}'
-            f'<a class="more" href="/numbers/">날짜별 추이 보기 →</a></div>')
+    return (f'<div class="box nums"><h2>숫자로 보는 오늘</h2><table>{rows}</table>{src}'
+            f'<a class="more" href="/numbers/">날짜별 추이 →</a></div>')
 
 
 TOPICS = [
@@ -622,8 +675,179 @@ def numbers_page():
     return title, desc, inner, days[-1]
 
 
-def page(title, desc, url, img, inner):
+# ---------------- 신문형 1면 ----------------
+DOWL = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
+
+
+def long_date(d):
+    dt = datetime.date.fromisoformat(d)
+    return f"{dt.year}년 {dt.month}월 {dt.day}일 {DOWL[dt.weekday()]}"
+
+
+def ticker_html(folder):
+    """numbers.json -> 맨 위 시세 띠. 숫자 값만."""
+    p = os.path.join(folder, "numbers.json")
+    try:
+        items = json.load(open(p, encoding="utf-8")).get("items", []) if os.path.exists(p) else []
+    except Exception:
+        items = []
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    out = []
+    for it in items:
+        v, pv, unit = it.get("value"), it.get("prev"), it.get("unit", "")
+        if not num(v):
+            continue
+        nm = re.sub(r"\s*\(.*?\)", "", it["name"])
+        val = f"{v:,}{unit}"
+        chg = ""
+        if num(pv) and pv:
+            d = round(v - pv, 2)
+            if d == 0:
+                chg = '<i class="eq">-</i>'
+            else:
+                arrow, cls = ("▲", "up") if d > 0 else ("▼", "dn")
+                amt = f"{abs(d):.2f}%p" if unit == "%" else f"{abs(d) / pv * 100:.2f}%"
+                chg = f'<i class="{cls}">{arrow}{amt}</i>'
+        out.append(f"<span>{esc(nm)}<b>{esc(val)}</b>{chg.replace('<i', '<em style=font-style:normal').replace('</i>', '</em>')}</span>")
+    if not out:
+        return ""
+    return '<div class="ticker"><div class="in"><span class="lb">MARKET</span>' + "".join(out) + "</div></div>"
+
+
+SUN_SM = '<svg viewBox="0 0 120 62" aria-hidden="true"><circle cx="60" cy="58" r="40" fill="#b4321e"/><rect x="0" y="56" width="120" height="6" fill="#141414"/></svg>'
+
+
+def masthead(day, issue, ticker):
+    right = f"{long_date(day)} · 제{issue}호" if day else ""
+    return (f'{ticker}<header class="mast"><div class="mrow"><span>매일 아침 7시 발행 · 부동산 · 경제</span><span>{right}</span></div>'
+            f'<a class="name" href="/">{SUN_SM}간추린 뉴스</a>'
+            '<div class="motto">THE MORNING BRIEFING</div><div class="rule"></div>'
+            '<nav><a href="/">오늘의 1면</a><a href="/topics/">주제별</a><a href="/numbers/">숫자 추이</a>'
+            '<a href="/auction/">경매 지표</a><a href="/#past">지난 신문</a></nav></header>')
+
+
+def parse_paper(text):
+    """body.txt -> intro 줄, [(섹션명, [기사])], 일정 줄, 끝 안내문"""
+    intro, secs, sched, notes = [], [], [], []
+    sec, hdr, started, cur = None, False, False, None
+    for l in [x.strip() for x in text.replace("\r\n", "\n").split("\n")]:
+        if not l or re.fullmatch(r"\[사진\d+\]", l):
+            continue
+        if set(l) == {"━"}:
+            started, hdr = True, not hdr
+            continue
+        if not started:
+            intro.append(l)
+            continue
+        if hdr:
+            sec = re.sub(r"^[^가-힣A-Za-z]+", "", l)
+            cur = None
+            if "일정" not in sec:
+                secs.append((sec, []))
+            continue
+        if sec and "일정" in sec:
+            if l.startswith("·"):
+                sched.append(l[1:].strip())
+            else:
+                notes.append(l)
+            continue
+        m = re.match(r"^\d+\.\s+(.*)", l)
+        if m and secs:
+            cur = {"title": m.group(1), "lis": [], "src": "", "url": "", "sec": sec}
+            secs[-1][1].append(cur)
+        elif cur and l.startswith("·"):
+            cur["lis"].append(l[1:].strip())
+        elif cur and l.startswith("출처:"):
+            rest = l[3:].strip()
+            mm = re.match(r"(.*?)\s*(https?://\S+)$", rest)
+            cur["src"], cur["url"] = (mm.group(1), mm.group(2)) if mm else (rest, "")
+        else:
+            notes.append(l)
+    return intro, secs, sched, notes
+
+
+def src_html(it):
+    if it["url"]:
+        return f'<div class="src">출처 · <a href="{esc(it["url"])}" rel="nofollow noopener" target="_blank">{esc(it["src"] or "기사 원문")}</a></div>'
+    return f'<div class="src">출처 · {esc(it["src"])}</div>' if it["src"] else ""
+
+
+def art_html(it):
+    ps = "".join(f"<p>{hl(x)}</p>" for x in it["lis"])
+    return f'<article class="art"><h3>{esc(it["title"])}</h3>{ps}{src_html(it)}</article>'
+
+
+def auction_mini(day, reports):
+    cands = [r for r in reports if r["published"] <= day]
+    if not cands:
+        return ""
+    r = max(cands, key=lambda x: x["published"])
+    m = int(r["month"][5:])
+
+    def row(nm, g, key, unit="%"):
+        v, pv = g[key], g.get(key + "_prev")
+        chg = ""
+        if pv is not None:
+            d = round(v - pv, 1)
+            chg = f'<small class="{"up" if d > 0 else "dn" if d < 0 else "eq"}">전월 대비 {"▲" if d > 0 else "▼" if d < 0 else ""}{abs(d)}%p</small>'
+        return f'<div class="r"><span>{nm}</span><span style="text-align:right"><b>{v}{unit}</b>{chg}</span></div>'
+    return (f'<div class="box mini"><h2>{m}월 아파트 경매</h2>'
+            + row("서울 낙찰가율", r["seoul"], "ratio") + row("전국 낙찰가율", r["national"], "ratio")
+            + row("서울 낙찰률", r["seoul"], "rate") + row("전국 낙찰률", r["national"], "rate")
+            + '<a class="more" href="/auction/">월별 추이 →</a></div>')
+
+
+PUB = ('<div class="box pub"><h2>발행인</h2><b>이정혁</b> · 『월급 받는 아빠, 월세 받는 아빠』 『월급 받는 엄마, 월세 받는 엄마』 저자.'
+       ' 경매·법인·세금 실전 기록을 블로그에 연재합니다.<br><a href="https://blog.naver.com/salary2rent" target="_blank" rel="noopener">블로그 「월급에서 월세로」 →</a></div>')
+
+
+def front_inner(d, meta, body, folder, reports, entries, is_index):
+    intro, secs, sched, notes = parse_paper(body)
+    allits = [it for _, its in secs for it in its]
+    lead = allits[0] if allits else None
+    main_ = f'<div class="dline">{esc(" ".join(intro))}</div>' if intro else ""
+    if lead:
+        ps = "".join(f"<p>{hl(x)}</p>" for x in lead["lis"])
+        main_ += f'<section class="lead"><div class="kick">오늘의 톱 · {esc(lead["sec"])}</div><h1>{esc(lead["title"])}</h1>{ps}{src_html(lead)}</section>'
+    for name, its in secs:
+        its = [it for it in its if it is not lead]
+        if not its:
+            continue
+        main_ += (f'<section><div class="sname">{esc(name)}<small>{len(its)}건</small></div>'
+                  f'<div class="cols">{"".join(art_html(it) for it in its)}</div></section>')
+    main_ += auction_box(d, reports)
+    if notes:
+        main_ += "".join(f'<p class="foot-note">{esc(n)}</p>' for n in notes)
+    if is_index:
+        lst = "".join(f'<a href="/news/{e[0]}/"><span>{label(e[0])}</span>{esc(e[1]["title"])}</a>' for e in entries)
+        main_ += f'<div class="past-all" id="past"><h2>지난 신문</h2>{lst}</div>'
+    else:
+        main_ += '<div class="arch"><a href="/">← 오늘의 1면으로</a></div>'
+
+    heads = meta.get("heads", [])
+    rail = ""
+    if heads:
+        rail += '<div class="box"><h2>오늘의 헤드라인</h2><ol class="heads">' + "".join(f"<li>{esc(h)}</li>" for h in heads) + "</ol></div>"
+    rail += numbers_box(folder)
+    if sched:
+        sh = sched_html(sched, d) or ('<ul>' + "".join(f"<li>{esc(x)}</li>" for x in sched) + "</ul>")
+        rail += f'<div class="box"><h2>다음 일정</h2>{sh}</div>'
+    rail += auction_mini(d, reports)
+    others = [e for e in entries if e[0] != d][:5]
+    if others:
+        rail += '<div class="box past"><h2>지난 신문</h2>' + "".join(
+            f'<a href="/news/{e[0]}/"><span>{label(e[0])}</span>{esc(e[1]["title"])}</a>' for e in others) + "</div>"
+    rail += PUB
+    return f'<div class="front"><div class="col">{main_}</div><aside class="rail">{rail}</aside></div>'
+
+
+MAST = {"day": "", "issue": "", "ticker": ""}
+
+
+def page(title, desc, url, img, inner, mast=None):
     verify = "".join(f'<meta name="{esc(n)}" content="{esc(c)}">\n' for n, c in VERIFY)
+    m = mast or MAST
+    body_ = inner if inner.startswith('<div class="front">') else f'<main class="narrow">{inner}</main>'
     stats = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
              if GOATCOUNTER else "")
     return f"""<!doctype html>
@@ -645,14 +869,13 @@ def page(title, desc, url, img, inner):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="간추린 뉴스" href="{SITE}/feed.xml">
 {verify}<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@700;900&display=swap">
 <style>{CSS}</style>
 {stats}</head>
 <body>
-<header class="top"><a href="/">{SUN}<div class="kick">MORNING BRIEFING</div><div class="brand">간추린 뉴스</div><div class="tag">매일 아침 부동산 · 경제</div></a></header>
-<nav class="nav"><a href="/">오늘의 뉴스</a><a href="/topics/">주제별</a><a href="/numbers/">숫자 추이</a><a href="/auction/">경매 지표</a></nav>
-<main>{inner}</main>
-<footer>뉴스 요약은 각 기사 내용을 줄인 것입니다. 정확한 내용은 출처 기사를 확인해 주세요.</footer>
+{masthead(m["day"], m["issue"], m["ticker"])}
+{body_}
+<footer><span>간추린 뉴스 · 발행인 이정혁 · <a href="https://blog.naver.com/salary2rent" target="_blank" rel="noopener">월급에서 월세로</a></span><span>뉴스 요약은 각 기사를 줄인 것입니다. 정확한 내용은 출처 기사를 확인해 주세요.</span></footer>
 </body>
 </html>
 """
@@ -672,21 +895,20 @@ def main():
         desc = " · ".join(heads) or meta["title"]
         url = f"{SITE}/news/{d}/"
         img = f"{SITE}/news/{d}/thumb.jpg"
-        inner = (f'<div class="date">{label(d)}</div><h1>{esc(meta["title"])}</h1>'
-                 f'<img class="hero" src="thumb.jpg" alt="{esc(desc)}" width="1200" height="630">'
-                 f"{intro}{numbers_box(p)}{content}{auction_box(d, reports)}"
-                 f'<div class="arch"><a href="/">← 최신 뉴스와 지난 뉴스 목록</a></div>')
-        open(os.path.join(p, "index.html"), "w", encoding="utf-8").write(page(title, desc, url, img, inner))
-        entries.append((d, meta, intro, content, title, desc))
+        entries.append((d, meta, intro, content, title, desc, body, p, url, img))
         days_items.append((d, parse_items(body)))
 
+    issue = {d: i + 1 for i, d in enumerate(sorted(days))}
     if entries:
-        d, meta, intro, content, title, desc = entries[0]
-        arch = "".join(f'<a href="/news/{e[0]}/"><span>{label(e[0])}</span>{esc(e[1]["title"])}</a>' for e in entries)
-        inner = (f'<div class="date">오늘의 간추린 뉴스 · {label(d)}</div><h1>{esc(meta["title"])}</h1>'
-                 f'<a href="/news/{d}/"><img class="hero" src="/news/{d}/thumb.jpg" alt="{esc(desc)}" width="1200" height="630"></a>'
-                 f"{intro}{numbers_box(os.path.join(NEWS, d))}{content}{auction_box(d, reports)}"
-                 f'<div class="arch"><h2>지난 뉴스</h2>{arch}</div>')
+        MAST.update(day=entries[0][0], issue=issue[entries[0][0]], ticker=ticker_html(entries[0][7]))
+    for d, meta, intro, content, title, desc, body, p, url, img in entries:
+        mast = {"day": d, "issue": issue[d], "ticker": ticker_html(p)}
+        inner = front_inner(d, meta, body, p, reports, entries, False)
+        open(os.path.join(p, "index.html"), "w", encoding="utf-8").write(page(title, desc, url, img, inner, mast))
+
+    if entries:
+        d, meta, intro, content, title, desc, body, p, url, img = entries[0]
+        inner = front_inner(d, meta, body, p, reports, entries, True)
         open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(
             page("간추린 뉴스 | 매일 아침 부동산 · 경제", desc, SITE + "/", f"{SITE}/news/{d}/thumb.jpg", inner))
 
@@ -723,7 +945,7 @@ def main():
         dt = datetime.datetime.fromisoformat(d + "T07:00:00+09:00")
         return dt.strftime("%a, %d %b %Y %H:%M:%S +0900")
     items = ""
-    for d, meta, intro, content, title, desc in entries[:30]:
+    for d, meta, intro, content, title, desc, *_ in entries[:30]:
         u = f"{SITE}/news/{d}/"
         items += (f"<item><title>{esc(title)}</title><link>{u}</link><guid isPermaLink=\"true\">{u}</guid>"
                   f"<pubDate>{rfc822(d)}</pubDate><description>{esc(desc)}</description></item>\n")
