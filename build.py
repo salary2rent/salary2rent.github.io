@@ -837,7 +837,7 @@ def front_inner(d, meta, body, folder, reports, entries, is_index):
     if others:
         rail += '<div class="box past"><h2>지난 신문</h2>' + "".join(
             f'<a href="/news/{e[0]}/"><span>{label(e[0])}</span>{esc(e[1]["title"])}</a>' for e in others) + "</div>"
-    rail += PUB
+    # rail += PUB  # 블로그 연결은 사용자가 다시 요청할 때까지 끔
     return f'<div class="front"><div class="col">{main_}</div><aside class="rail">{rail}</aside></div>'
 
 
@@ -875,7 +875,7 @@ def page(title, desc, url, img, inner, mast=None):
 <body>
 {masthead(m["day"], m["issue"], m["ticker"])}
 {body_}
-<footer><span>간추린 뉴스 · 발행인 이정혁 · <a href="https://blog.naver.com/salary2rent" target="_blank" rel="noopener">월급에서 월세로</a></span><span>뉴스 요약은 각 기사를 줄인 것입니다. 정확한 내용은 출처 기사를 확인해 주세요.</span></footer>
+<footer><span>간추린 뉴스 · 발행인 이정혁</span><span>뉴스 요약은 각 기사를 줄인 것입니다. 정확한 내용은 출처 기사를 확인해 주세요.</span></footer>
 </body>
 </html>
 """
