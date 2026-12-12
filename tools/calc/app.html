@@ -1,0 +1,146 @@
+<style>
+.tl .lead2{color:#34322d;margin:0 0 6px}
+.tl .safe{display:inline-block;background:#141414;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;margin:4px 0 14px}
+.tl .tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);margin:10px 0 18px;flex-wrap:wrap}
+.tl .tabs button{font:inherit;font-weight:700;font-size:15px;background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--sub)}
+.tl .tabs button.on{background:var(--ink);color:#fff}
+.tl .pane{display:none}.tl .pane.on{display:block}
+.tl .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+.tl fieldset{border:0;border-top:1px solid var(--rule);padding:12px 0 4px;margin:0 0 6px}
+.tl legend{font-weight:900;font-size:15px;padding-right:8px}
+.tl label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:3px}
+.tl label .u{font-size:11px;color:var(--mute)}
+.tl input,.tl select{font:inherit;font-size:16px;padding:7px 9px;border:1px solid #bdb6a6;background:#fffdf8;color:var(--ink);width:100%}
+.tl .chk{flex-direction:row;align-items:center;gap:6px;font-size:14px}
+.tl .chk input{width:auto}
+.tl .out{margin-top:16px;border-top:3px solid var(--ink);padding-top:10px}
+.tl .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.tl .big div{background:#fffdf8;border:1px solid var(--rule);padding:10px 12px}
+.tl .big span{display:block;font-size:12px;color:var(--mute)}
+.tl .big b{font-size:22px;font-weight:900}
+.tl .pos{color:var(--blue)}.tl .neg{color:var(--red)}
+.tl table.r{border-collapse:collapse;width:100%;font-size:14px}
+.tl table.r td{padding:6px 4px;border-bottom:1px solid var(--rule)}
+.tl table.r td:last-child{text-align:right;white-space:nowrap}
+.tl table.r tr.t td{font-weight:900;border-top:1px solid var(--ink)}
+.tl .warn{font-size:13px;color:var(--sub);background:#efe9dc;padding:10px 12px;margin-top:14px;line-height:1.6}
+@media(max-width:620px){.tl .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}.tl .big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tl .big b{font-size:18px}}
+</style>
+<div class="tl">
+<div class="date">투자 도구</div>
+<h1>빌라 단타 수익률 계산기</h1>
+<p class="lead2">낙찰가(매입가)와 팔 값을 넣으면 들어가는 돈, 세금, 세후 순이익, 내 돈 대비 수익률을 한 번에 계산합니다. 금액 단위는 모두 <b>만 원</b>입니다.</p>
+<div class="safe">입력한 정보는 저장하지 않습니다 · 이 화면 안에서만 계산</div>
+
+<div class="tabs" role="tablist">
+<button class="on" data-p="p1">단기 매도</button><button data-p="p2">입찰가 역산</button><button data-p="p3">전세·월세</button>
+</div>
+
+<!-- 1. 단기 매도 -->
+<section class="pane on" id="p1">
+<fieldset><legend>사는 값과 파는 값</legend><div class="grid">
+<label>매입 방식<select id="a_way"><option value="auc">경매·공매 (매수 중개보수 없음)</option><option value="buy">일반 매매</option></select></label>
+<label>낙찰가 / 매입가 <span class="u">만 원</span><input id="a_buy" type="number" inputmode="numeric" value="24000"></label>
+<label>예상 매도가 <span class="u">만 원</span><input id="a_sell" type="number" inputmode="numeric" value="30000"></label>
+<label>보유 기간 <span class="u">개월 (잔금 → 매도 잔금)</span><input id="a_month" type="number" value="6"></label>
+</div></fieldset>
+<fieldset><legend>대출</legend><div class="grid">
+<label>대출 비율 <span class="u">매입가의 %</span><input id="a_ltv" type="number" value="80"></label>
+<label>금리 <span class="u">연 %</span><input id="a_rate" type="number" step="0.1" value="5"></label>
+<label>중도상환수수료 <span class="u">대출금의 %</span><input id="a_prepay" type="number" step="0.1" value="0"></label>
+</div></fieldset>
+<fieldset><legend>살 때와 들고 있을 때 드는 돈</legend><div class="grid">
+<label>취득세 합계 <span class="u">지방교육세 등 포함</span><select id="a_acq"><option value="1.1">1.1% (1주택 6억 이하 등)</option><option value="2.2">2.2%</option><option value="3.3">3.3%</option><option value="8.4">8.4% (2주택 조정 등)</option><option value="12.4">12.4% (법인·3주택 이상 등)</option><option value="4.6">4.6% (오피스텔 등 주택 외)</option></select></label>
+<label>법무·등기비 <span class="u">만 원</span><input id="a_legal" type="number" value="150"></label>
+<label>명도·이사비 <span class="u">만 원</span><input id="a_evict" type="number" value="200"></label>
+<label>수리비 <span class="u">만 원</span><input id="a_fix" type="number" value="300"></label>
+<label>미납관리비 <span class="u">만 원 (낙찰자 부담분)</span><input id="a_dues" type="number" value="0"></label>
+<label>보유 중 관리비·공과금 <span class="u">월 만 원</span><input id="a_monthly" type="number" value="15"></label>
+<label>기타 비용 <span class="u">만 원</span><input id="a_etc" type="number" value="0"></label>
+</div></fieldset>
+<fieldset><legend>세금</legend><div class="grid">
+<label>명의<select id="a_who"><option value="biz">매매사업자 (종합소득세)</option><option value="ind">개인 (양도소득세)</option><option value="corp">법인 (법인세)</option><option value="man">세율 직접 입력</option></select></label>
+<label id="w_inc">근로소득 등 다른 소득 과세표준 <span class="u">만 원 (매매사업자일 때)</span><input id="a_inc" type="number" value="4000"></label>
+<label id="w_man">세율 직접 입력 <span class="u">이익의 % (지방세 포함)</span><input id="a_man" type="number" value="20"></label>
+</div></fieldset>
+<div class="out" id="o1"></div>
+</section>
+
+<!-- 2. 입찰가 역산 -->
+<section class="pane" id="p2">
+<p class="lead2">팔 값과 남기고 싶은 돈을 넣으면, 위 '단기 매도' 탭의 비용·대출·세금 조건으로 <b>써도 되는 최고 입찰가</b>를 거꾸로 계산합니다.</p>
+<fieldset><legend>목표</legend><div class="grid">
+<label>예상 매도가 <span class="u">만 원</span><input id="b_sell" type="number" value="30000"></label>
+<label>남기고 싶은 세후 순이익 <span class="u">만 원</span><input id="b_goal" type="number" value="2000"></label>
+<label>최저 매각가격 <span class="u">만 원 (입찰 보증금 계산용)</span><input id="b_min" type="number" value="24000"></label>
+</div></fieldset>
+<div class="out" id="o2"></div>
+</section>
+
+<!-- 3. 전세·월세 -->
+<section class="pane" id="p3">
+<p class="lead2">팔리지 않을 때 전세나 월세로 돌리면 내 돈이 얼마나 남는지 봅니다.</p>
+<fieldset><legend>집과 임대 조건</legend><div class="grid">
+<label>낙찰가 / 매입가 <span class="u">만 원</span><input id="c_buy" type="number" value="24000"></label>
+<label>취득세·법무·수리 등 <span class="u">만 원</span><input id="c_cost" type="number" value="900"></label>
+<label>보증금 <span class="u">만 원</span><input id="c_dep" type="number" value="3000"></label>
+<label>월세 <span class="u">만 원</span><input id="c_rent" type="number" value="90"></label>
+<label>대출 <span class="u">만 원 (전세면 보통 0)</span><input id="c_loan" type="number" value="16000"></label>
+<label>금리 <span class="u">연 %</span><input id="c_rate" type="number" step="0.1" value="5"></label>
+<label>월 고정비 <span class="u">보험·수선 등 만 원</span><input id="c_fix" type="number" value="5"></label>
+</div></fieldset>
+<div class="out" id="o3"></div>
+</section>
+
+<div class="warn">이 계산기는 참고용입니다. 세금은 주택 수, 조정대상지역, 보유 기간, 비교과세(매매사업자가 중과 대상 주택을 팔 때 양도소득세와 비교), 법인 주택 양도 추가과세 등에 따라 크게 달라집니다. 2026년 12월 기준 세율로 단순 계산했으니, 입찰이나 계약 전에는 반드시 세무사에게 확인하세요. 중개보수는 주택 매매 법정 상한 요율로 계산합니다.</div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
+const fmt=n=>{const s=n<0?'-':'';n=Math.abs(Math.round(n));const e=Math.floor(n/10000),m=n%10000;return s+(e?e+'억 '+(m?m.toLocaleString()+'만 ':'')+'원':m.toLocaleString()+'만 원')};
+const pct=n=>isFinite(n)?(n*100).toFixed(1)+'%':'계산 불가';
+// 주택 매매 중개보수 법정 상한 (만 원)
+function fee(p){if(p<5000)return Math.min(p*0.006,25);if(p<20000)return Math.min(p*0.005,80);if(p<90000)return p*0.004;if(p<120000)return p*0.005;if(p<150000)return p*0.006;return p*0.007}
+// 기본세율 (만 원)
+const BR=[[1400,.06,0],[5000,.15,126],[8800,.24,576],[15000,.35,1544],[30000,.38,1994],[50000,.40,2594],[100000,.42,3594],[1e12,.45,6594]];
+function basic(t){if(t<=0)return 0;for(const[c,r,d]of BR)if(t<=c)return t*r-d}
+function tax(gain,months){
+ const who=$('a_who').value; if(gain<=0)return 0;
+ if(who==='ind'){const g=Math.max(gain-250,0);const t=months<12?g*.7:months<24?g*.6:basic(g);return t*1.1}
+ if(who==='biz'){const b=v('a_inc');return (basic(b+gain)-basic(b))*1.1}
+ if(who==='corp'){const c=gain<=20000?gain*.10:2000+(gain-20000)*.20;return (c+gain*.20)*1.1}
+ return gain*v('a_man')/100}
+function calc(buy,sell){
+ const m=v('a_month'),loan=buy*v('a_ltv')/100,acq=buy*parseFloat($('a_acq').value)/100;
+ const buyFee=$('a_way').value==='buy'?fee(buy):0,sellFee=fee(sell);
+ const interest=loan*v('a_rate')/100*m/12,prepay=loan*v('a_prepay')/100,hold=v('a_monthly')*m;
+ const once=acq+v('a_legal')+buyFee+v('a_evict')+v('a_fix')+v('a_dues')+v('a_etc');
+ const cost=once+interest+prepay+hold+sellFee;
+ const pre=sell-buy-cost, tx=tax(pre,m), net=pre-tx;
+ const cash=buy-loan+once+interest+hold;
+ return{m,loan,acq,buyFee,sellFee,interest,prepay,hold,cost,pre,tx,net,cash,upfront:buy-loan+once}}
+function row(a,b,c){return `<tr${c?' class="t"':''}><td>${a}</td><td>${b}</td></tr>`}
+function r1(){
+ const buy=v('a_buy'),sell=v('a_sell'),r=calc(buy,sell);
+ let lo=0,hi=sell*1.5;for(let i=0;i<60;i++){const mid=(lo+hi)/2;calc(buy,mid).pre>0?hi=mid:lo=mid}
+ const roi=r.net/r.cash,ann=r.m>0?roi*12/r.m:NaN;
+ $('o1').innerHTML=`<div class="big"><div><span>세후 순이익</span><b class="${r.net>=0?'pos':'neg'}">${fmt(r.net)}</b></div><div><span>내 돈 (실투자금)</span><b>${fmt(r.cash)}</b></div><div><span>내 돈 대비 수익률</span><b>${pct(roi)}</b></div></div>
+ <table class="r">${row('매도가 − 매입가',fmt(sell-buy))}${row('취득세',fmt(r.acq))}${row('법무·명도·수리·미납관리비·기타',fmt(v('a_legal')+v('a_evict')+v('a_fix')+v('a_dues')+v('a_etc')))}${r.buyFee?row('매수 중개보수',fmt(r.buyFee)):''}${row(`이자 (${r.m}개월)`,fmt(r.interest))}${r.prepay?row('중도상환수수료',fmt(r.prepay)):''}${row('보유 중 관리비·공과금',fmt(r.hold))}${row('매도 중개보수',fmt(r.sellFee))}${row('세전 이익',fmt(r.pre),1)}${row('세금 (지방세 포함, 추정)',fmt(r.tx))}${row('세후 순이익',fmt(r.net),1)}${row('대출',fmt(r.loan))}${row('잔금 때 필요한 현금',fmt(r.upfront))}${row('연 환산 수익률 (단순)',pct(ann))}${row('손해 안 보는 최저 매도가',fmt(hi),1)}</table>`}
+function r2(){
+ const sell=v('b_sell'),goal=v('b_goal');let lo=0,hi=sell;
+ for(let i=0;i<60;i++){const mid=(lo+hi)/2;calc(mid,sell).net>=goal?lo=mid:hi=mid}
+ const bid=Math.floor(lo),r=calc(bid,sell),dep=v('b_min')*.1;
+ $('o2').innerHTML=bid<=1?'<p>이 조건으로는 목표 이익을 낼 수 있는 입찰가가 없습니다. 매도가나 목표를 다시 보세요.</p>':`<div class="big"><div><span>최고 입찰가</span><b class="pos">${fmt(bid)}</b></div><div><span>매도가 대비</span><b>${pct(bid/sell)}</b></div><div><span>입찰 보증금 (최저가 10%)</span><b>${fmt(dep)}</b></div></div>
+ <table class="r">${row('이 값에 낙찰받으면 세후 순이익',fmt(r.net),1)}${row('내 돈 (실투자금)',fmt(r.cash))}${row('내 돈 대비 수익률',pct(r.net/r.cash))}${row('최저 매각가격 대비',pct(bid/v('b_min')))}</table><p class="note">대출 비율·금리·보유 기간·세금 명의는 '단기 매도' 탭에 넣은 값을 씁니다. 입찰 당일 분위기에 따라 이 값을 넘기지 마세요.</p>`}
+function r3(){
+ const buy=v('c_buy'),cost=v('c_cost'),dep=v('c_dep'),rent=v('c_rent'),loan=v('c_loan');
+ const cash=buy+cost-dep-loan,yearIn=rent*12-loan*v('c_rate')/100-v('c_fix')*12;
+ $('o3').innerHTML=`<div class="big"><div><span>묶이는 내 돈</span><b>${fmt(cash)}</b></div><div><span>1년 순수입</span><b class="${yearIn>=0?'pos':'neg'}">${fmt(yearIn)}</b></div><div><span>연 수익률</span><b>${cash<=0?'내 돈 회수':pct(yearIn/cash)}</b></div></div>
+ <table class="r">${row('월세 × 12',fmt(rent*12))}${row('대출 이자 1년',fmt(loan*v('c_rate')/100))}${row('고정비 1년',fmt(v('c_fix')*12))}${row('보증금 + 대출',fmt(dep+loan))}${row('보증금 + 대출이 매입가의',pct((dep+loan)/buy),1)}</table><p class="note">보증금과 대출을 합친 돈이 집값에 가까울수록 세입자에게 위험한 집입니다. 보증보험 가입 기준(공시가격 비율 등)을 먼저 확인하세요.</p>`}
+function sync(){const w=$('a_who').value;$('w_inc').style.display=w==='biz'?'':'none';$('w_man').style.display=w==='man'?'':'none'}
+function all(){sync();r1();r2();r3()}
+document.querySelectorAll('.tl input,.tl select').forEach(e=>e.addEventListener('input',all));
+document.querySelectorAll('.tl .tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tl .tabs button,.tl .pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.p).classList.add('on')}));
+all();
+})();
+</script>

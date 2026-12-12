@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>투자 도구 | 간추린 뉴스</title>
+<meta name="description" content="빌라 단타 수익률 계산기, 실거래가 지도 분석기">
+<link rel="canonical" href="https://salary2rent.github.io/tools/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="간추린 뉴스">
+<meta property="og:title" content="투자 도구 | 간추린 뉴스">
+<meta property="og:description" content="빌라 단타 수익률 계산기, 실거래가 지도 분석기">
+<meta property="og:url" content="https://salary2rent.github.io/tools/">
+<meta property="og:image" content="https://salary2rent.github.io/news/2026-12-12/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="간추린 뉴스" href="https://salary2rent.github.io/feed.xml">
+<meta name="naver-site-verification" content="87fc284e38eb2542f8fc1d98085621a197d59d9b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@700;900&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f3ec;--ink:#141414;--sub:#55524c;--mute:#8b877e;--rule:#d9d3c5;--red:#b4321e;--blue:#1c4fa0;--serif:'Noto Serif KR','Nanum Myeongjo',serif}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.7;word-break:keep-all;-webkit-text-size-adjust:100%}
+a{color:inherit}
+/* 시세 띠 */
+.ticker{background:var(--ink);color:#e9e5db;font-size:13px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.ticker::-webkit-scrollbar{display:none}
+.ticker .in{max-width:1180px;margin:0 auto;padding:7px 16px;display:flex;gap:26px}
+.ticker span b{color:#fff;font-weight:700;margin-left:6px}
+.ticker .up{color:#ff8a70;margin-left:5px}.ticker .dn{color:#8fb3ff;margin-left:5px}.ticker .eq{color:#aaa;margin-left:5px}
+.ticker .lb{color:#f0b38a;font-weight:700;letter-spacing:1px}
+/* 제호 */
+.mast{max-width:1180px;margin:0 auto;padding:14px 16px 0;text-align:center}
+.mast .mrow{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--sub);letter-spacing:.5px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.mast .name{display:inline-flex;align-items:center;gap:14px;margin:14px 0 4px;font-family:var(--serif);font-weight:900;font-size:64px;line-height:1.05;letter-spacing:-1px;text-decoration:none;color:var(--ink)}
+.mast .name svg{width:58px;height:30px;flex:none}
+.mast .motto{font-size:13px;color:var(--sub);letter-spacing:3px;margin-bottom:12px}
+.mast .rule{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:6px}
+.mast nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 26px;padding:9px 0;border-bottom:1px solid var(--ink);font-size:14px;font-weight:700}
+.mast nav a{text-decoration:none}
+.mast nav a:hover{color:var(--red)}
+/* 1면 */
+.front{max-width:1180px;margin:0 auto;padding:22px 16px 50px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 40px}
+.front .rail{border-left:1px solid var(--rule);padding-left:28px}
+.dline{font-size:13px;color:var(--sub);padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--rule)}
+.kick{font-size:12px;font-weight:900;letter-spacing:2px;color:var(--red)}
+.lead h1{font-weight:900;font-size:36px;line-height:1.32;letter-spacing:-.6px;margin:6px 0 14px}
+.lead p{font-size:17px;line-height:1.8;color:#1f1d1a;margin:0 0 10px}
+.lead{padding-bottom:22px;border-bottom:3px double var(--ink)}
+.sname{display:flex;align-items:baseline;gap:10px;margin:30px 0 4px;padding-top:8px;border-top:3px solid var(--ink);font-family:var(--serif);font-weight:900;font-size:24px}
+.sname small{font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:1px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.art{padding:16px 0 18px;border-bottom:1px solid var(--rule)}
+.art h3{font-weight:700;font-size:19px;line-height:1.45;letter-spacing:-.3px;margin:0 0 8px}
+.art p{font-size:15.5px;line-height:1.78;color:#26241f;margin:0 0 6px}
+.src{margin-top:8px;font-size:12px;color:var(--mute)}
+.src a{color:var(--mute)}
+mark.k{background:linear-gradient(transparent 68%,#f3dc93 68%);color:inherit;font-weight:700;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.foot-note{margin-top:22px;font-size:12px;color:var(--mute)}
+/* 오른쪽 칸 */
+.box{padding:0 0 18px;margin-bottom:20px;border-bottom:1px solid var(--rule)}
+.box h2{margin:0 0 10px;padding-top:6px;border-top:3px solid var(--ink);font-family:var(--serif);font-weight:900;font-size:18px}
+.heads{margin:0;padding:0;list-style:none;counter-reset:h}
+.heads li{counter-increment:h;display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-weight:700;font-size:15px;line-height:1.5}
+.heads li:last-child{border-bottom:0}
+.heads li:before{content:counter(h);font-weight:900;color:var(--red);font-size:15px;line-height:1.5;width:12px;flex:none}
+.nums table{width:100%;border-collapse:collapse;font-size:14px}
+.nums td{padding:8px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.nums tr:last-child td{border-bottom:0}
+.nums .k{color:var(--sub);width:48%}
+.nums .v{text-align:right;font-weight:900;font-size:16px}
+.nums .c{display:block;font-size:12px;font-weight:700}
+.up{color:var(--red)}.dn{color:var(--blue)}.eq{color:var(--mute)}
+.nums .a{display:block;font-size:11px;color:var(--mute);font-weight:400}
+.nums .s{font-size:11px;color:var(--mute);margin-top:6px}
+.nums .s a{color:var(--mute)}
+.more{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--red);text-decoration:none}
+.mini .r{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.mini .r b{font-size:16px}
+.mini .r small{display:block;font-size:11px;color:var(--mute);text-align:right}
+.pub{font-size:13px;color:var(--sub);line-height:1.7}
+.pub b{color:var(--ink)}
+.pub a{color:var(--red);font-weight:700;text-decoration:none}
+.past a{display:block;padding:7px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:14px;line-height:1.5;color:#26241f}
+.past a span{display:block;font-size:11px;color:var(--mute)}
+/* 일정 */
+.sch .d{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.sch .d:last-child{border-bottom:0}
+.sch .dt{flex:none;width:42px;text-align:center;border:1px solid var(--ink);padding:3px 0 2px;align-self:flex-start;line-height:1.15}
+.sch .today .dt{background:var(--red);border-color:var(--red);color:#fff}
+.sch .dt b{display:block;font-family:var(--serif);font-size:19px;font-weight:900}
+.sch .dt small{display:block;font-size:10px;font-weight:700}
+.sch .dt em{display:block;font-style:normal;font-size:10px;font-weight:900}
+.sch .ev{flex:1;min-width:0}
+.sch .e{font-size:13px;line-height:1.5;padding:2px 0}
+.sch .t{font-size:11px;font-weight:700;color:var(--sub);margin-right:4px}
+.sch .us{display:inline-block;font-size:10px;font-weight:900;color:#fff;background:var(--blue);padding:0 4px;margin-right:5px;vertical-align:1px}
+.sch .past{opacity:.45}
+/* 경매 지표 */
+.auc{margin-top:34px;padding-top:8px;border-top:3px solid var(--ink)}
+.auc h2{margin:0;font-family:var(--serif);font-weight:900;font-size:24px}
+.auc .sub{font-size:12px;color:var(--mute);margin:2px 0 14px}
+.auc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.auc .grp b{display:block;font-size:16px;margin-bottom:6px}
+.auc .row{font-size:13px;color:var(--sub);margin:7px 0 3px;display:flex;justify-content:space-between}
+.auc .row strong{color:var(--ink);font-size:15px}
+.auc .bar{height:6px;background:#e6e0d2;overflow:hidden}
+.auc .bar i{display:block;height:100%}
+.auc .prev{font-size:11px;color:var(--mute)}
+.auc h3{font-size:16px;margin:22px 0 4px;padding-top:10px;border-top:1px solid var(--rule)}
+.auc .item2{margin:8px 0;font-size:14px;color:var(--sub)}
+.auc .item2 b{color:var(--ink);display:block}
+.auc .note{margin-top:12px;font-size:14px;color:var(--sub)}
+.past-all{margin-top:34px;padding-top:8px;border-top:3px solid var(--ink)}
+.past-all h2{margin:0 0 6px;font-family:var(--serif);font-weight:900;font-size:22px}
+.past-all a{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.past-all a span{flex:none;width:120px;font-size:13px;color:var(--mute)}
+/* 하위 페이지 공통 */
+main.narrow{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+.date{font-size:12px;color:var(--red);font-weight:900;letter-spacing:2px}
+main.narrow h1{font-weight:900;font-size:32px;line-height:1.3;letter-spacing:-.6px;margin:6px 0 14px;padding-bottom:14px;border-bottom:3px double var(--ink)}
+.intro{color:#34322d;margin:0 0 8px}
+.item{padding:16px 0;border-bottom:1px solid var(--rule)}
+.item h3{font-weight:700;font-size:19px;line-height:1.45;margin:0 0 6px}
+.item ul{margin:0;padding-left:18px;font-size:15.5px;color:#26241f}
+.item li{margin:3px 0}
+.item .meta{font-size:12px;color:var(--mute);margin-bottom:4px}
+.item .meta a{color:var(--mute)}
+.note{margin-top:20px;font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips a{border:1px solid var(--ink);padding:4px 12px;text-decoration:none;font-size:13px;font-weight:700}
+.chips a b{color:var(--red);margin-left:4px}
+.chips a.on{background:var(--ink);color:#fff}
+.topcard{display:block;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.topcard b{font-size:18px}
+.topcard span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.arch{margin-top:34px}
+.arch a{font-weight:700;color:var(--red);text-decoration:none}
+.chart{padding-top:8px;margin-top:26px;border-top:3px solid var(--ink)}
+.chart h2{font-family:var(--serif);font-weight:900;font-size:21px;margin:0 0 2px}
+.chart .sub{font-size:12px;color:var(--mute);margin:0 0 8px}
+.chart svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+.legend{font-size:13px;color:var(--sub);margin:4px 0 0}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 6px 0 12px}
+.tbl{overflow-x:auto;margin-top:14px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+.tbl th,.tbl td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:700}
+.tbl tbody tr:first-child td{font-weight:700}
+.srcs{font-size:12px;color:var(--mute);margin-top:14px}
+.srcs a{color:var(--mute)}
+footer{max-width:1180px;margin:0 auto;padding:16px 16px 40px;border-top:3px double var(--ink);font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--sub)}
+@media(max-width:900px){
+ .front{grid-template-columns:minmax(0,1fr)}
+ .front .rail{border-left:0;padding-left:0;margin-top:30px}
+ .mast .name{font-size:44px}
+ .mast .name svg{width:40px;height:21px}
+}
+@media(max-width:620px){
+ .cols{grid-template-columns:minmax(0,1fr)}
+ .lead h1{font-size:26px}
+ .lead p{font-size:16px}
+ .mast .name{font-size:38px;gap:10px}
+ .mast .mrow span:first-child{display:none}
+ .mast .mrow{justify-content:center}
+ .mast nav{gap:4px 16px;font-size:13px}
+ .auc .grid{grid-template-columns:minmax(0,1fr)}
+ main.narrow h1{font-size:25px}
+ .past-all a span{width:92px}
+}
+</style>
+<script data-goatcounter="https://salary2rent.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="ticker"><div class="in"><span class="lb">MARKET</span><span>기준금리<b>3.25%</b><em style=font-style:normal class="up">▲0.25%p</em></span><span>원/달러 환율<b>1,327.7원</b><em style=font-style:normal class="up">▲0.49%</em></span><span>코스피<b>5,064.32</b><em style=font-style:normal class="dn">▼5.36%</em></span><span>서울 아파트값<b>-0.05%</b><em style=font-style:normal class="dn">▼0.04%p</em></span></div></div><header class="mast"><div class="mrow"><span>매일 아침 7시 발행 · 부동산 · 경제</span><span>2026년 12월 12일 토요일 · 제15호</span></div><a class="name" href="/"><svg viewBox="0 0 120 62" aria-hidden="true"><circle cx="60" cy="58" r="40" fill="#b4321e"/><rect x="0" y="56" width="120" height="6" fill="#141414"/></svg>간추린 뉴스</a><div class="motto">THE MORNING BRIEFING</div><div class="rule"></div><nav><a href="/">오늘의 1면</a><a href="/topics/">주제별</a><a href="/numbers/">숫자 추이</a><a href="/auction/">경매 지표</a><a href="/tools/">투자 도구</a><a href="/#past">지난 신문</a></nav></header>
+<main class="narrow"><div class="date">투자 도구</div><h1>투자 도구</h1><p class="intro">경매·빌라 단타에 쓰는 계산기와 분석기입니다. 모두 무료이고, 입력한 숫자와 올린 파일은 저장하지 않습니다.</p><a class="topcard" href="/tools/calc/"><b>빌라 단타 수익률 계산기</b><span>낙찰가와 팔 값을 넣으면 비용, 세금, 세후 순이익, 내 돈 대비 수익률과 최고 입찰가를 계산합니다. 입력한 정보는 저장하지 않습니다.</span></a><a class="topcard" href="/tools/map/"><b>실거래가 지도 분석기</b><span>국토부 실거래가 엑셀을 올리면 동별 거래 건수 순위, 평균 금액, 월별 거래량, 지도를 보여 줍니다. 파일은 브라우저 안에서만 읽습니다.</span></a><p class="note">계산 결과는 참고용입니다. 세금과 대출은 입찰·계약 전에 세무사와 금융기관에 꼭 확인하세요.</p></main>
+<footer><span>간추린 뉴스 · 발행인 이정혁</span><span>뉴스 요약은 각 기사를 줄인 것입니다. 정확한 내용은 출처 기사를 확인해 주세요.</span></footer>
+</body>
+</html>
