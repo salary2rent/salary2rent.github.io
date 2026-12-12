@@ -3,12 +3,16 @@
 main.narrow:has(.tm){max-width:1180px}
 .tm .lead2{color:#34322d;margin:0 0 6px}
 .tm .safe{display:inline-block;background:#141414;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;margin:4px 0 14px}
-.tm .steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tm .steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tm .steps li{background:#fffdf8;border:1px solid var(--rule);padding:10px 12px;font-size:13px;line-height:1.5}
 .tm .steps li:before{counter-increment:s;content:counter(s);display:inline-block;background:var(--red);color:#fff;font-weight:900;width:20px;height:20px;text-align:center;line-height:20px;margin-right:6px;font-size:12px}
-.tm .drop{border:2px dashed #bdb6a6;background:#fffdf8;padding:26px 14px;text-align:center;cursor:pointer;font-weight:700}
-.tm .drop.over{border-color:var(--red);background:#fbefe9}
-.tm .drop input{display:none}
+.tm .upload{display:block;clear:both;background:#fff;border:2px dashed #c9c1b0;border-radius:12px;padding:34px 16px;text-align:center;margin:0 0 10px;transition:.15s}
+.tm .upload.over{border-color:var(--red);background:#fbefe9}
+.tm .upload h3{margin:0 0 12px;font-size:18px;font-weight:900}
+.tm .upload p{margin:0 0 14px;font-size:14px;color:var(--sub)}
+.tm .upload .pick{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:16px;padding:12px 26px;border-radius:8px;cursor:pointer}
+.tm .upload input{display:none}
+.tm .upload .fn{display:block;margin-top:12px;font-size:13px;color:var(--mute)}
 .tm .msg{font-size:13px;color:var(--sub);margin:8px 0}
 .tm .filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:16px 0 6px;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .tm .filters label{display:flex;flex-direction:column;font-size:12px;color:var(--sub);gap:3px}
@@ -18,33 +22,42 @@ main.narrow:has(.tm){max-width:1180px}
 .tm .cards div{background:#fffdf8;border:1px solid var(--rule);padding:10px 12px}
 .tm .cards span{display:block;font-size:12px;color:var(--mute)}
 .tm .cards b{font-size:22px;font-weight:900}
-.tm .two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;margin-top:10px}
-.tm #map{height:460px;border:1px solid var(--ink);background:#e9e5db}
+.tm .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:10px}
+.tm #map{height:520px;border:1px solid var(--ink);background:#e9e5db}
 .tm h2{font-family:var(--serif);font-weight:900;font-size:20px;margin:18px 0 6px}
-.tm .bar{display:grid;grid-template-columns:90px minmax(0,1fr) 46px;gap:6px;align-items:center;font-size:13px;margin:4px 0}
+.tm .legend2{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;margin:6px 0}
+.tm .legend2 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.tm .bar{display:grid;grid-template-columns:96px minmax(0,1fr) 46px;gap:6px;align-items:center;font-size:13px;margin:4px 0;cursor:pointer}
+.tm .bar:hover span:first-child{color:var(--red);text-decoration:underline}
 .tm .bar i{display:block;height:14px;background:var(--red)}
-.tm .bar.m i{background:var(--blue)}
+.tm .bar.m{cursor:default}.tm .bar.m i{background:var(--blue)}
 .tm .bar span:last-child{text-align:right;font-weight:700}
 .tm .tbl th{cursor:pointer;user-select:none}
+.tm .tbl tbody tr{cursor:pointer}
 .tm .tbl tbody tr:first-child td{font-weight:400}
-.tm .btn{font:inherit;font-weight:700;font-size:14px;background:var(--ink);color:#fff;border:0;padding:8px 14px;cursor:pointer}
-.tm .btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.tm .btn{font:inherit;font-weight:700;font-size:13px;background:none;color:var(--ink);border:1px solid var(--ink);padding:4px 10px;cursor:pointer;margin-left:8px}
 .tm .hide{display:none}
+.tm .dlab{background:#141414;color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap;border:0;box-shadow:none}
 .tm .warn{font-size:13px;color:var(--sub);background:#efe9dc;padding:10px 12px;margin-top:16px;line-height:1.6}
-@media(max-width:900px){.tm .two{grid-template-columns:minmax(0,1fr)}.tm .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tm .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tm #map{height:360px}}
+@media(max-width:900px){.tm .two{grid-template-columns:minmax(0,1fr)}.tm .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tm .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tm #map{height:420px}}
 </style>
 <div class="tm">
 <div class="date">투자 도구</div>
 <h1>실거래가 지도 분석기 · 빌라가 잘 팔리는 동 찾기</h1>
-<p class="lead2">국토교통부 실거래가 엑셀을 올리면 동별 거래 건수 순위, 평균 거래금액, 월별 거래량, 지도를 바로 보여 줍니다. 연립·다세대 파일을 기준으로 만들었고 아파트·오피스텔 파일도 읽습니다.</p>
+<p class="lead2">국토교통부 실거래가 엑셀을 올리면 그 지역으로 지도가 바로 이동하고, 거래 한 건마다 점을 찍습니다. 점이 많이 모인 동이 잘 팔리는 동입니다. 동별 거래 건수 순위, 평균 금액, 월별 거래량도 함께 보여 줍니다.</p>
 <div class="safe">파일은 내 브라우저 안에서만 읽습니다 · 서버로 보내지 않고 저장하지 않음</div>
 <ol class="steps">
 <li><a href="https://rt.molit.go.kr/" target="_blank" rel="noopener">국토부 실거래가 공개시스템</a> 접속 → 자료제공</li>
 <li>연립/다세대 · 매매 선택</li>
 <li>지역과 계약 기간 지정 → 엑셀 다운로드</li>
-<li>받은 파일을 아래에 끌어다 놓기</li>
+<li>받은 파일을 아래 칸에 올리기</li>
 </ol>
-<label class="drop" id="drop">엑셀 파일(.xlsx, .xls, .csv)을 여기에 끌어다 놓거나 눌러서 고르세요<input id="file" type="file" accept=".xlsx,.xls,.csv"></label>
+<div class="upload" id="drop">
+<h3>다운로드한 엑셀 파일을 올려 주세요</h3>
+<p>파일을 이 칸에 끌어다 놓거나 아래 버튼을 누르세요 (.xlsx, .xls, .csv)</p>
+<label class="pick">엑셀 파일 선택하기<input id="file" type="file" accept=".xlsx,.xls,.csv"></label>
+<span class="fn" id="fn">선택된 파일 없음</span>
+</div>
 <div class="msg" id="msg"></div>
 
 <div id="res" class="hide">
@@ -58,69 +71,103 @@ main.narrow:has(.tm){max-width:1180px}
 </div>
 <div class="cards" id="cards"></div>
 <div class="two">
-<div><h2>지도</h2><div id="map"></div><div class="msg" id="geo">지도를 그리려면 <button class="btn" id="go">지도 그리기</button> 를 누르세요. 동 이름만 지도 검색 서비스(OpenStreetMap)로 보내 위치를 찾습니다. 동 하나에 1초쯤 걸립니다.</div></div>
+<div><h2>거래 지도</h2>
+<div class="legend2"><span><i style="background:#2f6fd6"></i>2억 미만</span><span><i style="background:#1f9d6b"></i>2~3억</span><span><i style="background:#e0a21b"></i>3~4억</span><span><i style="background:#e0552b"></i>4~5억</span><span><i style="background:#7b3fb5"></i>5억 이상</span></div>
+<div id="map"></div><div class="msg" id="geo"></div></div>
 <div><h2>거래 많은 동 TOP 10</h2><div id="top"></div><h2>월별 거래량</h2><div id="mon"></div></div>
 </div>
-<h2>동별 전체 통계 <button class="btn ghost" id="csv" style="font-size:12px;padding:4px 10px;margin-left:8px">CSV 내려받기</button></h2>
+<h2>동별 전체 통계 <button class="btn" id="csv">CSV 내려받기</button></h2>
 <div class="tbl"><table><thead><tr><th data-k="d">동</th><th data-k="n">거래 건수</th><th data-k="p">평균 금액(만 원)</th><th data-k="pp">평균 평당가(만 원)</th><th data-k="a">평균 전용(㎡)</th><th data-k="y">평균 건축년도</th><th data-k="dr">직거래 비중</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div>
-<div class="warn">거래 건수가 많은 동은 그만큼 사고파는 사람이 많은 동입니다. 단타용 빌라는 이런 동부터 보면 팔 때 덜 막힙니다. 다만 실거래가는 계약일 기준 신고 자료라 최근 1~2달은 덜 집계돼 있고, 직거래에는 가족 간 거래가 섞여 있을 수 있습니다. 판단은 중개사무소 전화와 현장 확인으로 마무리하세요.</div>
+<div class="warn">점 하나가 거래 한 건입니다. 점은 각 동의 중심 부근에 거래 수만큼 모아 찍은 것이라 정확한 번지 위치는 아닙니다. 점을 누르면 건물명, 금액, 면적, 층, 연식, 계약일이 나옵니다. 실거래가는 계약일 기준 신고 자료라 최근 1~2달은 덜 집계돼 있고, 직거래에는 가족 간 거래가 섞여 있을 수 있습니다. 판단은 중개사무소 전화와 현장 확인으로 마무리하세요.</div>
 </div>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-let rows=[],stats=[],map,layer,geoCache={},sortK='n',sortD=-1;
+let rows=[],stats=[],map,dotLayer,labLayer,geo={},sortK='n',sortD=-1,job=0;
 const num=x=>{if(x==null)return NaN;const s=String(x).replace(/[,\s]/g,'');return s===''||s==='-'?NaN:parseFloat(s)};
 function pick(h,names){for(const n of names){const i=h.findIndex(c=>String(c||'').replace(/\s/g,'').startsWith(n));if(i>=0)return i}return -1}
 function parse(aoa){
  const hi=aoa.findIndex(r=>r.some(c=>String(c||'').replace(/\s/g,'')==='시군구')&&r.some(c=>String(c||'').includes('거래금액')));
  if(hi<0)throw new Error('머리글(시군구, 거래금액)이 있는 줄을 찾지 못했습니다. 국토부에서 받은 원본 파일인지 확인해 주세요.');
- const h=aoa[hi],ix={sgg:pick(h,['시군구']),area:pick(h,['전용면적']),ym:pick(h,['계약년월']),price:pick(h,['거래금액']),year:pick(h,['건축년도']),cancel:pick(h,['해제사유발생일']),type:pick(h,['거래유형'])};
+ const h=aoa[hi],ix={sgg:pick(h,['시군구']),jb:pick(h,['번지']),name:pick(h,['건물명','단지명']),area:pick(h,['전용면적']),ym:pick(h,['계약년월']),day:pick(h,['계약일']),price:pick(h,['거래금액']),floor:pick(h,['층']),year:pick(h,['건축년도']),cancel:pick(h,['해제사유발생일']),type:pick(h,['거래유형'])};
  const out=[];
- for(const r of aoa.slice(hi+1)){const sgg=String(r[ix.sgg]||'').trim();const p=num(r[ix.price]);if(!sgg||!isFinite(p))continue;
-  const c=ix.cancel>=0?String(r[ix.cancel]||'').trim():'';
-  out.push({sgg,dong:sgg.split(/\s+/).slice(-1)[0],area:num(r[ix.area]),ym:String(r[ix.ym]||'').trim(),price:p,year:num(r[ix.year]),cancel:!!c&&c!=='-',direct:ix.type>=0&&String(r[ix.type]).includes('직거래')})}
+ for(const r of aoa.slice(hi+1)){const sgg=String(r[ix.sgg]||'').trim().replace(/\s+/g,' ');const p=num(r[ix.price]);if(!sgg||!isFinite(p))continue;
+  const c=ix.cancel>=0?String(r[ix.cancel]||'').trim():'';const g=(x)=>x>=0?String(r[x]||'').trim():'';
+  out.push({sgg,jb:g(ix.jb),name:g(ix.name),area:num(r[ix.area]),ym:g(ix.ym),day:g(ix.day),price:p,floor:g(ix.floor),year:num(r[ix.year]),cancel:!!c&&c!=='-',direct:ix.type>=0&&String(r[ix.type]).includes('직거래')})}
  return out}
 function filtered(){
  const amin=num($('f_amin').value),amax=num($('f_amax').value),yr=num($('f_year').value),pmax=num($('f_pmax').value);
  return rows.filter(r=>!($('f_cancel').checked&&r.cancel)&&!($('f_direct').checked&&r.direct)&&!(isFinite(amin)&&r.area<amin)&&!(isFinite(amax)&&r.area>amax)&&!(isFinite(yr)&&r.year<yr)&&!(isFinite(pmax)&&r.price>pmax))}
 const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN, f0=x=>isFinite(x)?Math.round(x).toLocaleString():'-';
+const won=m=>{m=Math.round(m);const e=Math.floor(m/10000),r=m%10000;return e?e+'억'+(r?' '+r.toLocaleString()+'만':'')+' 원':r.toLocaleString()+'만 원'};
+const color=p=>p<20000?'#2f6fd6':p<30000?'#1f9d6b':p<40000?'#e0a21b':p<50000?'#e0552b':'#7b3fb5';
+const short=k=>k.split(' ').slice(-1)[0];
+function region(sgg){const t=sgg.split(' ');return t.length>=3?t.slice(0,t.length-1).filter(x=>!/[읍면]$/.test(x)||t.length<4).join(' '):t[0]}
+let cur=[];
 function render(){
- const f=filtered(),g={};
- for(const r of f){(g[r.sgg]=g[r.sgg]||[]).push(r)}
- stats=Object.entries(g).map(([k,a])=>({k,d:k.split(/\s+/).slice(1).join(' '),n:a.length,p:avg(a.map(x=>x.price)),pp:avg(a.filter(x=>x.area>0).map(x=>x.price/(x.area/3.3058))),a:avg(a.filter(x=>isFinite(x.area)).map(x=>x.area)),y:avg(a.filter(x=>isFinite(x.year)).map(x=>x.year)),dr:a.filter(x=>x.direct).length/a.length}));
- const dir=f.filter(x=>x.direct).length,can=rows.filter(x=>x.cancel).length;
- $('cards').innerHTML=`<div><span>분석한 거래</span><b>${f.length.toLocaleString()}건</b></div><div><span>동·리 수</span><b>${stats.length}</b></div><div><span>평균 거래금액</span><b>${f0(avg(f.map(x=>x.price)))}만</b></div><div><span>직거래 비중 · 해제</span><b>${f.length?Math.round(dir/f.length*100):0}% · ${can}건</b></div>`;
+ cur=filtered();const g={};
+ for(const r of cur){(g[r.sgg]=g[r.sgg]||[]).push(r)}
+ stats=Object.entries(g).map(([k,a])=>({k,d:k.split(' ').slice(1).join(' '),n:a.length,p:avg(a.map(x=>x.price)),pp:avg(a.filter(x=>x.area>0).map(x=>x.price/(x.area/3.3058))),a:avg(a.filter(x=>isFinite(x.area)).map(x=>x.area)),y:avg(a.filter(x=>isFinite(x.year)).map(x=>x.year)),dr:a.filter(x=>x.direct).length/a.length}));
+ const dir=cur.filter(x=>x.direct).length,can=rows.filter(x=>x.cancel).length;
+ $('cards').innerHTML=`<div><span>분석한 거래</span><b>${cur.length.toLocaleString()}건</b></div><div><span>동·리 수</span><b>${stats.length}</b></div><div><span>평균 거래금액</span><b>${cur.length?won(avg(cur.map(x=>x.price))):'-'}</b></div><div><span>직거래 비중 · 해제</span><b>${cur.length?Math.round(dir/cur.length*100):0}% · ${can}건</b></div>`;
  const top=[...stats].sort((a,b)=>b.n-a.n).slice(0,10),mx=top[0]?top[0].n:1;
- $('top').innerHTML=top.map(s=>`<div class="bar"><span>${s.d.split(' ').slice(-1)[0]}</span><i style="width:${s.n/mx*100}%"></i><span>${s.n}</span></div>`).join('')||'<p class="msg">조건에 맞는 거래가 없습니다.</p>';
- const mm={};for(const r of f)mm[r.ym]=(mm[r.ym]||0)+1;const ks=Object.keys(mm).sort(),mmx=Math.max(1,...Object.values(mm));
+ $('top').innerHTML=top.map(s=>`<div class="bar" data-k="${s.k}"><span>${short(s.k)}</span><i style="width:${s.n/mx*100}%"></i><span>${s.n}</span></div>`).join('')||'<p class="msg">조건에 맞는 거래가 없습니다.</p>';
+ document.querySelectorAll('#top .bar').forEach(b=>b.onclick=()=>zoomTo(b.dataset.k));
+ const mm={};for(const r of cur)mm[r.ym]=(mm[r.ym]||0)+1;const ks=Object.keys(mm).sort(),mmx=Math.max(1,...Object.values(mm));
  $('mon').innerHTML=ks.map(k=>`<div class="bar m"><span>${k.slice(0,4)}.${k.slice(4)}</span><i style="width:${mm[k]/mmx*100}%"></i><span>${mm[k]}</span></div>`).join('');
- table();drawMarks()}
+ table();draw()}
 function table(){
- const s=[...stats].sort((a,b)=>sortK==='d'?a.d.localeCompare(b.d)*sortD*-1:((a[sortK]||0)-(b[sortK]||0))*sortD);
- $('tb').innerHTML=s.map(x=>`<tr><td>${x.d}</td><td>${x.n}</td><td>${f0(x.p)}</td><td>${f0(x.pp)}</td><td>${isFinite(x.a)?x.a.toFixed(1):'-'}</td><td>${f0(x.y)}</td><td>${Math.round(x.dr*100)}%</td></tr>`).join('')}
-function drawMarks(){
- if(!map)return;layer.clearLayers();const mx=Math.max(1,...stats.map(s=>s.n)),pts=[];
- for(const s of stats){const c=geoCache[s.k];if(!c)continue;pts.push(c);
-  L.circleMarker(c,{radius:6+18*Math.sqrt(s.n/mx),color:'#b4321e',weight:1,fillOpacity:.45}).bindTooltip(`<b>${s.d}</b><br>${s.n}건 · 평균 ${f0(s.p)}만 원<br>전용 ${isFinite(s.a)?s.a.toFixed(0):'-'}㎡ · ${f0(s.y)}년`).addTo(layer)}
- if(pts.length)map.fitBounds(pts,{padding:[24,24],maxZoom:14})}
-async function geocode(){
- if(!map){map=L.map('map');L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);layer=L.layerGroup().addTo(map);map.setView([36.5,127.8],7)}
- const todo=stats.map(s=>s.k).filter(k=>!(k in geoCache));let i=0;
- for(const k of todo){i++;$('geo').textContent=`위치 찾는 중 ${i}/${todo.length} · ${k}`;
-  try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=kr&accept-language=ko&q='+encodeURIComponent(k));const j=await r.json();geoCache[k]=j[0]?[+j[0].lat,+j[0].lon]:null}catch(e){geoCache[k]=null}
-  drawMarks();await new Promise(r=>setTimeout(r,1100))}
- const miss=stats.filter(s=>!geoCache[s.k]).length;
- $('geo').textContent=`지도 완료. 원이 클수록 거래가 많은 동입니다.${miss?` 위치를 못 찾은 동 ${miss}곳은 표에만 나옵니다.`:''}`}
+ const s=[...stats].sort((a,b)=>sortK==='d'?a.d.localeCompare(b.d)*-sortD:((a[sortK]||0)-(b[sortK]||0))*sortD);
+ $('tb').innerHTML=s.map(x=>`<tr data-k="${x.k}"><td>${x.d}</td><td>${x.n}</td><td>${f0(x.p)}</td><td>${f0(x.pp)}</td><td>${isFinite(x.a)?x.a.toFixed(1):'-'}</td><td>${isFinite(x.y)?Math.round(x.y):'-'}</td><td>${Math.round(x.dr*100)}%</td></tr>`).join('');
+ document.querySelectorAll('#tb tr').forEach(t=>t.onclick=()=>{zoomTo(t.dataset.k);$('map').scrollIntoView({behavior:'smooth',block:'center'})})}
+function initMap(){
+ if(map)return;map=L.map('map',{preferCanvas:true});
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+ dotLayer=L.layerGroup().addTo(map);labLayer=L.layerGroup();map.setView([36.4,127.8],7);
+ const lab=()=>{map.getZoom()>=13?labLayer.addTo(map):labLayer.remove()};map.on('zoomend',lab);lab()}
+// 동 안에 거래 수만큼 점을 해바라기 배열로 찍는다 (번지 위치 아님)
+function draw(){
+ if(!map)return;dotLayer.clearLayers();labLayer.clearLayers();
+ const by={};for(const r of cur)(by[r.sgg]=by[r.sgg]||[]).push(r);
+ for(const[k,a]of Object.entries(by)){const gg=geo[k];if(!gg)continue;
+  const [lat,lon]=gg.c,R=gg.r,n=a.length,cos=Math.cos(lat*Math.PI/180);
+  a.forEach((r,i)=>{const t=i*2.39996,d=R*Math.sqrt((i+.5)/n);
+   const p=[lat+d*Math.cos(t)/111320,lon+d*Math.sin(t)/(111320*cos)];
+   L.circleMarker(p,{radius:5,color:'#fff',weight:1,fillColor:color(r.price),fillOpacity:.9}).bindPopup(`<b>${r.name||'(건물명 없음)'}</b><br>${k.split(' ').slice(1).join(' ')} ${r.jb}<br>${won(r.price)} · 전용 ${isFinite(r.area)?r.area+'㎡':'-'} · ${r.floor}층<br>${isFinite(r.year)?r.year+'년 준공':''} · ${r.ym.slice(0,4)}.${r.ym.slice(4)}.${r.day} 계약${r.direct?' · 직거래':''}`).addTo(dotLayer)});
+  L.marker([lat+R*1.08/111320,lon],{icon:L.divIcon({className:'dlab',html:`${short(k)} ${n}건`,iconSize:null}),interactive:false}).addTo(labLayer)}}
+function zoomTo(k){const g=geo[k];if(map&&g)map.setView(g.c,15)}
+async function nomi(q){
+ const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=kr&accept-language=ko&q='+encodeURIComponent(q));
+ const j=await r.json();if(!j[0])return null;const b=j[0].boundingbox.map(Number);
+ const span=Math.min((b[1]-b[0])*111320,(b[3]-b[2])*111320*Math.cos(+j[0].lat*Math.PI/180));
+ return{c:[+j[0].lat,+j[0].lon],r:Math.max(120,Math.min(span*.3,700)),bb:[[b[0],b[2]],[b[1],b[3]]]}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function locate(){
+ const my=++job;initMap();setTimeout(()=>map.invalidateSize(),50);
+ // 1) 지역(시·군·구)으로 먼저 이동
+ const regs=[...new Set(rows.map(r=>region(r.sgg)))];
+ $('geo').textContent=`${regs.join(', ')}(으)로 지도를 옮기는 중…`;
+ try{const g=await nomi(regs[0]);if(my!==job)return;if(g)map.fitBounds(g.bb)}catch(e){}
+ // 2) 거래 많은 동부터 위치를 찾아 점을 찍는다
+ const keys=[...stats].sort((a,b)=>b.n-a.n).map(s=>s.k).filter(k=>!(k in geo));let i=0;
+ for(const k of keys){if(my!==job)return;i++;$('geo').textContent=`동 위치 찾는 중 ${i}/${keys.length} · ${k} (동 하나에 1초쯤)`;
+  await sleep(1100);try{geo[k]=await nomi(k)}catch(e){geo[k]=null}
+  if(my!==job)return;draw();
+  if(i===1&&geo[k])map.setView(geo[k].c,14)}
+ const pts=Object.keys(geo).filter(k=>geo[k]&&stats.some(s=>s.k===k)).map(k=>geo[k].c);
+ if(pts.length>1)map.fitBounds(pts,{padding:[40,40],maxZoom:15});
+ const miss=stats.filter(s=>!geo[s.k]).length;
+ $('geo').textContent=`지도 완료. 점 하나가 거래 한 건입니다. 점이 빽빽한 동이 잘 팔리는 동입니다.${miss?` 위치를 못 찾은 동 ${miss}곳은 표에만 나옵니다.`:''}`}
 async function load(file){
- $('msg').textContent='파일을 읽는 중입니다…';
+ $('fn').textContent=file.name;$('msg').textContent='파일을 읽는 중입니다…';
  try{const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];
   rows=parse(XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''}));
   if(!rows.length)throw new Error('거래 행을 찾지 못했습니다.');
-  $('msg').textContent=`${file.name} · 거래 ${rows.length.toLocaleString()}건을 읽었습니다.`;$('res').classList.remove('hide');render();
-  if(map){map.invalidateSize()}
+  $('msg').textContent=`거래 ${rows.length.toLocaleString()}건을 읽었습니다.`;$('res').classList.remove('hide');
+  initMap();render();locate();
  }catch(e){$('msg').textContent='읽지 못했습니다: '+e.message}}
 $('file').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0]));
 const d=$('drop');['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('over')}));
@@ -128,7 +175,6 @@ const d=$('drop');['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e
 d.addEventListener('drop',e=>e.dataTransfer.files[0]&&load(e.dataTransfer.files[0]));
 document.querySelectorAll('.tm .filters input').forEach(x=>x.addEventListener('input',render));
 document.querySelectorAll('.tm th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:-1;sortK=k;table()}));
-$('go').addEventListener('click',e=>{e.target.disabled=true;geocode()});
 $('csv').addEventListener('click',()=>{const h='동,거래건수,평균금액(만원),평균평당가(만원),평균전용(㎡),평균건축년도,직거래비중\n';
  const b=stats.map(x=>[x.d,x.n,Math.round(x.p),Math.round(x.pp)||'',isFinite(x.a)?x.a.toFixed(1):'',Math.round(x.y)||'',Math.round(x.dr*100)+'%'].join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+h+b],{type:'text/csv'}));a.download='동별_실거래_통계.csv';a.click()});
