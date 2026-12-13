@@ -1,0 +1,45 @@
+name: 실거래가 자동 수집
+
+on:
+  schedule:
+    - cron: '30 20 * * *'   # 매일 05:30 KST
+  workflow_dispatch:
+    inputs:
+      full:
+        description: '최근 12개월 전체를 다시 받기 (1 = 예)'
+        required: false
+        default: '0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rt
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 국토부 연립다세대 매매 실거래가 받기
+        env:
+          MOLIT_API_KEY: ${{ secrets.MOLIT_API_KEY }}
+          RT_FULL: ${{ github.event.inputs.full }}
+        run: python scripts/fetch_rt.py
+      - name: 바뀐 자료 올리기
+        run: |
+          git config user.name salary2rent
+          git config user.email salary2rent@users.noreply.github.com
+          git add data/rt
+          if git diff --cached --quiet; then echo "바뀐 자료 없음"; exit 0; fi
+          git commit -m "실거래가 자동 수집 $(TZ=Asia/Seoul date +%m/%d)"
+          for i in 1 2 3 4; do
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
+            sleep $((i*10))
+          done
+          exit 1
