@@ -47,13 +47,14 @@ main.narrow:has(.tm){max-width:1180px}
 .tm .or{font-family:var(--serif);font-weight:900;font-size:16px;margin:4px 0 6px}
 .tm .hide{display:none}
 .tm .dlab{background:#141414;color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap;border:0;box-shadow:none}
+.tm .dnum{color:#fff;font-weight:900;font-size:13px;text-align:center;text-shadow:0 0 3px rgba(0,0,0,.6);background:none;border:0}
 .tm .warn{font-size:13px;color:var(--sub);background:#efe9dc;padding:10px 12px;margin-top:16px;line-height:1.6}
 @media(max-width:900px){.tm .two{grid-template-columns:minmax(0,1fr)}.tm .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tm .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tm #map{height:420px}}
 </style>
 <div class="tm">
 <div class="date">무료 도구 · 입력한 정보는 저장하지 않습니다</div>
 <h1>실거래가 지도 분석기 · 빌라가 잘 팔리는 동 찾기</h1>
-<p class="lead2">지역만 고르면 국토교통부 연립·다세대 매매 실거래가를 지도에 바로 보여 줍니다. 거래 한 건마다 점을 찍습니다. 점이 많이 모인 동이 잘 팔리는 동입니다. 동별 거래 건수 순위, 평균 금액, 월별 거래량도 함께 보여 줍니다.</p>
+<p class="lead2">지역만 고르면 국토교통부 연립·다세대 매매 실거래가를 지도에 바로 보여 줍니다. 동마다 원을 하나 그리고, 거래가 많을수록 원이 커집니다. 큰 원이 잘 팔리는 동입니다. 동별 거래 건수 순위, 평균 금액, 월별 거래량도 함께 보여 줍니다.</p>
 <div class="auto" id="auto">
 <h3>지역을 고르면 바로 봅니다</h3>
 <p>국토부 연립·다세대 매매 실거래가를 매일 새벽 자동으로 받아 둡니다. 엑셀을 내려받을 필요가 없습니다.</p>
@@ -93,14 +94,14 @@ main.narrow:has(.tm){max-width:1180px}
 <div class="cards" id="cards"></div>
 <div class="two">
 <div><h2>거래 지도</h2>
-<div class="legend2"><span><i style="background:#2f6fd6"></i>2억 미만</span><span><i style="background:#1f9d6b"></i>2~3억</span><span><i style="background:#e0a21b"></i>3~4억</span><span><i style="background:#e0552b"></i>4~5억</span><span><i style="background:#7b3fb5"></i>5억 이상</span></div>
+<div class="legend2"><span><b>원 크기</b> = 거래 건수 · <b>색</b> = 평균 거래금액</span><span><i style="background:#2f6fd6"></i>2억 미만</span><span><i style="background:#1f9d6b"></i>2~3억</span><span><i style="background:#e0a21b"></i>3~4억</span><span><i style="background:#e0552b"></i>4~5억</span><span><i style="background:#7b3fb5"></i>5억 이상</span></div>
 <div id="map"></div><div class="msg" id="geo"></div></div>
 <div><h2>거래 많은 동 TOP 10</h2><div id="top"></div><h2>월별 거래량</h2><div id="mon"></div></div>
 </div>
 <h2>동별 전체 통계 <button class="btn" id="csv">CSV 내려받기</button></h2>
 <div class="tbl"><table><thead><tr><th data-k="d">동</th><th data-k="n">거래 건수</th><th data-k="p">평균 금액(만 원)</th><th data-k="pp">평균 평당가(만 원)</th><th data-k="a">평균 전용(㎡)</th><th data-k="y">평균 건축년도</th><th data-k="dr">직거래 비중</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div>
-<div class="warn">점 하나가 거래 한 건입니다. 점은 각 동의 중심 부근에 거래 수만큼 모아 찍은 것이라 정확한 번지 위치는 아닙니다. 점을 누르면 건물명, 금액, 면적, 층, 연식, 계약일이 나옵니다. 실거래가는 계약일 기준 신고 자료라 최근 1~2달은 덜 집계돼 있고, 직거래에는 가족 간 거래가 섞여 있을 수 있습니다. 판단은 중개사무소 전화와 현장 확인으로 마무리하세요.</div>
+<div class="warn">원은 각 동의 중심에 그린 것이라 정확한 번지 위치는 아닙니다. 원 안의 숫자가 거래 건수이고, 원을 누르면 평균 금액·면적·연식과 최근 거래 5건이 나옵니다. 실거래가는 계약일 기준 신고 자료라 최근 1~2달은 덜 집계돼 있고, 직거래에는 가족 간 거래가 섞여 있을 수 있습니다. 판단은 중개사무소 전화와 현장 확인으로 마무리하세요.</div>
 </div>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -148,17 +149,22 @@ function initMap(){
  if(map)return;map=L.map('map',{preferCanvas:true});
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
  dotLayer=L.layerGroup().addTo(map);labLayer=L.layerGroup();map.setView([36.4,127.8],7);
- const lab=()=>{map.getZoom()>=13?labLayer.addTo(map):labLayer.remove()};map.on('zoomend',lab);lab()}
-// 동 안에 거래 수만큼 점을 해바라기 배열로 찍는다 (번지 위치 아님)
+ const lab=()=>{draw();map.getZoom()>=12?labLayer.addTo(map):labLayer.remove()};map.on('zoomend',lab);lab()}
+// 동마다 원 하나: 크기 = 거래 건수, 색 = 평균 거래금액 (번지 위치 아님)
 function draw(){
  if(!map)return;dotLayer.clearLayers();labLayer.clearLayers();
  const by={};for(const r of cur)(by[r.sgg]=by[r.sgg]||[]).push(r);
- for(const[k,a]of Object.entries(by)){const gg=geo[k];if(!gg)continue;
-  const [lat,lon]=gg.c,R=gg.r,n=a.length,cos=Math.cos(lat*Math.PI/180);
-  a.forEach((r,i)=>{const t=i*2.39996,d=R*Math.sqrt((i+.5)/n);
-   const p=[lat+d*Math.cos(t)/111320,lon+d*Math.sin(t)/(111320*cos)];
-   L.circleMarker(p,{radius:5,color:'#fff',weight:1,fillColor:color(r.price),fillOpacity:.9}).bindPopup(`<b>${r.name||'(건물명 없음)'}</b><br>${k.split(' ').slice(1).join(' ')} ${r.jb}<br>${won(r.price)} · 전용 ${isFinite(r.area)?r.area+'㎡':'-'} · ${r.floor}층<br>${isFinite(r.year)?r.year+'년 준공':''} · ${r.ym.slice(0,4)}.${r.ym.slice(4)}.${r.day} 계약${r.direct?' · 직거래':''}`).addTo(dotLayer)});
-  L.marker([lat+R*1.08/111320,lon],{icon:L.divIcon({className:'dlab',html:`${short(k)} ${n}건`,iconSize:null}),interactive:false}).addTo(labLayer)}}
+ const mx=Math.max(1,...Object.values(by).map(a=>a.length));
+ const ents=Object.entries(by).sort((x,y)=>y[1].length-x[1].length);
+ for(const[k,a]of ents){const gg=geo[k];if(!gg)continue;
+  const n=a.length,ap=avg(a.map(x=>x.price)),rad=9+31*Math.sqrt(n/mx);
+  const aa=avg(a.filter(x=>isFinite(x.area)).map(x=>x.area)),ay=avg(a.filter(x=>isFinite(x.year)).map(x=>x.year));
+  const rec=[...a].sort((x,y)=>(y.ym+String(y.day).padStart(2,'0')).localeCompare(x.ym+String(x.day).padStart(2,'0'))).slice(0,5)
+   .map(r=>`<li>${r.ym.slice(2,4)}.${r.ym.slice(4)}.${r.day} · ${won(r.price)} · ${isFinite(r.area)?r.area+'㎡':''} ${r.name||''}${r.direct?' (직거래)':''}</li>`).join('');
+  L.circleMarker(gg.c,{radius:rad,color:'#fff',weight:2,fillColor:color(ap),fillOpacity:.72})
+   .bindPopup(`<b>${k.split(' ').slice(1).join(' ')}</b><br>거래 ${n}건 · 평균 ${won(ap)}<br>평균 전용 ${isFinite(aa)?aa.toFixed(1)+'㎡':'-'} · 평균 ${isFinite(ay)?Math.round(ay)+'년':'-'} 준공<ul style="margin:6px 0 0;padding-left:16px;font-size:12px">${rec}</ul>`).addTo(dotLayer);
+  L.marker(gg.c,{icon:L.divIcon({className:'dnum',html:`${n}`,iconSize:[40,18],iconAnchor:[20,9]}),interactive:false}).addTo(dotLayer);
+  L.marker([gg.c[0]+(rad*1.1)*(156543/Math.pow(2,map.getZoom()))*Math.cos(gg.c[0]*Math.PI/180)/111320,gg.c[1]],{icon:L.divIcon({className:'dlab',html:short(k),iconSize:null}),interactive:false}).addTo(labLayer)}}
 function zoomTo(k){const g=geo[k];if(map&&g)map.setView(g.c,15)}
 async function nomi(q){
  const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=kr&accept-language=ko&q='+encodeURIComponent(q));
@@ -172,7 +178,7 @@ async function locate(){
  const regs=[...new Set(rows.map(r=>region(r.sgg)))];
  $('geo').textContent=`${regs.join(', ')}(으)로 지도를 옮기는 중…`;
  try{const g=await nomi(regs[0]);if(my!==job)return;if(g)map.fitBounds(g.bb)}catch(e){}
- // 2) 거래 많은 동부터 위치를 찾아 점을 찍는다
+ // 2) 거래 많은 동부터 위치를 찾아 원을 그린다
  const keys=[...stats].sort((a,b)=>b.n-a.n).map(s=>s.k).filter(k=>!(k in geo));let i=0;
  for(const k of keys){if(my!==job)return;i++;$('geo').textContent=`동 위치 찾는 중 ${i}/${keys.length} · ${k} (동 하나에 1초쯤)`;
   await sleep(1100);try{geo[k]=await nomi(k)}catch(e){geo[k]=null}
@@ -181,7 +187,7 @@ async function locate(){
  const pts=Object.keys(geo).filter(k=>geo[k]&&stats.some(s=>s.k===k)).map(k=>geo[k].c);
  if(pts.length>1)map.fitBounds(pts,{padding:[40,40],maxZoom:15});
  const miss=stats.filter(s=>!geo[s.k]).length;
- $('geo').textContent=`지도 완료. 점 하나가 거래 한 건입니다. 점이 빽빽한 동이 잘 팔리는 동입니다.${miss?` 위치를 못 찾은 동 ${miss}곳은 표에만 나옵니다.`:''}`}
+ $('geo').textContent=`지도 완료. 원이 클수록 거래가 많은 동, 곧 잘 팔리는 동입니다.${miss?` 위치를 못 찾은 동 ${miss}곳은 표에만 나옵니다.`:''}`}
 async function load(file){
  $('fn').textContent=file.name;$('msg').textContent='파일을 읽는 중입니다…';
  try{const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];
