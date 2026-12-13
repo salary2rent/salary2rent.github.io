@@ -181,17 +181,6 @@ footer a{color:var(--sub)}
 <style>
 main.narrow:has(.tm){max-width:1180px}
 .tm .lead2{color:#34322d;margin:0 0 6px}
-.tm .safe{display:inline-block;background:#141414;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;margin:4px 0 14px}
-.tm .steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.tm .steps li{background:#fffdf8;border:1px solid var(--rule);padding:10px 12px;font-size:13px;line-height:1.5}
-.tm .steps li:before{counter-increment:s;content:counter(s);display:inline-block;background:var(--red);color:#fff;font-weight:900;width:20px;height:20px;text-align:center;line-height:20px;margin-right:6px;font-size:12px}
-.tm .upload{display:block;clear:both;background:#fff;border:2px dashed #c9c1b0;border-radius:12px;padding:34px 16px;text-align:center;margin:0 0 10px;transition:.15s}
-.tm .upload.over{border-color:var(--red);background:#fbefe9}
-.tm .upload h3{margin:0 0 12px;font-size:18px;font-weight:900}
-.tm .upload p{margin:0 0 14px;font-size:14px;color:var(--sub)}
-.tm .upload .pick{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:16px;padding:12px 26px;border-radius:8px;cursor:pointer}
-.tm .upload input{display:none}
-.tm .upload .fn{display:block;margin-top:12px;font-size:13px;color:var(--mute)}
 .tm .msg{font-size:13px;color:var(--sub);margin:8px 0}
 .tm .filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:16px 0 6px;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .tm .filters label{display:flex;flex-direction:column;font-size:12px;color:var(--sub);gap:3px}
@@ -223,7 +212,6 @@ main.narrow:has(.tm){max-width:1180px}
 .tm .auto .go{font:inherit;font-weight:700;font-size:16px;background:var(--red);color:#fff;border:0;border-radius:8px;padding:11px 24px;cursor:pointer}
 .tm .auto .go:disabled{opacity:.45;cursor:default}
 .tm .auto .upd{display:block;margin-top:10px;font-size:12px;color:var(--mute)}
-.tm .or{font-family:var(--serif);font-weight:900;font-size:16px;margin:4px 0 6px}
 .tm .hide{display:none}
 .tm .dlab{background:#141414;color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap;border:0;box-shadow:none}
 .tm .dnum{color:#fff;font-weight:900;font-size:13px;text-align:center;text-shadow:0 0 3px rgba(0,0,0,.6);background:none;border:0}
@@ -236,7 +224,7 @@ main.narrow:has(.tm){max-width:1180px}
 <p class="lead2">지역만 고르면 국토교통부 연립·다세대 매매 실거래가를 지도에 바로 보여 줍니다. 동마다 원을 하나 그리고, 거래가 많을수록 원이 커집니다. 큰 원이 잘 팔리는 동입니다. 동별 거래 건수 순위, 평균 금액, 월별 거래량도 함께 보여 줍니다.</p>
 <div class="auto" id="auto">
 <h3>지역을 고르면 바로 봅니다</h3>
-<p>국토부 연립·다세대 매매 실거래가를 매일 새벽 자동으로 받아 둡니다. 엑셀을 내려받을 필요가 없습니다.</p>
+<p>국토부 연립·다세대 매매 실거래가를 매일 새벽 자동으로 받아 둡니다. 늦게 신고된 거래까지 반영하도록 최근 3개월분은 매일 새로 받고, 최근 12개월을 보관합니다.</p>
 <div class="row">
 <select id="a_sido"><option value="">시·도</option></select>
 <select id="a_sgg" disabled><option value="">시·군·구</option></select>
@@ -244,20 +232,6 @@ main.narrow:has(.tm){max-width:1180px}
 <button class="go" id="a_go" disabled>지도 보기</button>
 </div>
 <span class="upd" id="a_upd">자동 수집 자료를 불러오는 중…</span>
-</div>
-<div class="or">또는 내가 받은 엑셀 파일 올리기</div>
-<div class="safe">파일은 내 브라우저 안에서만 읽습니다 · 서버로 보내지 않고 저장하지 않음</div>
-<ol class="steps">
-<li><a href="https://rt.molit.go.kr/" target="_blank" rel="noopener">국토부 실거래가 공개시스템</a> 접속 → 자료제공</li>
-<li>연립/다세대 · 매매 선택</li>
-<li>지역과 계약 기간 지정 → 엑셀 다운로드</li>
-<li>받은 파일을 아래 칸에 올리기</li>
-</ol>
-<div class="upload" id="drop">
-<h3>다운로드한 엑셀 파일을 올려 주세요</h3>
-<p>파일을 이 칸에 끌어다 놓거나 아래 버튼을 누르세요 (.xlsx, .xls, .csv)</p>
-<label class="pick">엑셀 파일 선택하기<input id="file" type="file" accept=".xlsx,.xls,.csv"></label>
-<span class="fn" id="fn">선택된 파일 없음</span>
 </div>
 <div class="msg" id="msg"></div>
 
@@ -282,23 +256,12 @@ main.narrow:has(.tm){max-width:1180px}
 </div>
 <div class="warn">원은 각 동의 중심에 그린 것이라 정확한 번지 위치는 아닙니다. 원 안의 숫자가 거래 건수이고, 원을 누르면 평균 금액·면적·연식과 최근 거래 5건이 나옵니다. 실거래가는 계약일 기준 신고 자료라 최근 1~2달은 덜 집계돼 있고, 직거래에는 가족 간 거래가 섞여 있을 수 있습니다. 판단은 중개사무소 전화와 현장 확인으로 마무리하세요.</div>
 </div>
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
 let rows=[],stats=[],map,dotLayer,labLayer,geo={},sortK='n',sortD=-1,job=0;
 const num=x=>{if(x==null)return NaN;const s=String(x).replace(/[,\s]/g,'');return s===''||s==='-'?NaN:parseFloat(s)};
-function pick(h,names){for(const n of names){const i=h.findIndex(c=>String(c||'').replace(/\s/g,'').startsWith(n));if(i>=0)return i}return -1}
-function parse(aoa){
- const hi=aoa.findIndex(r=>r.some(c=>String(c||'').replace(/\s/g,'')==='시군구')&&r.some(c=>String(c||'').includes('거래금액')));
- if(hi<0)throw new Error('머리글(시군구, 거래금액)이 있는 줄을 찾지 못했습니다. 국토부에서 받은 원본 파일인지 확인해 주세요.');
- const h=aoa[hi],ix={sgg:pick(h,['시군구']),jb:pick(h,['번지']),name:pick(h,['건물명','단지명']),area:pick(h,['전용면적']),ym:pick(h,['계약년월']),day:pick(h,['계약일']),price:pick(h,['거래금액']),floor:pick(h,['층']),year:pick(h,['건축년도']),cancel:pick(h,['해제사유발생일']),type:pick(h,['거래유형'])};
- const out=[];
- for(const r of aoa.slice(hi+1)){const sgg=String(r[ix.sgg]||'').trim().replace(/\s+/g,' ');const p=num(r[ix.price]);if(!sgg||!isFinite(p))continue;
-  const c=ix.cancel>=0?String(r[ix.cancel]||'').trim():'';const g=(x)=>x>=0?String(r[x]||'').trim():'';
-  out.push({sgg,jb:g(ix.jb),name:g(ix.name),area:num(r[ix.area]),ym:g(ix.ym),day:g(ix.day),price:p,floor:g(ix.floor),year:num(r[ix.year]),cancel:!!c&&c!=='-',direct:ix.type>=0&&String(r[ix.type]).includes('직거래')})}
- return out}
 function filtered(){
  const amin=num($('f_amin').value),amax=num($('f_amax').value),yr=num($('f_year').value),pmax=num($('f_pmax').value);
  return rows.filter(r=>!($('f_cancel').checked&&r.cancel)&&!($('f_direct').checked&&r.direct)&&!(isFinite(amin)&&r.area<amin)&&!(isFinite(amax)&&r.area>amax)&&!(isFinite(yr)&&r.year<yr)&&!(isFinite(pmax)&&r.price>pmax))}
@@ -367,14 +330,6 @@ async function locate(){
  if(pts.length>1)map.fitBounds(pts,{padding:[40,40],maxZoom:15});
  const miss=stats.filter(s=>!geo[s.k]).length;
  $('geo').textContent=`지도 완료. 원이 클수록 거래가 많은 동, 곧 잘 팔리는 동입니다.${miss?` 위치를 못 찾은 동 ${miss}곳은 표에만 나옵니다.`:''}`}
-async function load(file){
- $('fn').textContent=file.name;$('msg').textContent='파일을 읽는 중입니다…';
- try{const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];
-  rows=parse(XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''}));
-  if(!rows.length)throw new Error('거래 행을 찾지 못했습니다.');
-  $('msg').textContent=`거래 ${rows.length.toLocaleString()}건을 읽었습니다.`;$('res').classList.remove('hide');
-  initMap();render();locate();
- }catch(e){$('msg').textContent='읽지 못했습니다: '+e.message}}
 // 자동 수집 자료 (data/rt) : 지역 고르기
 const SIDO_ORDER=['서울특별시','경기도','인천광역시','부산광역시','대구광역시','광주광역시','대전광역시','울산광역시','세종특별자치시','강원특별자치도','충청북도','충청남도','전북특별자치도','전라남도','경상북도','경상남도','제주특별자치도'];
 let rtIdx=null;
@@ -382,7 +337,7 @@ fetch('/data/rt/index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return
  rtIdx=j;const sidos=[...new Set(j.regions.filter(r=>r.n>0).map(r=>r.sido))].sort((a,b)=>SIDO_ORDER.indexOf(a)-SIDO_ORDER.indexOf(b));
  $('a_sido').innerHTML='<option value="">시·도</option>'+sidos.map(x=>`<option>${x}</option>`).join('');
  $('a_upd').textContent=`자료 기준: ${j.updated} 업데이트 · ${j.months[0].slice(0,4)}.${j.months[0].slice(4)} ~ ${j.months.at(-1).slice(0,4)}.${j.months.at(-1).slice(4)} 계약분 · 출처 국토교통부`;
-}).catch(()=>{$('a_upd').textContent='자동 수집 자료를 준비하고 있습니다. 그동안은 아래에서 엑셀 파일을 올려 주세요.'});
+}).catch(()=>{$('a_upd').textContent='자동 수집 자료를 준비하고 있습니다. 잠시 뒤 다시 열어 주세요.'});
 $('a_sido').addEventListener('change',()=>{const v=$('a_sido').value;const list=rtIdx?rtIdx.regions.filter(r=>r.sido===v&&r.n>0):[];
  $('a_sgg').innerHTML='<option value="">시·군·구</option>'+list.map(r=>`<option value="${r.code}">${r.sgg} (${r.n.toLocaleString()}건)</option>`).join('');
  $('a_sgg').disabled=!list.length;$('a_go').disabled=true});
@@ -394,15 +349,10 @@ $('a_go').addEventListener('click',async()=>{
   const keep=new Set(rtIdx.months.slice(-mon));
   rows=j.rows.filter(r=>keep.has(r[4])).map(r=>({sgg:`${j.sido} ${j.sgg} ${r[0]}`,jb:r[1]||'',name:r[2]||'',area:r[3]==null?NaN:r[3],ym:r[4],day:String(r[5]||''),price:r[6],floor:String(r[7]||''),year:r[8]==null?NaN:r[8],cancel:!!r[9],direct:!!r[10]}));
   if(!rows.length)throw new Error('이 기간에 거래가 없습니다.');
-  $('fn').textContent='선택된 파일 없음';
   $('msg').textContent=`${j.sido} ${j.sgg} · 최근 ${mon}개월 거래 ${rows.length.toLocaleString()}건을 불러왔습니다.`;
   $('res').classList.remove('hide');initMap();render();locate();
   $('res').scrollIntoView({behavior:'smooth',block:'start'});
  }catch(e){$('msg').textContent='불러오지 못했습니다: '+(e.message||e)}});
-$('file').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0]));
-const d=$('drop');['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('over')}));
-['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('over')}));
-d.addEventListener('drop',e=>e.dataTransfer.files[0]&&load(e.dataTransfer.files[0]));
 document.querySelectorAll('.tm .filters input').forEach(x=>x.addEventListener('input',render));
 document.querySelectorAll('.tm th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:-1;sortK=k;table()}));
 $('csv').addEventListener('click',()=>{const h='동,거래건수,평균금액(만원),평균평당가(만원),평균전용(㎡),평균건축년도,직거래비중\n';
