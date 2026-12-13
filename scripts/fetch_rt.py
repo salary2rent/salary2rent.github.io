@@ -109,7 +109,14 @@ def main():
             for r in json.load(open(path, encoding='utf-8'))['rows']:
                 old.setdefault(r[4], []).append(r)
         olds[code] = {ym: old.get(ym, []) for ym in keep}
-    jobs = [(c, ym) for c, _, _ in meta['codes'] for ym in want]
+    # 처음 보는 지역(코드가 새로 생겼거나 바뀐 곳)은 보관 기간 전체를 받는다
+    fresh = {c for c, _, _ in meta['codes'] if not os.path.exists(os.path.join(OUT, f'{c}.json'))}
+    jobs = [(c, ym) for c, _, _ in meta['codes'] for ym in (keep if c in fresh else want)]
+    # 목록에서 빠진 옛 코드 파일은 지운다
+    listed = {c for c, _, _ in meta['codes']}
+    for fn in os.listdir(OUT):
+        if fn.endswith('.json') and fn != 'index.json' and fn[:-5] not in listed:
+            os.remove(os.path.join(OUT, fn))
     print(f'호출할 건수 {len(jobs)} (지역 {len(meta["codes"])} × {len(want)}개월)', flush=True)
     done = ok = 0
     t0 = time.time()
