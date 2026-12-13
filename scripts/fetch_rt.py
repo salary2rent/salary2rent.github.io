@@ -5,7 +5,7 @@ GitHub Actions에서 매일 실행된다. 인증키는 저장소 비밀값 MOLIT
 - 그보다 오래된 달은 기존 파일에 있던 것을 그대로 두고, KEEP개월이 지나면 버린다.
 - 표준 라이브러리만 사용.
 """
-import json, os, sys, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import json, os, sys, time, concurrent.futures as cf, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,9 +31,9 @@ def call(code, ym, page):
     key = urllib.parse.unquote(KEY)
     q = urllib.parse.urlencode({'serviceKey': key, 'LAWD_CD': code, 'DEAL_YMD': ym,
                                 'pageNo': page, 'numOfRows': 1000})
-    for t in range(4):
+    for t in range(3):
         try:
-            with urllib.request.urlopen(f'{URL}?{q}', timeout=30) as r:
+            with urllib.request.urlopen(f'{URL}?{q}', timeout=20) as r:
                 return r.read()
         except Exception as e:  # 일시 오류는 잠깐 쉬고 다시
             err = e
@@ -100,28 +100,43 @@ def main():
     keep = months_back(KEEP)
     first_run = not os.path.exists(os.path.join(OUT, 'index.json'))
     want = keep if first_run or os.environ.get('RT_FULL') == '1' else months_back(RECENT)
-    regions, calls, empty, errors = [], 0, [], []
+    regions, empty, errors = [], [], []
+    olds = {}
     for code, sido, sgg in meta['codes']:
         path = os.path.join(OUT, f'{code}.json')
         old = {}
         if os.path.exists(path):
             for r in json.load(open(path, encoding='utf-8'))['rows']:
                 old.setdefault(r[4], []).append(r)
-        by = {ym: old.get(ym, []) for ym in keep}
-        for ym in want:
+        olds[code] = {ym: old.get(ym, []) for ym in keep}
+    jobs = [(c, ym) for c, _, _ in meta['codes'] for ym in want]
+    print(f'호출할 건수 {len(jobs)} (지역 {len(meta["codes"])} × {len(want)}개월)', flush=True)
+    done = ok = 0
+    t0 = time.time()
+    with cf.ThreadPoolExecutor(max_workers=8) as ex:
+        futs = {ex.submit(fetch, c, ym): (c, ym) for c, ym in jobs}
+        for fu in cf.as_completed(futs):
+            c, ym = futs[fu]
+            done += 1
             try:
-                by[ym] = fetch(code, ym)
+                olds[c][ym] = fu.result()
+                ok += 1
             except Exception as e:
-                errors.append(f'{code} {ym}: {e}')
-            calls += 1
-            time.sleep(0.05)
-        rows = [r for ym in keep for r in by[ym]]
+                errors.append(f'{c} {ym}: {e}')
+            if done == 30 and ok == 0:
+                ex.shutdown(wait=False, cancel_futures=True)
+                sys.exit('처음 30번 호출이 모두 실패했습니다. 인증키나 접속을 확인하세요:\n' + '\n'.join(errors[:5]))
+            if done % 200 == 0 or done == len(jobs):
+                print(f'  {done}/{len(jobs)} 완료 · 실패 {len(errors)} · {time.time()-t0:.0f}초', flush=True)
+    for code, sido, sgg in meta['codes']:
+        rows = [r for ym in keep for r in olds[code][ym]]
         n = len(rows)
         if n == 0:
             empty.append(f'{code} {sido} {sgg}')
         json.dump({'code': code, 'sido': full.get(sido, sido), 'sgg': sgg, 'rows': rows},
-                  open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+                  open(os.path.join(OUT, f'{code}.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         regions.append({'code': code, 'sido': full.get(sido, sido), 'sgg': sgg, 'n': n})
+    calls = len(jobs)
     if len(errors) > len(meta['codes']):
         # 키 문제 등으로 거의 다 실패하면 기존 자료를 지키기 위해 index 를 건드리지 않는다
         sys.exit('API 오류가 너무 많습니다:\n' + '\n'.join(errors[:20]))

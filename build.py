@@ -723,7 +723,7 @@ def masthead(day, issue, ticker):
             f'<a class="name" href="/">{SUN_SM}간추린 뉴스</a>'
             '<div class="motto">THE MORNING BRIEFING</div><div class="rule"></div>'
             '<nav><a href="/">오늘의 1면</a><a href="/topics/">주제별</a><a href="/numbers/">숫자 추이</a>'
-            '<a href="/auction/">경매 지표</a><a href="/tools/">투자 도구</a><a href="/#past">지난 신문</a></nav></header>')
+            '<a href="/auction/">경매 지표</a><a href="/tools/calc/">부동산 수익률 계산기</a><a href="/tools/map/">실거래가 지도 분석기</a><a href="/#past">지난 신문</a></nav></header>')
 
 
 def parse_paper(text):
@@ -882,8 +882,8 @@ def page(title, desc, url, img, inner, mast=None):
 
 
 TOOLS = [
-    ("calc", "빌라 단타 수익률 계산기", "낙찰가와 팔 값을 넣으면 비용, 세금, 세후 순이익, 내 돈 대비 수익률과 최고 입찰가를 계산합니다. 입력한 정보는 저장하지 않습니다."),
-    ("map", "실거래가 지도 분석기", "국토부 실거래가 엑셀을 올리면 동별 거래 건수 순위, 평균 금액, 월별 거래량, 지도를 보여 줍니다. 파일은 브라우저 안에서만 읽습니다."),
+    ("calc", "부동산 수익률 계산기", "낙찰가와 팔 값을 넣으면 비용, 세금, 세후 순이익, 내 돈 대비 수익률과 최고 입찰가를 계산합니다. 입력한 정보는 저장하지 않습니다."),
+    ("map", "실거래가 지도 분석기", "지역만 고르면 연립·다세대 매매 실거래가를 지도에 점으로 찍고, 동별 거래 건수 순위와 월별 거래량을 보여 줍니다. 자료는 매일 새벽 자동으로 업데이트됩니다."),
 ]
 
 
@@ -906,7 +906,7 @@ def tools_pages(img):
              f'{cards}<p class="note">계산 결과는 참고용입니다. 세금과 대출은 입찰·계약 전에 세무사와 금융기관에 꼭 확인하세요.</p>')
     os.makedirs(os.path.join(ROOT, "tools"), exist_ok=True)
     open(os.path.join(ROOT, "tools", "index.html"), "w", encoding="utf-8").write(
-        page("투자 도구 | 간추린 뉴스", "빌라 단타 수익률 계산기, 실거래가 지도 분석기", f"{SITE}/tools/", img, inner))
+        page("투자 도구 | 간추린 뉴스", "부동산 수익률 계산기, 실거래가 지도 분석기", f"{SITE}/tools/", img, inner))
     return [f"{SITE}/tools/"] + urls
 
 
