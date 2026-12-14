@@ -186,7 +186,7 @@ def main():
                     idx['updated'] = old['updated']
         except Exception:
             pass
-    idx.update({'last_try': now.isoformat(timespec='minutes'), 'status': status, 'from': dt(a), 'to': dt(b),
+    idx.update({'status': status, 'from': dt(a), 'to': dt(b),
                 'source': 'onbid', 'order': [s for s, _, _ in SIDO]})
     json.dump(idx, open(idx_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('done', status)
