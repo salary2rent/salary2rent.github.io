@@ -132,6 +132,7 @@ def main():
                     raw += items
                     break
                 status = f"api: {code} {head.get('resultMsg', '')}"[:120]
+                print('  응답:', re.sub(r'\s+', ' ', txt)[:300])
             except Exception as e:
                 status = f'error: {type(e).__name__}'
                 print(u.rsplit('/', 1)[-1], '오류', e, '|', re.sub(r'\s+', ' ', txt)[:200])
