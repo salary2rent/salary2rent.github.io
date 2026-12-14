@@ -64,6 +64,11 @@ def req(url, body=None):
     except urllib.error.HTTPError as e:
         if e.code in (401, 403, 429):
             raise Blocked(f'http {e.code}')
+        try:
+            msg = e.read().decode('utf-8', 'replace')[:400]
+        except Exception:
+            msg = ''
+        print('  HTTP', e.code, 'GET' if data is None else 'POST', url[:80], '|', msg)
         raise
     if body is None:
         return None
