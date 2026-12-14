@@ -107,6 +107,7 @@ def norm(it):
         'bsq': str(pick(it, 'bldSqms', 'bldArea')), 'org': str(pick(it, 'orgNm', 'rqstOrgNm'))[:30],
         'prpt': str(pick(it, 'prptDivNm'))[:12], 'no': str(pick(it, 'onbidCltrNo', 'cltrMngNo')),
         'alc': str(pick(it, 'alcYn')),
+        'x': {k: v for k, v in it.items() if v not in (None, '') and len(str(v)) < 60},
     }
 
 
@@ -122,7 +123,12 @@ def main():
             txt = ''
             try:
                 txt = call(u, 1, a, b)
-                items, total, head = items_of(json.loads(txt))
+                js = json.loads(txt)
+                if 'OpenAPI_ServiceResponse' in js:
+                    h = js['OpenAPI_ServiceResponse'].get('cmmMsgHeader', {})
+                    js = {'header': {'resultCode': 'E' + str(h.get('returnReasonCode', '')),
+                                     'resultMsg': h.get('errMsg', '')}}
+                items, total, head = items_of(js)
                 code = str(head.get('resultCode', ''))
                 print(u.rsplit('/', 1)[-1], '결과', code, head.get('resultMsg'), total)
                 if code in ('00', '0', '000') or items:
@@ -131,7 +137,11 @@ def main():
                         print('  키:', sorted(items[0].keys()))
                     raw += items
                     break
-                status = f"api: {code} {head.get('resultMsg', '')}"[:120]
+                if code == 'E12' and 'need' in status:
+                    continue  # 없는 주소: 앞에서 얻은 '활용신청 필요' 상태를 유지
+                status = 'need_apply' if code == 'E30' else f"api: {code} {head.get('resultMsg', '')}"[:120]
+                if code == 'E30':
+                    status = 'need_apply: 공공데이터포털에서 온비드 부동산 물건목록 조회서비스 활용신청 필요'
                 print('  응답:', re.sub(r'\s+', ' ', txt)[:300])
             except Exception as e:
                 status = f'error: {type(e).__name__}'
