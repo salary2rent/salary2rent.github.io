@@ -1,7 +1,6 @@
 {
  "regions": {},
- "last_try": "2026-12-15T02:48+09:00",
- "status": "error: URLError",
+ "status": "need_apply: 공공데이터포털에서 온비드 부동산 물건목록 조회서비스 활용신청 필요",
  "from": "2026-12-15",
  "to": "2026-12-29",
  "source": "onbid",
