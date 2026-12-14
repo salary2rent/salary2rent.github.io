@@ -1,0 +1,42 @@
+name: 경매 일정 자동 수집
+
+on:
+  schedule:
+    - cron: '50 20 * * *'   # 매일 05:50 KST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/fetch_auction.py']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auction
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 법원경매정보에서 앞으로 2주 빌라 매각기일 받기
+        env:
+          AUC_DEBUG: '1'
+        run: python scripts/fetch_auction.py
+      - name: 바뀐 자료 올리기
+        run: |
+          git config user.name salary2rent
+          git config user.email salary2rent@users.noreply.github.com
+          git add data/auction_sched
+          if git diff --cached --quiet; then echo "바뀐 자료 없음"; exit 0; fi
+          git commit -m "경매 일정 자동 수집 $(TZ=Asia/Seoul date +%m/%d)"
+          for i in 1 2 3 4; do
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
+            sleep $((i*10))
+          done
+          exit 1
