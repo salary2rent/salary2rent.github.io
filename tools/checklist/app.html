@@ -1,0 +1,137 @@
+<style>
+.tl .lead2{color:#34322d;margin:0 0 6px}
+.tl .safe{display:inline-block;background:#141414;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;margin:4px 0 14px}
+.tl .tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);margin:10px 0 18px;flex-wrap:wrap}
+.tl .tabs button{font:inherit;font-weight:700;font-size:15px;background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--sub)}
+.tl .tabs button.on{background:var(--ink);color:#fff}
+.tl .pane{display:none}.tl .pane.on{display:block}
+.tl .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+.tl fieldset{border:0;border-top:1px solid var(--rule);padding:12px 0 4px;margin:0 0 6px}
+.tl legend{font-weight:900;font-size:15px;padding-right:8px}
+.tl label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:3px}
+.tl label .u{font-size:11px;color:var(--mute)}
+.tl input,.tl select{font:inherit;font-size:16px;padding:7px 9px;border:1px solid #bdb6a6;background:#fffdf8;color:var(--ink);width:100%}
+.tl .chk{flex-direction:row;align-items:center;gap:6px;font-size:14px}
+.tl .chk input{width:auto}
+.tl .out{margin-top:16px;border-top:3px solid var(--ink);padding-top:10px}
+.tl .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.tl .big div{background:#fffdf8;border:1px solid var(--rule);padding:10px 12px}
+.tl .big span{display:block;font-size:12px;color:var(--mute)}
+.tl .big b{font-size:22px;font-weight:900}
+.tl .pos{color:var(--blue)}.tl .neg{color:var(--red)}
+.tl table.r{border-collapse:collapse;width:100%;font-size:14px}
+.tl table.r td{padding:6px 4px;border-bottom:1px solid var(--rule)}
+.tl table.r td:last-child{text-align:right;white-space:nowrap}
+.tl table.r tr.t td{font-weight:900;border-top:1px solid var(--ink)}
+.tl .warn{font-size:13px;color:var(--sub);background:#efe9dc;padding:10px 12px;margin-top:14px;line-height:1.6}
+@media(max-width:620px){.tl .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}.tl .big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tl .big b{font-size:18px}}
+</style>
+<style>
+.tl .sec{margin:22px 0 6px;padding-top:8px;border-top:3px solid var(--ink)}
+.tl .sec h2{font-size:19px;font-weight:900;margin:0}
+.tl .sec p{margin:2px 0 0;font-size:13px;color:var(--sub)}
+.tl .q{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 8px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.tl .q input[type=checkbox]{width:18px;height:18px;margin-top:3px}
+.tl .q .say{font-weight:700}
+.tl .q .why{font-size:12.5px;color:var(--mute);line-height:1.5}
+.tl .q>textarea,.tl .q>input[type=text]{grid-column:2;font:inherit;font-size:14px;padding:6px 8px;border:1px solid #bdb6a6;background:#fffdf8;width:100%;min-height:34px;resize:vertical}
+.tl .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-column:2}
+.tl .three input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #bdb6a6;background:#fffdf8;width:100%}
+.tl .head3{display:grid;grid-template-columns:22px repeat(3,minmax(0,1fr));gap:6px 8px;font-size:12px;color:var(--mute);margin-top:8px}
+.tl .head3 span:first-child{grid-column:1}
+.tl .btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tl .btns button{font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border:1px solid var(--ink);background:#fffdf8;cursor:pointer}
+.tl .btns button.pri{background:var(--ink);color:#fff}
+.tl .sum{background:#fffdf8;border:1px solid var(--rule);padding:10px 12px;margin-top:10px}
+@media(max-width:620px){.tl .three{grid-template-columns:1fr}.tl .head3{display:none}}
+@media print{
+ .ticker,.mast,footer,.tl .btns,.tl .safe,.tl .lead2,.tl .screen{display:none!important}
+ .tl .three{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .tl .head3{display:grid!important}
+ .tl ::placeholder{color:transparent}
+ .tl .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body{background:#fff;font-size:12px}
+ main.narrow{max-width:none;padding:0}
+ .tl h1{font-size:20px;margin:0 0 4px}
+ .tl .sec{break-inside:avoid-page}
+ .tl .q{break-inside:avoid;padding:5px 0}
+ .tl .q textarea,.tl .q input[type=text],.tl .three input{border:0;border-bottom:1px solid #999;background:none;min-height:22px}
+ .tl.blank .q textarea{min-height:44px}
+}
+</style>
+<div class="tl" id="ck">
+<div class="date">무료 도구 · 입력한 정보는 저장하지 않습니다</div>
+<h1>임장·전화조사 체크리스트</h1>
+<p class="lead2">입찰 전에 관리사무소와 중개사무소에 전화로 묻고, 현장에서 눈으로 확인할 것을 한 장에 모았습니다. 화면에 바로 적은 뒤 <b>인쇄 / PDF 저장</b>을 누르면 물건별 조사 기록으로 남길 수 있습니다. 빈 양식으로 뽑아 들고 나가도 됩니다.</p>
+<div class="safe">적은 내용은 어디에도 저장되지 않습니다 · 창을 닫기 전에 PDF로 저장하세요</div>
+<div class="btns"><button class="pri" id="c_print">인쇄 / PDF 저장</button><button id="c_blank">빈 양식 인쇄</button><button id="c_clear">모두 지우기</button></div>
+
+<div class="sec"><h2>물건 정보</h2></div>
+<div class="grid" style="margin-top:8px">
+<label>사건번호 / 물건번호<input type="text" placeholder="2026타경○○○○ (1)"></label>
+<label>주소·호수<input type="text"></label>
+<label>감정가 <span class="u">만 원</span><input type="text" inputmode="numeric"></label>
+<label>최저 매각가격 <span class="u">만 원</span><input type="text" inputmode="numeric"></label>
+<label>매각기일<input type="date"></label>
+<label>조사한 날<input type="date" id="c_today"></label>
+</div>
+
+<div class="sec"><h2>1. 관리사무소 전화</h2><p>돌려 묻지 말고 바로 묻습니다. 입찰을 준비하는 사람이라고 밝히고, 정중하게 부탁하면 대부분 알려 줍니다.</p></div>
+<div class="q"><input type="checkbox"><div><div class="say">"○○호 경매 입찰을 준비하고 있는데요, 미납관리비가 얼마예요?"</div><div class="why">매각물건명세서에는 관리비가 거의 나오지 않습니다. 관리사무소에 직접 묻는 게 가장 정확합니다. "꼭 낙찰받아서 들어와 살고 싶어서요"라고 정중하게 덧붙이면 더 자세히 알려 주는 경우가 많습니다.</div></div><textarea placeholder="미납 총액, 그중 공용부분, 몇 달 밀렸는지"></textarea></div>
+<div class="q"><input type="checkbox"><div><div class="say">"한 달 관리비는 보통 얼마 나와요?"</div><div class="why">보유 기간 비용과 나중에 살 사람에게 설명할 금액입니다.</div></div><textarea></textarea></div>
+<div class="q"><input type="checkbox"><div><div class="say">"지금 그 집에 사람이 살고 있나요? 연락이 되나요?"</div><div class="why">빈집인지, 점유자와 연락이 되는지에 따라 명도 기간이 달라집니다.</div></div><textarea></textarea></div>
+<div class="q"><input type="checkbox"><div><div class="say">"누수나 하자로 들어온 민원은 없었나요?"</div><div class="why">윗집·아랫집 누수, 옥상 방수, 외벽 균열은 수리비를 크게 바꿉니다.</div></div><textarea></textarea></div>
+<div class="q"><input type="checkbox"><div><div class="say">"주차는 세대당 몇 대 되나요? 건물에 예정된 공사나 수선비 걷는 건 있나요?"</div><div class="why">주차는 빌라 매수자가 가장 먼저 묻는 것 중 하나입니다.</div></div><textarea></textarea></div>
+
+<div class="sec"><h2>2. 중개사무소 전화: 파는 사람 입장</h2><p>내가 이 집을 가진 사람이라고 생각하고 묻습니다. 목적은 '얼마에, 얼마나 빨리 팔리는지'입니다. 두세 곳 이상에 묻고 답을 나란히 적습니다.</p></div>
+<div class="head3"><span></span><span>중개사무소 1</span><span>중개사무소 2</span><span>중개사무소 3</span></div>
+<div class="q"><input type="checkbox"><div><div class="say">"이 빌라 ○○호를 내놓으면 얼마에 팔릴까요?"</div><div class="why">처음 나오는 숫자는 희망가인 경우가 많습니다. 그대로 믿지 말고 다음 질문으로 좁힙니다.</div></div><div class="three"><input type="text"><input type="text"><input type="text"></div></div>
+<div class="q"><input type="checkbox"><div><div class="say">"빨리 팔아야 하면 얼마까지 내려야 할까요?"</div><div class="why">급매가입니다. 입찰가는 이 값을 기준으로 거꾸로 계산합니다.</div></div><div class="three"><input type="text"><input type="text"><input type="text"></div></div>
+<div class="q"><input type="checkbox"><div><div class="say">"4.2억이면 팔릴까요? 4억이면요?"</div><div class="why">금액을 하나씩 짚어 가며 물으면 '팔리는 선'이 드러납니다. 숫자는 물건에 맞게 바꿔 묻습니다.</div></div><div class="three"><input type="text"><input type="text"><input type="text"></div></div>
+<div class="q"><input type="checkbox"><div><div class="say">"요즘 이 동네 빌라는 내놓으면 보통 얼마 만에 나가요?"</div><div class="why">매도 기간이 길면 이자와 관리비가 늘어 수익이 줄어듭니다.</div></div><div class="three"><input type="text"><input type="text"><input type="text"></div></div>
+<div class="q"><input type="checkbox"><div><div class="say">"어떤 분들이 주로 사러 오세요? 전세는 얼마에 나가요?"</div><div class="why">신혼부부·실거주·투자자 중 누가 사는지 알면 수리 방향이 정해지고, 안 팔릴 때 전세로 돌릴 수 있는지도 보입니다.</div></div><div class="three"><input type="text"><input type="text"><input type="text"></div></div>
+
+<div class="sec"><h2>3. 중개사무소 전화: 사는 사람 입장</h2><p>이번에는 이 동네에 집을 사려는 사람으로 묻습니다. 목적은 내가 팔 때 <b>경쟁할 매물</b>을 아는 것입니다.</p></div>
+<div class="head3"><span></span><span>경쟁 매물 1</span><span>경쟁 매물 2</span><span>경쟁 매물 3</span></div>
+<div class="q"><input type="checkbox"><div><div class="say">"이 근처에 비슷한 크기 빌라 매물 있어요? 얼마예요?"</div><div class="why">같은 건물, 같은 골목 매물의 가격이 내 매도가의 천장입니다.</div></div><div class="three"><input type="text" placeholder="가격"><input type="text" placeholder="가격"><input type="text" placeholder="가격"></div></div>
+<div class="q"><input type="checkbox"><div><div class="say">"몇 층이에요? 수리는 돼 있어요?"</div><div class="why">층, 엘리베이터, 수리 상태를 비교해야 내 집이 그 값에 팔릴지 알 수 있습니다.</div></div><div class="three"><input type="text" placeholder="층·상태"><input type="text" placeholder="층·상태"><input type="text" placeholder="층·상태"></div></div>
+<div class="q"><input type="checkbox"><div><div class="say">"나온 지 얼마나 됐어요? 가격 조정은 돼요?"</div><div class="why">오래 안 팔린 매물이 많으면 그 동네는 매도가 느립니다.</div></div><div class="three"><input type="text" placeholder="기간·조정"><input type="text" placeholder="기간·조정"><input type="text" placeholder="기간·조정"></div></div>
+
+<div class="sec"><h2>4. 현장 임장</h2><p>밖에서 볼 수 있는 것만으로도 많은 걸 알 수 있습니다. 사진을 찍어 두세요.</p></div>
+<div class="q"><input type="checkbox"><div><div class="say">외벽 균열, 창틀 주변 누수 자국, 옥상 방수 상태</div></div><input type="text"></div>
+<div class="q"><input type="checkbox"><div><div class="say">계단·복도 청소 상태, 엘리베이터 유무</div><div class="why">관리가 되는 건물인지 한눈에 보입니다.</div></div><input type="text"></div>
+<div class="q"><input type="checkbox"><div><div class="say">우편함(우편물이 쌓였는지), 전기·가스 계량기(돌아가는지)</div><div class="why">사람이 살고 있는지, 빈집인지 짐작할 수 있습니다.</div></div><input type="text"></div>
+<div class="q"><input type="checkbox"><div><div class="say">주차장 크기, 골목 폭과 경사</div></div><input type="text"></div>
+<div class="q"><input type="checkbox"><div><div class="say">지하철역·버스정류장까지 걸어서 몇 분</div></div><input type="text"></div>
+<div class="q"><input type="checkbox"><div><div class="say">마트·학교·병원, 주변 소음과 냄새(공장, 유흥가)</div></div><input type="text"></div>
+<div class="q"><input type="checkbox"><div><div class="say">같은 건물·옆 건물에 붙은 매매·전세 안내문</div><div class="why">전화조사에서 못 들은 경쟁 매물이 있을 수 있습니다.</div></div><input type="text"></div>
+
+<div class="sec"><h2>5. 정리</h2></div>
+<div class="grid" style="margin-top:8px">
+<label>팔릴 가격 (중개사 답 중간값) <span class="u">만 원</span><input type="text" id="c_sell" inputmode="numeric"></label>
+<label>급매가 <span class="u">만 원</span><input type="text" inputmode="numeric"></label>
+<label>예상 미납관리비 <span class="u">만 원</span><input type="text" inputmode="numeric"></label>
+<label>예상 수리비 <span class="u">만 원</span><input type="text" inputmode="numeric"></label>
+</div>
+<div class="q" style="border:0"><span></span><textarea placeholder="입찰할지, 최고 입찰가, 마음에 걸리는 점"></textarea></div>
+<div class="sum screen">최고 입찰가는 <a href="/tools/calc/">부동산 수익률 계산기</a>의 '입찰가 역산' 탭에 팔릴 가격과 비용을 넣어 계산하세요.</div>
+<div class="warn screen">이 체크리스트는 조사할 것을 빠뜨리지 않기 위한 양식입니다. 권리분석(말소기준권리, 대항력 있는 임차인, 인수되는 권리)은 매각물건명세서와 등기부등본으로 따로 확인해야 합니다.</div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const t=new Date();$('c_today').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+const box=$('ck');
+$('c_print').addEventListener('click',()=>window.print());
+$('c_blank').addEventListener('click',()=>{
+ const els=[...box.querySelectorAll('input,textarea')];const saved=els.map(e=>e.type==='checkbox'?e.checked:e.value);
+ els.forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value=''});box.classList.add('blank');
+ const restore=()=>{els.forEach((e,i)=>{if(e.type==='checkbox')e.checked=saved[i];else e.value=saved[i]});box.classList.remove('blank');window.removeEventListener('afterprint',restore)};
+ window.addEventListener('afterprint',restore);window.print();setTimeout(()=>{if(box.classList.contains('blank'))restore()},1500);
+});
+$('c_clear').addEventListener('click',()=>{box.querySelectorAll('input,textarea').forEach(e=>{if(e.id==='c_today')return;if(e.type==='checkbox')e.checked=false;else e.value=''})});
+// 실수로 창을 닫지 않도록
+let dirty=false;box.addEventListener('input',()=>{dirty=true});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+})();
+</script>

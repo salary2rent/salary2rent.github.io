@@ -1,0 +1,179 @@
+<style>
+.tl .lead2{color:#34322d;margin:0 0 6px}
+.tl .safe{display:inline-block;background:#141414;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;margin:4px 0 14px}
+.tl .tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);margin:10px 0 18px;flex-wrap:wrap}
+.tl .tabs button{font:inherit;font-weight:700;font-size:15px;background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--sub)}
+.tl .tabs button.on{background:var(--ink);color:#fff}
+.tl .pane{display:none}.tl .pane.on{display:block}
+.tl .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+.tl fieldset{border:0;border-top:1px solid var(--rule);padding:12px 0 4px;margin:0 0 6px}
+.tl legend{font-weight:900;font-size:15px;padding-right:8px}
+.tl label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:3px}
+.tl label .u{font-size:11px;color:var(--mute)}
+.tl input,.tl select{font:inherit;font-size:16px;padding:7px 9px;border:1px solid #bdb6a6;background:#fffdf8;color:var(--ink);width:100%}
+.tl .chk{flex-direction:row;align-items:center;gap:6px;font-size:14px}
+.tl .chk input{width:auto}
+.tl .out{margin-top:16px;border-top:3px solid var(--ink);padding-top:10px}
+.tl .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.tl .big div{background:#fffdf8;border:1px solid var(--rule);padding:10px 12px}
+.tl .big span{display:block;font-size:12px;color:var(--mute)}
+.tl .big b{font-size:22px;font-weight:900}
+.tl .pos{color:var(--blue)}.tl .neg{color:var(--red)}
+.tl table.r{border-collapse:collapse;width:100%;font-size:14px}
+.tl table.r td{padding:6px 4px;border-bottom:1px solid var(--rule)}
+.tl table.r td:last-child{text-align:right;white-space:nowrap}
+.tl table.r tr.t td{font-weight:900;border-top:1px solid var(--ink)}
+.tl .warn{font-size:13px;color:var(--sub);background:#efe9dc;padding:10px 12px;margin-top:14px;line-height:1.6}
+@media(max-width:620px){.tl .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}.tl .big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tl .big b{font-size:18px}}
+</style>
+<style>
+.tl .bind{outline:3px solid var(--red)}
+.tl .tagline{font-size:12px;color:var(--mute)}
+.tl .alert{background:#fbe9e4;border-left:4px solid var(--red);padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.6}
+.tl .ok{background:#e8eef8;border-left:4px solid var(--blue);padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.6}
+.tl details{margin-top:14px;font-size:14px}
+.tl details summary{cursor:pointer;font-weight:700}
+.tl table.rule{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+.tl table.rule th,.tl table.rule td{border:1px solid var(--rule);padding:5px 6px;text-align:center}
+.tl table.rule th{background:#efe9dc}
+</style>
+<div class="tl">
+<div class="date">무료 도구 · 입력한 정보는 저장하지 않습니다</div>
+<h1>대출 한도 계산기 · LTV·DSR·방공제</h1>
+<p class="lead2">낙찰가(매입가)와 연소득을 넣으면 <b>LTV(집값 기준)</b>, <b>금액 상한</b>, <b>DSR(소득 기준)</b> 세 가지 한도를 각각 계산하고, 그중 가장 낮은 값을 최종 한도로 보여 줍니다. 금액 단위는 모두 <b>만 원</b>입니다.</p>
+<div class="safe">2026년 12월 기준 규정 · 입력한 정보는 저장하지 않습니다</div>
+
+<fieldset><legend>어떤 집인가</legend><div class="grid">
+<label>집이 있는 곳<select id="l_area">
+<option value="reg">규제지역 (서울 전역, 경기 12곳)</option>
+<option value="metro">수도권 비규제 (인천, 경기 나머지)</option>
+<option value="local" selected>지방 (수도권 밖)</option></select></label>
+<label>낙찰가 / 매입가 <span class="u">만 원</span><input id="l_price" type="number" inputmode="numeric" value="20000"></label>
+<label>감정가 <span class="u">만 원 (경매면 입력, 모르면 비워 두기)</span><input id="l_appr" type="number" inputmode="numeric" value="23000"></label>
+<label>집 종류<select id="l_type"><option value="villa">빌라 (연립·다세대)</option><option value="apt">아파트</option></select></label>
+</div></fieldset>
+
+<fieldset><legend>누가 빌리나</legend><div class="grid">
+<label>명의와 보유 주택<select id="l_who">
+<option value="none">무주택 (개인)</option>
+<option value="first">생애최초 구입 (개인)</option>
+<option value="seomin">서민·실수요자 (무주택, 부부 연소득 9천만 이하, 집값 8억 이하)</option>
+<option value="one_sell">1주택, 기존 집 6개월 안에 처분 조건</option>
+<option value="one_add" selected>1주택, 처분 없이 한 채 더</option>
+<option value="multi">2주택 이상 (개인)</option>
+<option value="biz">매매·임대사업자 (개인사업자 대출)</option>
+<option value="corp">법인</option></select></label>
+<label>금융권<select id="l_bank"><option value="40">은행 (DSR 40%)</option><option value="50">2금융권 (DSR 50%)</option></select></label>
+</div></fieldset>
+
+<fieldset><legend>소득과 다른 빚</legend><div class="grid">
+<label>연소득 <span class="u">세전, 만 원 (부부 합산 아님, 본인)</span><input id="l_inc" type="number" inputmode="numeric" value="6000"></label>
+<label>지금 갚고 있는 대출 원리금 <span class="u">1년 합계, 만 원 (신용·자동차·다른 주담대)</span><input id="l_debt" type="number" inputmode="numeric" value="600"></label>
+<label>기존 대출 잔액 합계 <span class="u">만 원 (DSR 적용 여부 판단용)</span><input id="l_bal" type="number" inputmode="numeric" value="3000"></label>
+</div></fieldset>
+
+<fieldset><legend>새 대출 조건</legend><div class="grid">
+<label>금리 <span class="u">연 %</span><input id="l_rate" type="number" step="0.1" value="4.5"></label>
+<label>만기 <span class="u">년 (규제지역 주담대는 30년 이내)</span><input id="l_year" type="number" value="30"></label>
+<label>갚는 방식<select id="l_pay"><option value="ann">원리금 균등</option><option value="prin">원금 균등</option><option value="bullet">만기 일시 (거치)</option></select></label>
+<label>스트레스 금리 <span class="u">%p, 지역을 고르면 자동 입력 (고정·주기형이면 은행에 확인 후 낮춰 넣기)</span><input id="l_stress" type="number" step="0.05" value="0.75"></label>
+</div></fieldset>
+
+<fieldset><legend>방공제 (소액임차보증금 공제)</legend><div class="grid">
+<label>보증보험(MCI·MCG) 가입<select id="l_mci"><option value="no">안 함 (방공제 함)</option><option value="yes">가입 (방공제 없음)</option></select></label>
+<label>공제할 방 수 <span class="u">아파트는 보통 1, 빌라는 은행마다 다름</span><input id="l_rooms" type="number" value="1"></label>
+<label>최우선변제금 지역<select id="l_small">
+<option value="5500">서울 5,500</option>
+<option value="4800">과밀억제권역·세종·용인·화성·김포 4,800</option>
+<option value="2800">광역시·안산·광주·파주·이천·평택 2,800</option>
+<option value="2500" selected>그 밖의 지역 2,500</option></select></label>
+</div></fieldset>
+
+<div class="out" id="lo"></div>
+
+<details><summary>계산에 쓴 규정 (2026년 12월 기준)</summary>
+<table class="rule"><tr><th>명의·보유</th><th>규제지역</th><th>수도권 비규제</th><th>지방</th></tr>
+<tr><td>무주택</td><td>40%</td><td>70%</td><td>70%</td></tr>
+<tr><td>생애최초</td><td>70%</td><td>70%</td><td>80%</td></tr>
+<tr><td>서민·실수요자</td><td>60%</td><td>70%</td><td>70%</td></tr>
+<tr><td>1주택 처분 조건</td><td>40%</td><td>70%</td><td>70%</td></tr>
+<tr><td>1주택 추가 구입</td><td>0% (불가)</td><td>0% (불가)</td><td>60%</td></tr>
+<tr><td>2주택 이상</td><td>0% (불가)</td><td>0% (불가)</td><td>60%</td></tr>
+<tr><td>매매·임대사업자, 법인</td><td>0% (불가)</td><td>0% (불가)</td><td>60%</td></tr></table>
+<p>· 수도권·규제지역 주택구입 주담대 금액 상한: 집값 15억 이하 6억, 15억~25억 4억, 25억 초과 2억 (2025.6.28, 2025.10.16 시행).<br>
+· 수도권·규제지역 주담대는 6개월 안에 전입해야 합니다 (2025.6.28 시행).<br>
+· 스트레스 DSR: 수도권·규제지역 주담대 3.0%p, 지방 주담대 0.75%p (2026년 12월 31일까지 유지 발표). 고정형·주기형은 이보다 낮게 반영됩니다.<br>
+· DSR은 대출 합계가 1억 원을 넘을 때 적용합니다. 은행 40%, 2금융권 50%. 법인 대출에는 개인 DSR이 적용되지 않습니다.<br>
+· 방공제 금액은 주택임대차보호법 시행령의 최우선변제금(2023.2.21 개정)입니다.<br>
+· 지방 다주택·사업자 60%는 업권별 감독규정 기준이며, 실제로는 은행 내부 기준이 더 낮을 수 있습니다.</p>
+<p>규제지역 경기 12곳: 과천, 광명, 성남(분당·수정·중원), 수원(영통·장안·팔달), 안양 동안, 용인 수지, 의왕, 하남.</p>
+</details>
+
+<div class="warn">이 계산기는 규정상 최대치를 보여 주는 참고용입니다. 실제 한도는 은행의 담보 평가(KB시세, 감정가), 신용점수, 소득 증빙 방식, 상품별 기준에 따라 더 낮아집니다. 경락잔금대출은 보통 '낙찰가의 몇 %'와 '감정가의 몇 %' 중 낮은 쪽으로 정해지니, 입찰 전에 대출 상담사에게 이 물건으로 얼마까지 나오는지 꼭 물어보세요. 규정은 자주 바뀝니다.</div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
+const fmt=n=>{const s=n<0?'-':'';n=Math.abs(Math.round(n));const e=Math.floor(n/10000),m=n%10000;return s+(e?e+'억 '+(m?m.toLocaleString()+'만 ':'')+'원':m.toLocaleString()+'만 원')};
+const LTV={reg:{none:40,first:70,seomin:60,one_sell:40,one_add:0,multi:0,biz:0,corp:0},
+ metro:{none:70,first:70,seomin:70,one_sell:70,one_add:0,multi:0,biz:0,corp:0},
+ local:{none:70,first:80,seomin:70,one_sell:70,one_add:60,multi:60,biz:60,corp:60}};
+const NAME={reg:'규제지역',metro:'수도권 비규제',local:'지방'};
+// 연 원리금 1원당 빌릴 수 있는 원금 (DSR 계산용, 금리 r, 만기 n년)
+function perPay(r,n,how){
+ if(how==='bullet'){const k=Math.min(n,10);return 1/(1/k+r)}       // 만기일시: 원금을 최대 10년으로 나눠 반영
+ if(how==='prin')return 1/(1/n+r*(n+1)/(2*n));                       // 원금균등: 연평균 원리금
+ if(r===0)return n; const m=r/12,N=n*12;return 1/(12*m/(1-Math.pow(1+m,-N)))} // 원리금균등
+function monthly(P,r,n,how){
+ if(how==='bullet')return P*r/12;
+ if(how==='prin')return P/(n*12)+P*r/12;
+ const m=r/12,N=n*12;return m?P*m/(1-Math.pow(1+m,-N)):P/N}
+let lastArea=null;
+function row(a,b,c){return `<tr${c?' class="t"':''}><td>${a}</td><td>${b}</td></tr>`}
+function calc(){
+ const area=$('l_area').value,who=$('l_who').value;
+ if(area!==lastArea){$('l_stress').value=area==='local'?0.75:3.0;
+  $('l_small').value=area==='reg'?'5500':area==='metro'?'4800':'2500';lastArea=area}
+ const price=v('l_price'),appr=v('l_appr'),base=appr>0?Math.min(price,appr):price;
+ let ltv=LTV[area][who];
+ const notes=[];
+ if(who==='seomin'&&area!=='reg')notes.push('서민·실수요자 우대는 규제지역에서만 차이가 납니다. 비규제지역은 일반 무주택과 같습니다.');
+ const room=$('l_mci').value==='yes'?0:v('l_rooms')*parseFloat($('l_small').value);
+ const byLtv=Math.max(0,base*ltv/100-(ltv>0?room:0));
+ // 금액 상한
+ let cap=Infinity;
+ if(area!=='local'&&!['biz','corp'].includes(who)){cap=price<=150000?60000:price<=250000?40000:20000}
+ // DSR
+ const r=v('l_rate')/100,n=Math.max(1,v('l_year')),how=$('l_pay').value,s=v('l_stress')/100;
+ const dsrRate=parseFloat($('l_bank').value)/100;
+ const room4=v('l_inc')*dsrRate-v('l_debt');
+ let byDsr=Infinity,dsrApplied=false;
+ if(who!=='corp'){
+  const k=perPay(r+s,n,how);const lim=Math.max(0,room4*k);
+  // 대출 합계가 1억 이하이면 DSR 미적용
+  const cand=Math.min(byLtv,cap);
+  if(v('l_bal')+cand>10000){byDsr=lim;dsrApplied=true}
+ }
+ const fin=Math.max(0,Math.min(byLtv,cap,byDsr));
+ const which=fin===byLtv?'ltv':fin===cap?'cap':'dsr';
+ const pay=monthly(fin,r,n,how),cash=price-fin;
+ const box=(k,t,val,sub)=>`<div class="${which===k&&ltv>0?'bind':''}"><span>${t}</span><b>${val}</b><span class="tagline">${sub}</span></div>`;
+ let html='';
+ if(ltv===0){
+  html+=`<div class="alert"><b>${NAME[area]}에서는 이 명의로 주택구입용 주담대(경락잔금대출 포함)를 받을 수 없습니다.</b><br>${who==='one_add'?'1주택자는 기존 집을 6개월 안에 판다는 조건으로만 수도권·규제지역 주담대를 받을 수 있습니다.':who==='multi'?'수도권·규제지역에서 2주택 이상 보유자의 추가 구입용 주담대는 막혀 있습니다.':'수도권·규제지역 주택을 담보로 한 매매·임대사업자, 법인의 주택구입 대출은 막혀 있습니다.'} 현금으로 사거나, 지방 물건을 보거나, 명의를 바꾸는 방법을 따져 보세요.</div>`;
+ }
+ html+=`<div class="big">${box('ltv','LTV 기준 ('+ltv+'%)',fmt(byLtv),appr>0?'낙찰가·감정가 중 낮은 값 기준':'매입가 기준')}${box('cap','금액 상한',cap===Infinity?'없음':fmt(cap),area==='local'?'지방은 상한 없음':'수도권·규제지역')}${box('dsr','DSR 기준',who==='corp'?'적용 안 함':!dsrApplied?'적용 안 함':fmt(byDsr),who==='corp'?'법인 대출':dsrApplied?'스트레스 '+v('l_stress')+'%p 반영':'대출 합계 1억 이하')}</div>`;
+ html+=`<div class="big"><div><span>최종 대출 가능액 (최대)</span><b class="pos">${fmt(fin)}</b></div><div><span>잔금 때 필요한 내 돈 (집값 − 대출)</span><b>${fmt(cash)}</b></div><div><span>월 상환액 (실제 금리)</span><b>${fmt(pay)}</b></div></div>`;
+ html+=`<table class="r">${row('담보 기준 가격',fmt(base))}${row('LTV '+ltv+'% 적용',fmt(base*ltv/100))}${ltv>0&&room?row('방공제 ('+v('l_rooms')+'개 × '+parseFloat($('l_small').value).toLocaleString()+'만)','− '+fmt(room)):''}${row('DSR 여유 (연소득 × '+(dsrRate*100)+'% − 기존 원리금)',who==='corp'?'-':fmt(room4)+' / 년')}${row('대출 가능액이 매입가의',price?((fin/price*100).toFixed(1)+'%'):'-',1)}${row('한도를 정한 것',which==='ltv'?'LTV (집값)':which==='cap'?'금액 상한':'DSR (소득)',1)}</table>`;
+ if(area!=='local'&&ltv>0)notes.push('<b>수도권·규제지역 주담대는 6개월 안에 전입해야 합니다.</b> 직접 들어가 살지 않을 집이라면 이 대출로 사기 어렵습니다.');
+ if(dsrApplied&&room4<=0)notes.push('지금 갚고 있는 대출 원리금이 이미 DSR 한도를 채웠습니다. 기존 대출을 줄여야 새 대출이 나옵니다.');
+ if(which==='dsr')notes.push('소득이 한도를 정하고 있습니다. 만기를 늘리거나, 고정·주기형 금리(스트레스 금리를 덜 반영)로 바꾸면 한도가 늘 수 있습니다.');
+ if(area==='local'&&['multi','biz','corp','one_add'].includes(who))notes.push('지방은 다주택·사업자도 대출이 가능하지만, 은행마다 내부 기준이 달라 실제로는 낙찰가의 50~70% 수준에서 정해지는 경우가 많습니다.');
+ if($('l_type').value==='villa'&&$('l_mci').value==='no')notes.push('빌라는 은행이 시세를 낮게 잡거나 방공제를 방 수만큼 하는 경우가 있습니다. 보증보험(MCI·MCG)이 되는지 함께 물어보세요.');
+ html+=notes.map(t=>`<div class="ok">${t}</div>`).join('');
+ $('lo').innerHTML=html;
+}
+document.querySelectorAll('.tl input,.tl select').forEach(e=>e.addEventListener('input',calc));
+calc();
+})();
+</script>

@@ -1,0 +1,155 @@
+<style>
+.tl .lead2{color:#34322d;margin:0 0 6px}
+.tl .safe{display:inline-block;background:#141414;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;margin:4px 0 14px}
+.tl .tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);margin:10px 0 18px;flex-wrap:wrap}
+.tl .tabs button{font:inherit;font-weight:700;font-size:15px;background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--sub)}
+.tl .tabs button.on{background:var(--ink);color:#fff}
+.tl .pane{display:none}.tl .pane.on{display:block}
+.tl .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+.tl fieldset{border:0;border-top:1px solid var(--rule);padding:12px 0 4px;margin:0 0 6px}
+.tl legend{font-weight:900;font-size:15px;padding-right:8px}
+.tl label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:3px}
+.tl label .u{font-size:11px;color:var(--mute)}
+.tl input,.tl select{font:inherit;font-size:16px;padding:7px 9px;border:1px solid #bdb6a6;background:#fffdf8;color:var(--ink);width:100%}
+.tl .chk{flex-direction:row;align-items:center;gap:6px;font-size:14px}
+.tl .chk input{width:auto}
+.tl .out{margin-top:16px;border-top:3px solid var(--ink);padding-top:10px}
+.tl .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.tl .big div{background:#fffdf8;border:1px solid var(--rule);padding:10px 12px}
+.tl .big span{display:block;font-size:12px;color:var(--mute)}
+.tl .big b{font-size:22px;font-weight:900}
+.tl .pos{color:var(--blue)}.tl .neg{color:var(--red)}
+.tl table.r{border-collapse:collapse;width:100%;font-size:14px}
+.tl table.r td{padding:6px 4px;border-bottom:1px solid var(--rule)}
+.tl table.r td:last-child{text-align:right;white-space:nowrap}
+.tl table.r tr.t td{font-weight:900;border-top:1px solid var(--ink)}
+.tl .warn{font-size:13px;color:var(--sub);background:#efe9dc;padding:10px 12px;margin-top:14px;line-height:1.6}
+@media(max-width:620px){.tl .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}.tl .big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tl .big b{font-size:18px}}
+</style>
+<style>
+.tl .sec{margin:24px 0 8px;padding-top:8px;border-top:3px solid var(--ink)}
+.tl .sec h2{font-size:20px;font-weight:900;margin:0}
+.tl .sec p{margin:2px 0 0;font-size:13.5px;color:var(--sub)}
+.tl .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tl .chips button{font:inherit;font-size:14px;font-weight:700;padding:6px 11px;border:1px solid #bdb6a6;background:#fffdf8;cursor:pointer}
+.tl .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tl .chips button small{font-weight:400;opacity:.75;margin-left:3px}
+.tl table.lst{border-collapse:collapse;width:100%;font-size:13.5px}
+.tl table.lst th{font-size:12px;color:var(--mute);text-align:left;border-bottom:2px solid var(--ink);padding:6px 4px;cursor:pointer;white-space:nowrap}
+.tl table.lst td{padding:7px 4px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tl table.lst td.n{text-align:right;white-space:nowrap}
+.tl table.lst td small{display:block;color:var(--mute);font-size:12px}
+.tl .wrapx{overflow-x:auto}
+.tl .court{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:10px 0}
+.tl .court div{background:#fffdf8;border:1px solid var(--rule);padding:9px 11px;font-size:14px}
+.tl .court b{display:block;font-size:15px}
+.tl ol.steps{padding-left:20px;font-size:14.5px;line-height:1.8}
+.tl ol.steps code{background:#efe9dc;padding:1px 5px;font-family:inherit;font-weight:700}
+.tl .golink{display:inline-block;background:var(--ink);color:#fff;font-weight:700;padding:9px 14px;text-decoration:none;margin:6px 6px 0 0}
+.tl .empty{background:#efe9dc;padding:14px;font-size:14px;line-height:1.7}
+</style>
+<div class="tl">
+<div class="date">무료 도구 · 매일 새벽 자동 업데이트</div>
+<h1>관심 지역 경매·공매 일정 모아보기</h1>
+<p class="lead2">지역을 고르면 <b>앞으로 2주 안에 입찰하는 빌라(연립·다세대) 공매 물건</b>을 모아 보여 주고, 같은 지역 <b>법원경매</b>를 맡는 법원과 검색 방법을 바로 알려 줍니다.</p>
+<div class="safe">로그인 없이 공개 자료만 사용 · 입력한 정보는 저장하지 않습니다</div>
+
+<div class="chips" id="a_sido"></div>
+
+<div class="sec"><h2>법원경매: 이 지역을 맡는 법원</h2><p>법원경매정보 사이트는 자동 수집을 막고 있어 목록을 대신 모으지 않습니다. 아래 순서대로 검색하면 1분이면 같은 목록을 볼 수 있습니다.</p></div>
+<div class="court" id="a_court"></div>
+<ol class="steps" id="a_steps"></ol>
+<a class="golink" href="https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ151F00.xml" target="_blank" rel="noopener">법원경매정보 물건상세검색 열기 →</a>
+<a class="golink" href="https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ143M01.xml" target="_blank" rel="noopener" style="background:#55524c">매각공고 (법원별 일정) →</a>
+
+<div class="sec"><h2>공매(온비드): 앞으로 2주 입찰 빌라</h2><p id="a_meta">자료를 불러오는 중입니다.</p></div>
+<div class="grid" id="a_filter" style="display:none;margin:8px 0">
+<label>시·군·구<select id="a_sgg"><option value="">전체</option></select></label>
+<label>정렬<select id="a_sort"><option value="end">입찰 마감 빠른 순</option><option value="low">최저 입찰가 낮은 순</option><option value="rate">감정가 대비 낮은 순</option><option value="fail">유찰 많은 순</option></select></label>
+</div>
+<div id="a_list"></div>
+
+<div class="warn">공매 목록은 한국자산관리공사 온비드의 공식 공개 자료(공공데이터포털)를 매일 새벽 받아 정리한 것입니다. 입찰 전에는 온비드에서 공고문과 물건 상세(점유 관계, 인수 조건, 명도 책임 주체)를 반드시 확인하세요. 신탁공매·파산 재산 매각은 말소 조건이 물건마다 다릅니다.</div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const SIDO=[['11','서울'],['41','경기'],['28','인천'],['26','부산'],['27','대구'],['29','광주'],['30','대전'],['31','울산'],['36','세종'],['51','강원'],['43','충북'],['44','충남'],['52','전북'],['46','전남'],['47','경북'],['48','경남'],['50','제주']];
+const COURT={
+ '11':[['서울중앙지방법원','종로·중구·강남·서초·관악·동작'],['서울동부지방법원','성동·광진·강동·송파'],['서울남부지방법원','영등포·양천·구로·금천·강서'],['서울북부지방법원','동대문·중랑·성북·도봉·강북·노원'],['서울서부지방법원','서대문·마포·은평·용산']],
+ '41':[['수원지방법원 (본원)','수원·오산·용인·화성'],['수원지법 성남지원','성남·하남·광주'],['수원지법 여주지원','이천·여주·양평'],['수원지법 평택지원','평택·안성'],['수원지법 안산지원','안산·광명·시흥'],['수원지법 안양지원','안양·과천·의왕·군포'],['의정부지방법원 (본원)','의정부·동두천·양주·연천·포천'],['의정부지법 고양지원','고양·파주'],['의정부지법 남양주지원','남양주·구리·가평'],['인천지법 부천지원','부천·김포']],
+ '28':[['인천지방법원 (본원)','인천 (강화·옹진 포함)'],['인천지법 부천지원','부천·김포 (인천 인근)']],
+ '26':[['부산지방법원 (본원)','부산 중·동·영도·부산진·동래·연제·금정'],['부산지법 동부지원','해운대·남·수영·기장'],['부산지법 서부지원','서·북·사상·사하·강서']],
+ '27':[['대구지방법원 (본원)','대구 중·동·남·북·수성'],['대구지법 서부지원','대구 서·달서·달성']],
+ '29':[['광주지방법원 (본원)','광주 및 인근 전남 일부']],
+ '30':[['대전지방법원 (본원)','대전·세종·금산']],
+ '31':[['울산지방법원','울산·양산']],
+ '36':[['대전지방법원 (본원)','세종특별자치시']],
+ '51':[['춘천지방법원 (본원)','춘천·화천·양구·인제·홍천'],['춘천지법 강릉지원','강릉·동해·삼척'],['춘천지법 원주지원','원주·횡성'],['춘천지법 속초지원','속초·양양·고성'],['춘천지법 영월지원','영월·태백·정선·평창']],
+ '43':[['청주지방법원 (본원)','청주·진천·보은·괴산·증평'],['청주지법 충주지원','충주·음성'],['청주지법 제천지원','제천·단양'],['청주지법 영동지원','영동·옥천']],
+ '44':[['대전지법 천안지원','천안·아산'],['대전지법 홍성지원','홍성·보령·예산·서천'],['대전지법 논산지원','논산·계룡·부여'],['대전지법 서산지원','서산·태안·당진'],['대전지법 공주지원','공주·청양']],
+ '52':[['전주지방법원 (본원)','전주·김제·완주·임실·진안·무주'],['전주지법 군산지원','군산·익산'],['전주지법 정읍지원','정읍·부안·고창'],['전주지법 남원지원','남원·장수·순창']],
+ '46':[['광주지방법원 (본원)','나주·화순·담양·곡성·영광·장성'],['광주지법 목포지원','목포·무안·신안·영암·함평'],['광주지법 순천지원','순천·여수·광양·구례·고흥·보성'],['광주지법 해남지원','해남·완도·진도'],['광주지법 장흥지원','장흥·강진']],
+ '47':[['대구지법 안동지원','안동·영주·봉화'],['대구지법 경주지원','경주'],['대구지법 포항지원','포항·울릉'],['대구지법 김천지원','김천·구미'],['대구지법 상주지원','상주·문경·예천'],['대구지법 의성지원','의성·청송·군위'],['대구지법 영덕지원','영덕·영양·울진'],['대구지방법원 (본원)','경산·칠곡·청도·영천'],['대구지법 서부지원','성주·고령']],
+ '48':[['창원지방법원 (본원)','창원·김해'],['창원지법 마산지원','창원 마산·함안·의령'],['창원지법 진주지원','진주·사천·남해·하동·산청'],['창원지법 통영지원','통영·거제·고성'],['창원지법 밀양지원','밀양·창녕'],['창원지법 거창지원','거창·함양·합천']],
+ '50':[['제주지방법원','제주 전역']]
+};
+const SDNAME={'11':'서울특별시','41':'경기도','28':'인천광역시','26':'부산광역시','27':'대구광역시','29':'광주광역시','30':'대전광역시','31':'울산광역시','36':'세종특별자치시','51':'강원특별자치도','43':'충청북도','44':'충청남도','52':'전북특별자치도','46':'전라남도','47':'경상북도','48':'경상남도','50':'제주특별자치도'};
+const won=n=>{if(n==null||isNaN(n))return '-';const m=Math.round(n/10000);const e=Math.floor(m/10000),r=m%10000;return e?e+'억'+(r?' '+r.toLocaleString()+'만':''):r.toLocaleString()+'만'};
+const ymd=d=>`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+let IDX=null,CUR=null,DATA=null,cache={};
+function pick(o,...ks){for(const k of ks){if(o[k]!=null&&o[k]!=='')return o[k]}return ''}
+function fix(it){ // 이름이 예상과 다를 때 원본 필드에서 보충
+ const x=it.x||{};
+ const num=s=>{const n=parseFloat(String(s).replace(/,/g,''));return isNaN(n)?null:n};
+ if(!it.name)it.name=pick(x,'onbidCltrNm','cltrNm')||Object.values(x).find(v=>typeof v==='string'&&/[시군구동읍면]\s/.test(v))||'';
+ if(it.low==null){for(const k in x)if(/lowst|minBid/i.test(k)){it.low=num(x[k]);break}}
+ if(it.gam==null){for(const k in x)if(/apsl|Evl/i.test(k)){it.gam=num(x[k]);break}}
+ if(!it.end){for(const k in x)if(/(Cls|End).*(Dt|Ymd)/i.test(k)){it.end=String(x[k]);break}}
+  if(!it.addr)it.addr=it.name;
+ if(it.end&&/^\d{8}/.test(it.end)){const d=it.end;it.end=`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}`+(d.length>=12?` ${d.slice(8,10)}:${d.slice(10,12)}`:'')}
+ if(!it.sgg&&it.addr){const p=it.addr.split(/\s+/);it.sgg=p[1]&&/[시군구]$/.test(p[1])?p[1]+(p[2]&&/구$/.test(p[2])?' '+p[2]:''):''}
+ return it}
+function chips(){
+ $('a_sido').innerHTML=SIDO.map(([c,n])=>{const k=IDX&&IDX.regions&&IDX.regions[c];return `<button data-c="${c}" class="${c===CUR?'on':''}">${n}${k?`<small>${k.count}</small>`:''}</button>`}).join('');
+ $('a_sido').querySelectorAll('button').forEach(b=>b.onclick=()=>pickSido(b.dataset.c));
+}
+function steps(c){
+ const t=new Date(),e=new Date();e.setDate(e.getDate()+14);
+ $('a_court').innerHTML=(COURT[c]||[]).map(([n,a])=>`<div><b>${n}</b>${a}</div>`).join('');
+ $('a_steps').innerHTML=`<li>아래 <b>물건상세검색 열기</b>를 누릅니다.</li><li>검색 방식에서 <code>소재지</code>를 고르고 <code>${SDNAME[c]}</code>와 시·군·구를 선택합니다.</li><li>용도는 <code>건물 › 주거용건물 › 다세대주택</code> (연립주택도 따로 한 번 더).</li><li>매각기일을 <code>${ymd(t)}</code> ~ <code>${ymd(e)}</code>로 넣고 검색합니다.</li><li>마음에 드는 물건은 <a href="/tools/checklist/">임장·전화조사 체크리스트</a>로 조사하고, <a href="/tools/calc/">수익률 계산기</a>로 입찰가를 정합니다.</li>`;
+}
+function render(){
+ if(!DATA){return}
+ const sgg=$('a_sgg').value,sort=$('a_sort').value;
+ let xs=DATA.items.map(fix).filter(x=>!sgg||x.sgg===sgg);
+ const rate=x=>x.gam?x.low/x.gam:9;
+ xs.sort((a,b)=>sort==='low'?(a.low||9e15)-(b.low||9e15):sort==='rate'?rate(a)-rate(b):sort==='fail'?(b.fail||0)-(a.fail||0):String(a.end).localeCompare(String(b.end)));
+ if(!xs.length){$('a_list').innerHTML='<div class="empty">조건에 맞는 공매 빌라가 없습니다. 다른 지역을 골라 보세요.</div>';return}
+ $('a_list').innerHTML=`<div class="wrapx"><table class="lst"><thead><tr><th>물건</th><th>최저 입찰가</th><th>감정가</th><th>비율</th><th>유찰</th><th>입찰 마감</th></tr></thead><tbody>${xs.map(x=>`<tr><td><b>${x.name||x.addr}</b><small>${[x.use,x.bsq?x.bsq+'㎡':'',x.org,x.prpt].filter(Boolean).join(' · ')}${x.no?' · 관리번호 '+x.no:''}</small></td><td class="n">${won(x.low)}</td><td class="n">${won(x.gam)}</td><td class="n">${x.gam&&x.low?Math.round(x.low/x.gam*100)+'%':'-'}</td><td class="n">${x.fail||0}</td><td class="n">${String(x.end||'').slice(5)}</td></tr>`).join('')}</tbody></table></div><p class="note">물건 이름이나 관리번호로 <a href="https://www.onbid.co.kr" target="_blank" rel="noopener">온비드</a>에서 검색하면 공고문과 상세 정보를 볼 수 있습니다.</p>`;
+}
+async function pickSido(c){
+ CUR=c;chips();steps(c);DATA=null;$('a_filter').style.display='none';
+ const ok=IDX&&IDX.source==='onbid'&&IDX.updated&&IDX.regions&&IDX.regions[c]!=null;
+ if(!ok){
+  const need=IDX&&String(IDX.status||'').startsWith('need_apply');
+  $('a_meta').textContent='';
+  $('a_list').innerHTML=`<div class="empty">${need?'공매 자료 자동 수집을 준비하고 있습니다. 준비가 끝나면 매일 새벽 이 자리에 목록이 채워집니다.':'공매 자료를 아직 받지 못했습니다. 잠시 뒤 다시 확인해 주세요.'} 그동안은 <a href="https://www.onbid.co.kr" target="_blank" rel="noopener">온비드</a>에서 <b>부동산 › 주거용건물</b>, 지역 <b>${SDNAME[c]}</b>로 검색하면 같은 목록을 볼 수 있습니다.</div>`;
+  return}
+ try{
+  DATA=cache[c]||(cache[c]=await (await fetch(`/data/auction_sched/${c}.json?v=${encodeURIComponent(IDX.updated)}`)).json());
+ }catch(e){$('a_list').innerHTML='<div class="empty">자료를 불러오지 못했습니다.</div>';return}
+ $('a_meta').textContent=`${DATA.from} ~ ${DATA.to} 입찰 · ${DATA.items.length}건 · ${String(IDX.updated).replace('T',' ').slice(0,16)} 업데이트`;
+ const sggs=[...new Set(DATA.items.map(fix).map(x=>x.sgg).filter(Boolean))].sort();
+ $('a_sgg').innerHTML='<option value="">전체</option>'+sggs.map(s=>`<option>${s}</option>`).join('');
+ $('a_filter').style.display=DATA.items.length?'':'none';
+ render();
+}
+$('a_sgg').addEventListener('input',render);$('a_sort').addEventListener('input',render);
+(async()=>{
+ try{IDX=await (await fetch('/data/auction_sched/index.json?t='+Date.now())).json()}catch(e){IDX=null}
+ const q=new URLSearchParams(location.search).get('sido');
+ pickSido(SIDO.some(s=>s[0]===q)?q:'11');
+})();
+})();
+</script>

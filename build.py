@@ -29,6 +29,15 @@ a{color:inherit}
 .mast nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 26px;padding:9px 0;border-bottom:1px solid var(--ink);font-size:14px;font-weight:700}
 .mast nav a{text-decoration:none}
 .mast nav a:hover{color:var(--red)}
+.mast nav details{position:relative}
+.mast nav summary{cursor:pointer;list-style:none}
+.mast nav summary::-webkit-details-marker{display:none}
+.mast nav summary:after{content:" ▾";font-size:11px}
+.mast nav summary:hover{color:var(--red)}
+.mast nav .menu{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);z-index:30;background:var(--paper);border:1px solid var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.12);min-width:230px;padding:6px 0;text-align:left;font-weight:400}
+.mast nav .menu a{display:block;padding:7px 14px;font-size:14px;white-space:nowrap}
+.mast nav .menu a b{font-weight:700}
+.mast nav .menu a.all{border-top:1px solid var(--rule);margin-top:4px;color:var(--sub);font-size:13px}
 /* 1면 */
 .front{max-width:1180px;margin:0 auto;padding:22px 16px 50px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 40px}
 .front .rail{border-left:1px solid var(--rule);padding-left:28px}
@@ -156,6 +165,7 @@ footer a{color:var(--sub)}
  .mast .mrow span:first-child{display:none}
  .mast .mrow{justify-content:center}
  .mast nav{gap:4px 16px;font-size:13px}
+ .mast nav .menu{left:auto;right:-8px;transform:none}
  .auc .grid{grid-template-columns:minmax(0,1fr)}
  main.narrow h1{font-size:25px}
  .past-all a span{width:92px}
@@ -723,7 +733,14 @@ def masthead(day, issue, ticker):
             f'<a class="name" href="/">{SUN_SM}간추린 뉴스</a>'
             '<div class="motto">THE MORNING BRIEFING</div><div class="rule"></div>'
             '<nav><a href="/">오늘의 1면</a><a href="/topics/">주제별</a><a href="/numbers/">숫자 추이</a>'
-            '<a href="/auction/">경매 지표</a><a href="/tools/calc/">부동산 수익률 계산기</a><a href="/tools/map/">실거래가 지도 분석기</a><a href="/#past">지난 신문</a></nav></header>')
+            '<a href="/auction/">경매 지표</a><a href="/tools/calc/">부동산 수익률 계산기</a><a href="/tools/map/">실거래가 지도 분석기</a>'
+            f'{tools_menu()}<a href="/#past">지난 신문</a></nav></header>'
+            '<script>document.addEventListener("click",function(e){document.querySelectorAll(".mast details[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script>')
+
+
+def tools_menu():
+    links = "".join(f'<a href="/tools/{slug}/">{esc(title)}</a>' for slug, title, _ in TOOLS)
+    return f'<details><summary>투자 도구</summary><div class="menu">{links}<a class="all" href="/tools/">전체 도구 보기</a></div></details>'
 
 
 def parse_paper(text):
@@ -884,6 +901,11 @@ def page(title, desc, url, img, inner, mast=None):
 TOOLS = [
     ("calc", "부동산 수익률 계산기", "낙찰가와 팔 값을 넣으면 비용, 세금, 세후 순이익, 내 돈 대비 수익률과 최고 입찰가를 계산합니다. 입력한 정보는 저장하지 않습니다."),
     ("map", "실거래가 지도 분석기", "지역만 고르면 연립·다세대 매매 실거래가를 지도에 점으로 찍고, 동별 거래 건수 순위와 월별 거래량을 보여 줍니다. 자료는 매일 새벽 자동으로 업데이트됩니다."),
+    ("loan", "대출 한도 계산기", "낙찰가와 연소득을 넣으면 2026년 규정(LTV·DSR·스트레스 DSR·방공제·금액 상한)으로 대출이 얼마까지 나오는지, 잔금 때 내 돈이 얼마 필요한지 계산합니다."),
+    ("plan", "6개월 매도 일정표", "낙찰일만 넣으면 매각허가, 잔금, 명도, 수리, 매물 등록, 매도 잔금, 세금 신고까지 날짜가 박힌 일정표를 만들고 휴대폰 달력 파일로 내려받을 수 있습니다."),
+    ("checklist", "임장·전화조사 체크리스트", "관리사무소, 중개사무소(파는 사람·사는 사람 입장), 현장에서 확인할 것을 한 장에 모은 조사 양식입니다. 화면에 적고 인쇄하거나 PDF로 저장합니다."),
+    ("tax", "개인 vs 매매사업자 세금 비교", "같은 집을 사고팔 때 개인(양도소득세)과 부동산 매매사업자(종합소득세)의 세금과 세후 순이익을 나란히 비교합니다. 비교과세와 중과도 반영합니다."),
+    ("auction-schedule", "경매·공매 일정 모아보기", "지역을 고르면 앞으로 2주 안에 입찰하는 빌라 공매 물건을 매일 새벽 자동으로 모아 보여 주고, 그 지역 법원경매를 맡는 법원과 검색 방법을 알려 줍니다."),
 ]
 
 
@@ -906,7 +928,7 @@ def tools_pages(img):
              f'{cards}<p class="note">계산 결과는 참고용입니다. 세금과 대출은 입찰·계약 전에 세무사와 금융기관에 꼭 확인하세요.</p>')
     os.makedirs(os.path.join(ROOT, "tools"), exist_ok=True)
     open(os.path.join(ROOT, "tools", "index.html"), "w", encoding="utf-8").write(
-        page("투자 도구 | 간추린 뉴스", "부동산 수익률 계산기, 실거래가 지도 분석기", f"{SITE}/tools/", img, inner))
+        page("투자 도구 | 간추린 뉴스", ", ".join(t for _, t, _ in TOOLS), f"{SITE}/tools/", img, inner))
     return [f"{SITE}/tools/"] + urls
 
 

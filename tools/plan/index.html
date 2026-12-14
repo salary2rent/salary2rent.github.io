@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6개월 매도 일정표 | 간추린 뉴스</title>
+<meta name="description" content="낙찰일만 넣으면 매각허가, 잔금, 명도, 수리, 매물 등록, 매도 잔금, 세금 신고까지 날짜가 박힌 일정표를 만들고 휴대폰 달력 파일로 내려받을 수 있습니다.">
+<link rel="canonical" href="https://salary2rent.github.io/tools/plan/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="간추린 뉴스">
+<meta property="og:title" content="6개월 매도 일정표 | 간추린 뉴스">
+<meta property="og:description" content="낙찰일만 넣으면 매각허가, 잔금, 명도, 수리, 매물 등록, 매도 잔금, 세금 신고까지 날짜가 박힌 일정표를 만들고 휴대폰 달력 파일로 내려받을 수 있습니다.">
+<meta property="og:url" content="https://salary2rent.github.io/tools/plan/">
+<meta property="og:image" content="https://salary2rent.github.io/news/2026-12-14/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="간추린 뉴스" href="https://salary2rent.github.io/feed.xml">
+<meta name="naver-site-verification" content="87fc284e38eb2542f8fc1d98085621a197d59d9b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@700;900&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f3ec;--ink:#141414;--sub:#55524c;--mute:#8b877e;--rule:#d9d3c5;--red:#b4321e;--blue:#1c4fa0;--serif:'Noto Serif KR','Nanum Myeongjo',serif}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.7;word-break:keep-all;-webkit-text-size-adjust:100%}
+a{color:inherit}
+/* 시세 띠 */
+.ticker{background:var(--ink);color:#e9e5db;font-size:13px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.ticker::-webkit-scrollbar{display:none}
+.ticker .in{max-width:1180px;margin:0 auto;padding:7px 16px;display:flex;gap:26px}
+.ticker span b{color:#fff;font-weight:700;margin-left:6px}
+.ticker .up{color:#ff8a70;margin-left:5px}.ticker .dn{color:#8fb3ff;margin-left:5px}.ticker .eq{color:#aaa;margin-left:5px}
+.ticker .lb{color:#f0b38a;font-weight:700;letter-spacing:1px}
+/* 제호 */
+.mast{max-width:1180px;margin:0 auto;padding:14px 16px 0;text-align:center}
+.mast .mrow{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--sub);letter-spacing:.5px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.mast .name{display:inline-flex;align-items:center;gap:14px;margin:14px 0 4px;font-family:var(--serif);font-weight:900;font-size:64px;line-height:1.05;letter-spacing:-1px;text-decoration:none;color:var(--ink)}
+.mast .name svg{width:58px;height:30px;flex:none}
+.mast .motto{font-size:13px;color:var(--sub);letter-spacing:3px;margin-bottom:12px}
+.mast .rule{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:6px}
+.mast nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 26px;padding:9px 0;border-bottom:1px solid var(--ink);font-size:14px;font-weight:700}
+.mast nav a{text-decoration:none}
+.mast nav a:hover{color:var(--red)}
+.mast nav details{position:relative}
+.mast nav summary{cursor:pointer;list-style:none}
+.mast nav summary::-webkit-details-marker{display:none}
+.mast nav summary:after{content:" ▾";font-size:11px}
+.mast nav summary:hover{color:var(--red)}
+.mast nav .menu{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);z-index:30;background:var(--paper);border:1px solid var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.12);min-width:230px;padding:6px 0;text-align:left;font-weight:400}
+.mast nav .menu a{display:block;padding:7px 14px;font-size:14px;white-space:nowrap}
+.mast nav .menu a b{font-weight:700}
+.mast nav .menu a.all{border-top:1px solid var(--rule);margin-top:4px;color:var(--sub);font-size:13px}
+/* 1면 */
+.front{max-width:1180px;margin:0 auto;padding:22px 16px 50px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 40px}
+.front .rail{border-left:1px solid var(--rule);padding-left:28px}
+.dline{font-size:13px;color:var(--sub);padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--rule)}
+.kick{font-size:12px;font-weight:900;letter-spacing:2px;color:var(--red)}
+.lead h1{font-weight:900;font-size:36px;line-height:1.32;letter-spacing:-.6px;margin:6px 0 14px}
+.lead p{font-size:17px;line-height:1.8;color:#1f1d1a;margin:0 0 10px}
+.lead{padding-bottom:22px;border-bottom:3px double var(--ink)}
+.sname{display:flex;align-items:baseline;gap:10px;margin:30px 0 4px;padding-top:8px;border-top:3px solid var(--ink);font-family:var(--serif);font-weight:900;font-size:24px}
+.sname small{font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:1px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.art{padding:16px 0 18px;border-bottom:1px solid var(--rule)}
+.art h3{font-weight:700;font-size:19px;line-height:1.45;letter-spacing:-.3px;margin:0 0 8px}
+.art p{font-size:15.5px;line-height:1.78;color:#26241f;margin:0 0 6px}
+.src{margin-top:8px;font-size:12px;color:var(--mute)}
+.src a{color:var(--mute)}
+mark.k{background:linear-gradient(transparent 68%,#f3dc93 68%);color:inherit;font-weight:700;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.foot-note{margin-top:22px;font-size:12px;color:var(--mute)}
+/* 오른쪽 칸 */
+.box{padding:0 0 18px;margin-bottom:20px;border-bottom:1px solid var(--rule)}
+.box h2{margin:0 0 10px;padding-top:6px;border-top:3px solid var(--ink);font-family:var(--serif);font-weight:900;font-size:18px}
+.heads{margin:0;padding:0;list-style:none;counter-reset:h}
+.heads li{counter-increment:h;display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-weight:700;font-size:15px;line-height:1.5}
+.heads li:last-child{border-bottom:0}
+.heads li:before{content:counter(h);font-weight:900;color:var(--red);font-size:15px;line-height:1.5;width:12px;flex:none}
+.nums table{width:100%;border-collapse:collapse;font-size:14px}
+.nums td{padding:8px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.nums tr:last-child td{border-bottom:0}
+.nums .k{color:var(--sub);width:48%}
+.nums .v{text-align:right;font-weight:900;font-size:16px}
+.nums .c{display:block;font-size:12px;font-weight:700}
+.up{color:var(--red)}.dn{color:var(--blue)}.eq{color:var(--mute)}
+.nums .a{display:block;font-size:11px;color:var(--mute);font-weight:400}
+.nums .s{font-size:11px;color:var(--mute);margin-top:6px}
+.nums .s a{color:var(--mute)}
+.more{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--red);text-decoration:none}
+.mini .r{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.mini .r b{font-size:16px}
+.mini .r small{display:block;font-size:11px;color:var(--mute);text-align:right}
+.pub{font-size:13px;color:var(--sub);line-height:1.7}
+.pub b{color:var(--ink)}
+.pub a{color:var(--red);font-weight:700;text-decoration:none}
+.past a{display:block;padding:7px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:14px;line-height:1.5;color:#26241f}
+.past a span{display:block;font-size:11px;color:var(--mute)}
+/* 일정 */
+.sch .d{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.sch .d:last-child{border-bottom:0}
+.sch .dt{flex:none;width:42px;text-align:center;border:1px solid var(--ink);padding:3px 0 2px;align-self:flex-start;line-height:1.15}
+.sch .today .dt{background:var(--red);border-color:var(--red);color:#fff}
+.sch .dt b{display:block;font-family:var(--serif);font-size:19px;font-weight:900}
+.sch .dt small{display:block;font-size:10px;font-weight:700}
+.sch .dt em{display:block;font-style:normal;font-size:10px;font-weight:900}
+.sch .ev{flex:1;min-width:0}
+.sch .e{font-size:13px;line-height:1.5;padding:2px 0}
+.sch .t{font-size:11px;font-weight:700;color:var(--sub);margin-right:4px}
+.sch .us{display:inline-block;font-size:10px;font-weight:900;color:#fff;background:var(--blue);padding:0 4px;margin-right:5px;vertical-align:1px}
+.sch .past{opacity:.45}
+/* 경매 지표 */
+.auc{margin-top:34px;padding-top:8px;border-top:3px solid var(--ink)}
+.auc h2{margin:0;font-family:var(--serif);font-weight:900;font-size:24px}
+.auc .sub{font-size:12px;color:var(--mute);margin:2px 0 14px}
+.auc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.auc .grp b{display:block;font-size:16px;margin-bottom:6px}
+.auc .row{font-size:13px;color:var(--sub);margin:7px 0 3px;display:flex;justify-content:space-between}
+.auc .row strong{color:var(--ink);font-size:15px}
+.auc .bar{height:6px;background:#e6e0d2;overflow:hidden}
+.auc .bar i{display:block;height:100%}
+.auc .prev{font-size:11px;color:var(--mute)}
+.auc h3{font-size:16px;margin:22px 0 4px;padding-top:10px;border-top:1px solid var(--rule)}
+.auc .item2{margin:8px 0;font-size:14px;color:var(--sub)}
+.auc .item2 b{color:var(--ink);display:block}
+.auc .note{margin-top:12px;font-size:14px;color:var(--sub)}
+.past-all{margin-top:34px;padding-top:8px;border-top:3px solid var(--ink)}
+.past-all h2{margin:0 0 6px;font-family:var(--serif);font-weight:900;font-size:22px}
+.past-all a{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.past-all a span{flex:none;width:120px;font-size:13px;color:var(--mute)}
+/* 하위 페이지 공통 */
+main.narrow{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+.date{font-size:12px;color:var(--red);font-weight:900;letter-spacing:2px}
+main.narrow h1{font-weight:900;font-size:32px;line-height:1.3;letter-spacing:-.6px;margin:6px 0 14px;padding-bottom:14px;border-bottom:3px double var(--ink)}
+.intro{color:#34322d;margin:0 0 8px}
+.item{padding:16px 0;border-bottom:1px solid var(--rule)}
+.item h3{font-weight:700;font-size:19px;line-height:1.45;margin:0 0 6px}
+.item ul{margin:0;padding-left:18px;font-size:15.5px;color:#26241f}
+.item li{margin:3px 0}
+.item .meta{font-size:12px;color:var(--mute);margin-bottom:4px}
+.item .meta a{color:var(--mute)}
+.note{margin-top:20px;font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips a{border:1px solid var(--ink);padding:4px 12px;text-decoration:none;font-size:13px;font-weight:700}
+.chips a b{color:var(--red);margin-left:4px}
+.chips a.on{background:var(--ink);color:#fff}
+.topcard{display:block;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.topcard b{font-size:18px}
+.topcard span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.arch{margin-top:34px}
+.arch a{font-weight:700;color:var(--red);text-decoration:none}
+.chart{padding-top:8px;margin-top:26px;border-top:3px solid var(--ink)}
+.chart h2{font-family:var(--serif);font-weight:900;font-size:21px;margin:0 0 2px}
+.chart .sub{font-size:12px;color:var(--mute);margin:0 0 8px}
+.chart svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+.legend{font-size:13px;color:var(--sub);margin:4px 0 0}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 6px 0 12px}
+.tbl{overflow-x:auto;margin-top:14px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+.tbl th,.tbl td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:700}
+.tbl tbody tr:first-child td{font-weight:700}
+.srcs{font-size:12px;color:var(--mute);margin-top:14px}
+.srcs a{color:var(--mute)}
+footer{max-width:1180px;margin:0 auto;padding:16px 16px 40px;border-top:3px double var(--ink);font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--sub)}
+@media(max-width:900px){
+ .front{grid-template-columns:minmax(0,1fr)}
+ .front .rail{border-left:0;padding-left:0;margin-top:30px}
+ .mast .name{font-size:44px}
+ .mast .name svg{width:40px;height:21px}
+}
+@media(max-width:620px){
+ .cols{grid-template-columns:minmax(0,1fr)}
+ .lead h1{font-size:26px}
+ .lead p{font-size:16px}
+ .mast .name{font-size:38px;gap:10px}
+ .mast .mrow span:first-child{display:none}
+ .mast .mrow{justify-content:center}
+ .mast nav{gap:4px 16px;font-size:13px}
+ .mast nav .menu{left:auto;right:-8px;transform:none}
+ .auc .grid{grid-template-columns:minmax(0,1fr)}
+ main.narrow h1{font-size:25px}
+ .past-all a span{width:92px}
+}
+</style>
+<script data-goatcounter="https://salary2rent.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="ticker"><div class="in"><span class="lb">MARKET</span><span>기준금리<b>3.25%</b><em style=font-style:normal class="up">▲0.25%p</em></span><span>원/달러 환율<b>1,327.7원</b><em style=font-style:normal class="up">▲0.49%</em></span><span>코스피<b>5,064.32</b><em style=font-style:normal class="dn">▼5.36%</em></span><span>서울 아파트값<b>-0.05%</b><em style=font-style:normal class="dn">▼0.04%p</em></span></div></div><header class="mast"><div class="mrow"><span>매일 아침 7시 발행 · 부동산 · 경제</span><span>2026년 12월 14일 월요일 · 제17호</span></div><a class="name" href="/"><svg viewBox="0 0 120 62" aria-hidden="true"><circle cx="60" cy="58" r="40" fill="#b4321e"/><rect x="0" y="56" width="120" height="6" fill="#141414"/></svg>간추린 뉴스</a><div class="motto">THE MORNING BRIEFING</div><div class="rule"></div><nav><a href="/">오늘의 1면</a><a href="/topics/">주제별</a><a href="/numbers/">숫자 추이</a><a href="/auction/">경매 지표</a><a href="/tools/calc/">부동산 수익률 계산기</a><a href="/tools/map/">실거래가 지도 분석기</a><details><summary>투자 도구</summary><div class="menu"><a href="/tools/calc/">부동산 수익률 계산기</a><a href="/tools/map/">실거래가 지도 분석기</a><a href="/tools/loan/">대출 한도 계산기</a><a href="/tools/plan/">6개월 매도 일정표</a><a href="/tools/checklist/">임장·전화조사 체크리스트</a><a href="/tools/tax/">개인 vs 매매사업자 세금 비교</a><a href="/tools/auction-schedule/">경매·공매 일정 모아보기</a><a class="all" href="/tools/">전체 도구 보기</a></div></details><a href="/#past">지난 신문</a></nav></header><script>document.addEventListener("click",function(e){document.querySelectorAll(".mast details[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script>
+<main class="narrow"><style>
+.tl .lead2{color:#34322d;margin:0 0 6px}
+.tl .safe{display:inline-block;background:#141414;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;margin:4px 0 14px}
+.tl .tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);margin:10px 0 18px;flex-wrap:wrap}
+.tl .tabs button{font:inherit;font-weight:700;font-size:15px;background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--sub)}
+.tl .tabs button.on{background:var(--ink);color:#fff}
+.tl .pane{display:none}.tl .pane.on{display:block}
+.tl .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+.tl fieldset{border:0;border-top:1px solid var(--rule);padding:12px 0 4px;margin:0 0 6px}
+.tl legend{font-weight:900;font-size:15px;padding-right:8px}
+.tl label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:3px}
+.tl label .u{font-size:11px;color:var(--mute)}
+.tl input,.tl select{font:inherit;font-size:16px;padding:7px 9px;border:1px solid #bdb6a6;background:#fffdf8;color:var(--ink);width:100%}
+.tl .chk{flex-direction:row;align-items:center;gap:6px;font-size:14px}
+.tl .chk input{width:auto}
+.tl .out{margin-top:16px;border-top:3px solid var(--ink);padding-top:10px}
+.tl .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.tl .big div{background:#fffdf8;border:1px solid var(--rule);padding:10px 12px}
+.tl .big span{display:block;font-size:12px;color:var(--mute)}
+.tl .big b{font-size:22px;font-weight:900}
+.tl .pos{color:var(--blue)}.tl .neg{color:var(--red)}
+.tl table.r{border-collapse:collapse;width:100%;font-size:14px}
+.tl table.r td{padding:6px 4px;border-bottom:1px solid var(--rule)}
+.tl table.r td:last-child{text-align:right;white-space:nowrap}
+.tl table.r tr.t td{font-weight:900;border-top:1px solid var(--ink)}
+.tl .warn{font-size:13px;color:var(--sub);background:#efe9dc;padding:10px 12px;margin-top:14px;line-height:1.6}
+@media(max-width:620px){.tl .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}.tl .big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tl .big b{font-size:18px}}
+</style>
+<style>
+.tl table.tline{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+.tl table.tline td{padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tl table.tline td.dt{white-space:nowrap;font-weight:700;width:118px}
+.tl table.tline td.dd{white-space:nowrap;color:var(--mute);font-size:12px;width:62px}
+.tl table.tline tr.ph td{background:#141414;color:#fff;font-weight:900;font-size:13px;letter-spacing:1px;padding:5px 8px}
+.tl table.tline tr.key td.dt{color:var(--red)}
+.tl table.tline small{display:block;color:var(--sub);font-size:12.5px;line-height:1.55;margin-top:2px}
+.tl .btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tl .btns button{font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border:1px solid var(--ink);background:#fffdf8;cursor:pointer}
+.tl .btns button.pri{background:var(--ink);color:#fff}
+.tl .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.tl .mon{border:1px solid var(--rule);background:#fffdf8;padding:8px}
+.tl .mon h4{margin:0 0 6px;font-size:14px}
+.tl .mon .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:11px;text-align:center}
+.tl .mon .g b{color:var(--mute);font-weight:700}
+.tl .mon .g span{padding:3px 0;position:relative}
+.tl .mon .g span.ev{background:var(--ink);color:#fff;font-weight:700;cursor:help}
+.tl .mon .g span.ev.k{background:var(--red)}
+.tl .mon .g span.today{outline:1px solid var(--red)}
+@media print{.ticker,.mast,footer,.tl .btns,.tl fieldset,.tl .safe,.tl .warn{display:none!important}body{background:#fff}.tl .mon{break-inside:avoid}}
+</style>
+<div class="tl">
+<div class="date">무료 도구 · 입력한 정보는 저장하지 않습니다</div>
+<h1>6개월 매도 일정표 · 낙찰일만 넣으면 끝</h1>
+<p class="lead2">낙찰일을 넣으면 매각허가, 잔금, 명도, 수리, 매물 등록, 매도 잔금, 세금 신고까지 <b>날짜가 박힌 일정표</b>가 나옵니다. 휴대폰 달력에 넣을 수 있는 파일로 받거나 인쇄할 수 있습니다.</p>
+<div class="safe">입력한 정보는 저장하지 않습니다 · 이 화면 안에서만 계산</div>
+
+<fieldset><legend>기본 정보</legend><div class="grid">
+<label>낙찰일 (매각기일)<input id="p_day" type="date"></label>
+<label>물건 이름 <span class="u">달력에 표시될 이름 (예: 은평 ○○빌라 302호)</span><input id="p_name" type="text" value="빌라 단타"></label>
+<label>잔금 방법<select id="p_loan"><option value="loan">경락잔금대출 받음</option><option value="cash">현금으로 납부</option></select></label>
+<label>명도 예상<select id="p_evict"><option value="easy">쉬움 (빈집, 소유자 협조)</option><option value="mid" selected>보통 (협의로 해결)</option><option value="hard">어려움 (강제집행까지 대비)</option></select></label>
+<label>수리 규모<select id="p_fix"><option value="7">도배·장판·청소 (1주)</option><option value="14" selected>부분 수리 (2주)</option><option value="28">올수리 (4주)</option></select></label>
+<label>매도 목표 <span class="u">낙찰일로부터 몇 개월 안에 매도 잔금</span><select id="p_goal"><option value="4">4개월</option><option value="5">5개월</option><option value="6" selected>6개월</option><option value="8">8개월</option><option value="12">12개월</option></select></label>
+<label>명의<select id="p_who"><option value="biz">매매사업자</option><option value="ind">개인</option><option value="corp">법인</option></select></label>
+</div></fieldset>
+
+<div class="btns"><button class="pri" id="b_ics">휴대폰 달력에 넣기 (.ics 받기)</button><button id="b_print">인쇄 / PDF 저장</button></div>
+<div id="po"></div>
+<div class="cal" id="pc"></div>
+
+<div class="warn">법원마다 대금지급기한을 정하는 날짜가 조금씩 다르고, 명도는 점유자에 따라 크게 달라집니다. 실제 대금지급기한은 매각허가결정 확정 뒤 법원이 보내는 통지서(또는 법원경매정보 사건 검색)에서 꼭 확인하세요. 세금 신고 기한은 2026년 12월 기준 세법으로 계산했습니다.</div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const W='일월화수목금토';
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const addM=(d,n)=>{const x=new Date(d);const day=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+n);const last=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(day,last));return x};
+const endOfMonth=d=>new Date(d.getFullYear(),d.getMonth()+1,0);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const show=d=>`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} (${W[d.getDay()]})`;
+// 주말이면 다음 월요일로
+const biz=d=>{const x=new Date(d);while(x.getDay()===0||x.getDay()===6)x.setDate(x.getDate()+1);return x};
+const prevBiz=d=>{const x=new Date(d);while(x.getDay()===0||x.getDay()===6)x.setDate(x.getDate()-1);return x};
+const t0=new Date();t0.setHours(0,0,0,0);
+$('p_day').value=iso(t0);
+let EV=[];
+function build(){
+ const v=$('p_day').value; if(!v){$('po').innerHTML='';return}
+ const D=new Date(v+'T00:00:00'), loan=$('p_loan').value==='loan', ev=$('p_evict').value, fix=+$('p_fix').value, goal=+$('p_goal').value, who=$('p_who').value;
+ let E=[],pi=0;const P=(ph)=>E.push({ph,pi:++pi});
+ const e=(d,t,s,k,back)=>E.push({d:back?prevBiz(d):biz(d),t,s,k,pi});
+ P('낙찰 ~ 잔금');
+ e(add(D,-1),'입찰 전날: 마지막 확인','관리사무소에 미납관리비 다시 묻고, 중개사 두 곳 이상에 팔릴 가격을 한 번 더 확인합니다. 입찰 보증금(최저가의 10%) 수표를 준비합니다.',0,1);
+ e(D,'낙찰','영수증(보증금 보관증)을 받습니다. 이날부터 대출 상담사 2~3곳에 경락잔금대출 견적을 받습니다.',1);
+ e(add(D,1),'점유자 첫 접촉','집을 찾아가 쪽지를 남기거나 대화합니다. 이사 계획, 연락처, 미납관리비를 확인합니다. 아직 소유자가 아니니 부드럽게 인사만 합니다.');
+ e(add(D,7),'매각허가결정','이해관계인이 이의가 없으면 매각이 허가됩니다.');
+ e(add(D,14),'매각허가결정 확정','즉시항고가 없으면 확정되고, 법원이 대금지급기한을 정해 통지합니다.');
+ const pay=add(D,loan?35:28);
+ e(add(D,loan?21:18),'대출 확정·법무사 선임',loan?'대출 은행을 정하고 자서(서류 작성)를 합니다. 법무사에게 소유권이전 촉탁, 말소 등기를 맡깁니다.':'잔금 마련, 법무사에게 소유권이전 촉탁과 말소 등기를 맡깁니다.');
+ if(who==='biz')e(add(D,20),'매매사업자 확인','사업자등록이 아직이면 잔금 전에 끝냅니다(업종: 부동산 매매업). 이 집을 사업용으로 장부에 올립니다.');
+ e(pay,'잔금 납부 (소유권 취득)','대금지급기한 안에 잔금을 내면 그날 소유자가 됩니다. 취득세는 법무사가 등기 때 함께 냅니다. 같은 날 인도명령을 신청합니다.',1);
+ P('명도');
+ let out;
+ if(ev==='easy'){out=add(pay,14);e(add(pay,3),'열쇠 인수·이사 날짜 확정','빈집이면 관리사무소와 함께 문을 열고 상태를 사진으로 남깁니다.');}
+ else if(ev==='mid'){out=add(pay,35);e(add(pay,3),'명도 협의','이사비와 날짜를 합의서로 남깁니다. 미납관리비 정산 방법도 이때 정합니다.');e(add(pay,21),'인도명령 결정 (예상)','협의가 안 될 때 쓸 수 있는 카드입니다. 송달까지 확인합니다.');}
+ else{out=add(pay,75);e(add(pay,3),'명도 협의 시작','협의와 별개로 인도명령 절차를 계속 진행합니다.');e(add(pay,21),'인도명령 결정·송달 (예상)','송달되면 바로 강제집행을 신청할 수 있습니다.');e(add(pay,30),'강제집행 신청','집행관 사무실에 신청하고 예납금을 냅니다. 계고(예고) 뒤에도 협의는 계속합니다.');}
+ e(out,'명도 완료·열쇠 인수','공과금·관리비를 정산하고, 집 상태를 사진과 영상으로 남깁니다.',1);
+ P('수리·매물 등록');
+ const fixEnd=add(out,fix);
+ e(add(out,2),'수리 견적·착공','견적 2곳 이상. 팔 집이니 돈은 사진에 보이는 곳(도배·장판·조명·욕실)에 씁니다.');
+ e(fixEnd,'수리 완료·청소','밝은 낮에 사진을 찍어 둡니다.');
+ e(add(fixEnd,1),'매물 등록','근처 중개사무소 여러 곳에 같은 가격으로 내놓습니다. 처음 가격은 미리 조사한 팔릴 가격보다 조금 높게, 내릴 단계도 미리 정해 둡니다.',1);
+ const sellEnd=addM(D,goal);
+ const sellDays=Math.round((sellEnd-fixEnd)/864e5);
+ const contract=add(sellEnd,-35);
+ if(sellDays>60){e(add(fixEnd,30),'가격 점검 1차','한 달 동안 집 보러 온 사람이 적으면 중개사 의견을 듣고 가격을 조정합니다.');}
+ if(sellDays>95){e(add(fixEnd,60),'가격 점검 2차','팔리지 않으면 전세·월세로 돌릴지도 함께 따져 봅니다.');}
+ e(contract,'매도 계약 목표','이날까지 계약하면 보통 한 달 뒤 잔금을 받습니다.',1);
+ e(sellEnd,'매도 잔금 (목표)','대출을 갚고(중도상환수수료 확인), 관리비·공과금을 정산합니다.',1);
+ P('세금');
+ const due=endOfMonth(addM(endOfMonth(sellEnd),2));
+ if(who==='biz')e(due,'매매차익 예정신고·납부 기한','매도 잔금일이 속한 달의 말일부터 2개월 안에 신고합니다. 다음 해 5월에 종합소득세 확정신고를 한 번 더 합니다.',1);
+ else if(who==='ind')e(due,'양도소득세 예정신고·납부 기한','매도 잔금일이 속한 달의 말일부터 2개월 안에 신고합니다.',1);
+ else e(add(sellEnd,1),'법인 장부 정리','법인세는 사업연도 끝난 뒤 3개월 안에 신고합니다. 주택 양도분 추가 법인세도 함께 계산합니다.');
+ if(who==='biz'){const y=sellEnd.getFullYear()+1;e(new Date(y,4,31),'종합소득세 확정신고 기한','5월 31일까지. 다른 소득(근로소득 등)과 합쳐 신고합니다.');}
+ E.sort((a,b)=>a.pi-b.pi||(a.ph?-1:b.ph?1:a.d-b.d));
+ EV=E.filter(x=>x.d);
+ const today=t0.getTime();
+ let html=`<table class="tline">`;
+ for(const x of E){
+  if(x.ph){html+=`<tr class="ph"><td colspan="3">${x.ph}</td></tr>`;continue}
+  const n=Math.round((x.d-D)/864e5);
+  html+=`<tr class="${x.k?'key':''}"><td class="dt">${show(x.d)}</td><td class="dd">${n>=0?'D+'+n:'D'+n}</td><td><b>${x.t}</b><small>${x.s}</small></td></tr>`;
+ }
+ html+=`</table>`;
+ if(sellDays<45)html=`<div class="warn" style="margin-top:0">명도와 수리를 마친 뒤 매도 잔금까지 ${sellDays}일밖에 없습니다. 목표 기간을 늘리거나, 명도 전부터 중개사에게 미리 매물 정보를 주는 방법을 생각해 보세요.</div>`+html;
+ $('po').innerHTML=html;
+ // 달력
+ const first=new Date(EV[0].d.getFullYear(),EV[0].d.getMonth(),1), last=EV[EV.length-1].d;
+ const map={};EV.forEach(x=>{const k=iso(x.d);(map[k]=map[k]||[]).push(x)});
+ let cal='';
+ for(let m=new Date(first);m<=last;m.setMonth(m.getMonth()+1)){
+  const y=m.getFullYear(),mo=m.getMonth(),days=new Date(y,mo+1,0).getDate(),st=new Date(y,mo,1).getDay();
+  if(!EV.some(x=>x.d.getFullYear()===y&&x.d.getMonth()===mo))continue;
+  let g=[...W].map(w=>`<b>${w}</b>`).join('')+'<span></span>'.repeat(st);
+  for(let d=1;d<=days;d++){const k=iso(new Date(y,mo,d)),xs=map[k];const cls=(xs?'ev'+(xs.some(z=>z.k)?' k':''):'')+(new Date(y,mo,d).getTime()===today?' today':'');
+   g+=`<span class="${cls}"${xs?` title="${xs.map(z=>z.t).join(', ')}"`:''}>${d}</span>`}
+  cal+=`<div class="mon"><h4>${y}년 ${mo+1}월</h4><div class="g">${g}</div></div>`;
+ }
+ $('pc').innerHTML=cal;
+}
+function ics(){
+ const name=($('p_name').value||'빌라 단타').replace(/[\\,;\n]/g,' ');
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const esc=s=>s.replace(/\\/g,'\\\\').replace(/,/g,'\\,').replace(/;/g,'\\;').replace(/\n/g,'\\n');
+ let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//salary2rent//plan//KO\r\nCALSCALE:GREGORIAN\r\n';
+ EV.forEach((x,i)=>{const a=iso(x.d).replace(/-/g,''),b=iso(add(x.d,1)).replace(/-/g,'');
+  s+=`BEGIN:VEVENT\r\nUID:${a}-${i}@salary2rent.github.io\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${a}\r\nDTEND;VALUE=DATE:${b}\r\nSUMMARY:${esc('['+name+'] '+x.t)}\r\nDESCRIPTION:${esc(x.s)}\r\nEND:VEVENT\r\n`});
+ s+='END:VCALENDAR\r\n';
+ const url=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));
+ const a=document.createElement('a');a.href=url;a.download='sell-plan-'+$('p_day').value+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.querySelectorAll('.tl input,.tl select').forEach(e=>e.addEventListener('input',build));
+$('b_ics').addEventListener('click',ics);$('b_print').addEventListener('click',()=>window.print());
+build();
+})();
+</script>
+</main>
+<footer><span>간추린 뉴스 · 발행인 이정혁</span><span>뉴스 요약은 각 기사를 줄인 것입니다. 정확한 내용은 출처 기사를 확인해 주세요.</span></footer>
+</body>
+</html>
