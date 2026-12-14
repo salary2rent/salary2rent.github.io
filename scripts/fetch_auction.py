@@ -50,11 +50,13 @@ def wait():
 
 def req(url, body=None):
     wait()
-    h = {'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9', 'Referer': INIT, 'Origin': BASE}
+    h = {'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9'}
     data = None
+    if body is None:
+        h['Accept'] = 'text/html,application/xhtml+xml,*/*;q=0.8'
     if body is not None:
         data = json.dumps(body).encode()
-        h.update({'Content-Type': 'application/json;charset=UTF-8', 'Accept': 'application/json',
+        h.update({'Referer': INIT, 'Origin': BASE, 'Content-Type': 'application/json;charset=UTF-8', 'Accept': 'application/json',
                   'submissionid': 'mf_wfm_mainFrame_sbm_selectGdsDtlSrch', 'sc-userid': 'SYSTEM',
                   'X-Requested-With': 'XMLHttpRequest'})
     r = urllib.request.Request(url, data=data, headers=h, method='POST' if data else 'GET')
@@ -190,7 +192,14 @@ def main():
     idx.setdefault('regions', {})
     status, ok = 'ok', 0
     try:
-        req(INIT)
+        for u in (BASE + '/', BASE + '/pgj/index.on', INIT):
+            try:
+                req(u)
+                print('  열기 성공', u, len(jar))
+            except Blocked:
+                raise
+            except Exception as e:
+                print('  열기 실패', u, e)
         for sd, name in SIDO:
             got = None
             for code in [sd] + ALT.get(sd, []):
