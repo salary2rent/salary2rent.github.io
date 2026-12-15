@@ -1,0 +1,7 @@
+{"date":"2026-12-16","items":[
+ {"name":"기준금리","value":3.25,"unit":"%","prev":3.0,"prev_label":"직전","asof":"11/26 금통위","src":"이투데이","url":"https://www.etoday.co.kr/news/view/2661198"},
+ {"name":"주담대 변동금리 (5대 은행)","value":"연 4.51~6.65%","asof":"12/10 기준 · 6개월 변동형","src":"서울경제","url":"https://m.sedaily.com/article/20126145"},
+ {"name":"원/달러 환율","value":1344.4,"unit":"원","prev":1322.3,"prev_label":"전일","asof":"12/15 주간 종가","src":"아시아경제","url":"https://view.asiae.co.kr/article/2026121517414831093"},
+ {"name":"코스피","value":5010.04,"unit":"","prev":5131.24,"prev_label":"전일","asof":"12/15 종가","src":"서울신문","url":"https://www.seoul.co.kr/news/economy/securities/2026/12/15/20261215500167"},
+ {"name":"서울 아파트값 (주간)","value":-0.05,"unit":"%","prev":-0.01,"prev_label":"전주","asof":"12/7 기준 · 한국부동산원","src":"파이낸셜뉴스","url":"https://www.fnnews.com/news/202612101400564282"}
+]}
