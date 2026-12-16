@@ -15,6 +15,7 @@ KEEP = int(os.environ.get('RT_KEEP_MONTHS', '12'))
 RECENT = int(os.environ.get('RT_RECENT_MONTHS', '3'))
 KEY = os.environ.get('MOLIT_API_KEY', '').strip()
 KST = timezone(timedelta(hours=9))
+WORKERS = int(os.environ.get('RT_WORKERS', '4'))  # 8개 동시 호출은 서버가 연결을 자주 끊어 4개로 줄임
 
 
 def months_back(n):
@@ -31,14 +32,27 @@ def call(code, ym, page):
     key = urllib.parse.unquote(KEY)
     q = urllib.parse.urlencode({'serviceKey': key, 'LAWD_CD': code, 'DEAL_YMD': ym,
                                 'pageNo': page, 'numOfRows': 1000})
-    for t in range(3):
+    for t in range(4):
         try:
-            with urllib.request.urlopen(f'{URL}?{q}', timeout=20) as r:
+            with urllib.request.urlopen(f'{URL}?{q}', timeout=30) as r:
                 return r.read()
         except Exception as e:  # 일시 오류는 잠깐 쉬고 다시
             err = e
-            time.sleep(2 * (t + 1))
+            time.sleep(3 * (t + 1))
     raise err
+
+
+def wait_for_api(code, ym):
+    # 국토부 서버가 잠깐 응답하지 않는 때가 있어, 한 건이 받아질 때까지 5분 간격으로 최대 4번 기다린다
+    for t in range(4):
+        try:
+            fetch(code, ym)
+            return
+        except Exception as e:
+            print(f'국토부 서버 응답 확인 실패 ({t + 1}/4): {e}', flush=True)
+            if t < 3:
+                time.sleep(300)
+    sys.exit('국토부 서버가 20분 넘게 응답하지 않습니다. 기존 자료는 그대로 둡니다.')
 
 
 def txt(it, *names):
@@ -118,9 +132,12 @@ def main():
         if fn.endswith('.json') and fn != 'index.json' and fn[:-5] not in listed:
             os.remove(os.path.join(OUT, fn))
     print(f'호출할 건수 {len(jobs)} (지역 {len(meta["codes"])} × {len(want)}개월)', flush=True)
+    if jobs:
+        wait_for_api(*jobs[0])
     done = ok = 0
     t0 = time.time()
-    with cf.ThreadPoolExecutor(max_workers=8) as ex:
+    failed = []
+    with cf.ThreadPoolExecutor(max_workers=WORKERS) as ex:
         futs = {ex.submit(fetch, c, ym): (c, ym) for c, ym in jobs}
         for fu in cf.as_completed(futs):
             c, ym = futs[fu]
@@ -130,11 +147,26 @@ def main():
                 ok += 1
             except Exception as e:
                 errors.append(f'{c} {ym}: {e}')
+                failed.append((c, ym))
             if done == 30 and ok == 0:
                 ex.shutdown(wait=False, cancel_futures=True)
                 sys.exit('처음 30번 호출이 모두 실패했습니다. 인증키나 접속을 확인하세요:\n' + '\n'.join(errors[:5]))
             if done % 200 == 0 or done == len(jobs):
                 print(f'  {done}/{len(jobs)} 완료 · 실패 {len(errors)} · {time.time()-t0:.0f}초', flush=True)
+    # 끊긴 호출은 잠깐 쉬었다가 천천히 한 번 더 받는다
+    if failed:
+        print(f'실패한 {len(failed)}건 다시 받기', flush=True)
+        time.sleep(30)
+        errors = []
+        with cf.ThreadPoolExecutor(max_workers=2) as ex:
+            futs = {ex.submit(fetch, c, ym): (c, ym) for c, ym in failed}
+            for fu in cf.as_completed(futs):
+                c, ym = futs[fu]
+                try:
+                    olds[c][ym] = fu.result()
+                except Exception as e:
+                    errors.append(f'{c} {ym}: {e}')
+        print(f'  다시 받은 뒤 남은 실패 {len(errors)}건', flush=True)
     for code, sido, sgg in meta['codes']:
         rows = [r for ym in keep for r in olds[code][ym]]
         n = len(rows)
