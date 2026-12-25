@@ -70,9 +70,9 @@
   }
  },
  "updated": "2026-12-24T09:56+09:00",
- "status": "ok",
- "from": "2026-12-24",
- "to": "2027-01-07",
+ "status": "error: URLError",
+ "from": "2026-12-25",
+ "to": "2027-01-08",
  "source": "onbid",
  "order": [
   "11",
